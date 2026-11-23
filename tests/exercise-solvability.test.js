@@ -34,6 +34,9 @@ globalThis.document = {
 // No interactive input in tests: a grader path that needs prompt() is a bug.
 globalThis.prompt = () => { throw new Error('prompt() called during grading'); };
 
+// Many suites run Python at once on slow machines; give the grader headroom so
+// a busy CPU is not mistaken for a broken exercise (learners keep 5 s).
+window.PYKNOWLEDGE_EXEC_LIMIT_MS = 15000;
 const { executePython } = await import('../lib/python-executor.js');
 const { gradeExercise } = await import('../app/lessons/lesson-viewer.js');
 

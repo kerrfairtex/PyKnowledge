@@ -103,6 +103,8 @@ function updatePageTitle(base, _params) {
     '/lesson': 'Lesson',
     '/quiz': 'Quiz',
     '/progress': 'Progress',
+    '/library': 'Library',
+    '/about': 'About',
     '/login': 'Sign In'
   };
   const section = titles[base] || 'PyKnowledge';
@@ -110,13 +112,31 @@ function updatePageTitle(base, _params) {
 }
 
 
+/**
+ * Escape goes home ONLY when nothing else owns the key. Without these guards a
+ * learner pressing Esc in the code editor or a quiz box lost their unsaved
+ * work, and closing the command palette or a celebration also left the page.
+ */
+export function shouldEscapeGoHome(e) {
+  if (e.key !== 'Escape' || e.defaultPrevented) return false;
+  if (window.location.hash === '#/' || window.location.hash === '') return false;
+  const t = e.target;
+  if (t && (t.isContentEditable ||
+      (typeof t.closest === 'function' &&
+       t.closest('input, textarea, select, [contenteditable="true"], dialog, [role="dialog"], .os-palette-panel')))) {
+    return false;
+  }
+  if (document.querySelector('.celebration-overlay.celebration-active, dialog[open]')) return false;
+  // A quiz in progress holds unsaved answers: never throw them away on one key.
+  if (getRouteParts().base === '/quiz') return false;
+  return true;
+}
+
 export function initRouter() {
   window.addEventListener('hashchange', () => handleRoute().catch(console.error));
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && window.location.hash !== '#/') {
-      navigate('/');
-    }
+    if (shouldEscapeGoHome(e)) navigate('/');
   });
 
   return handleRoute();

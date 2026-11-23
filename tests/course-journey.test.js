@@ -10,11 +10,14 @@
 import { jest } from '@jest/globals';
 import { readFileSync } from 'fs';
 import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 import { webcrypto } from 'crypto';
 import { JSDOM } from 'jsdom';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+// E2E_ROOT=dist runs the whole journey against the built site (npm run build).
+const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
+const ROOT = process.env.E2E_ROOT ? join(REPO, process.env.E2E_ROOT) : REPO;
+const load = (p) => import(pathToFileURL(join(ROOT, p)).href);
 const lessonsData = JSON.parse(readFileSync(join(ROOT, 'content/lessons.json'), 'utf8'));
 const quizzesData = JSON.parse(readFileSync(join(ROOT, 'content/quizzes.json'), 'utf8'));
 const PIN = '1298'; // includes a 9 on purpose: every digit must be tappable
@@ -141,9 +144,9 @@ let auth;
 let storage;
 
 beforeAll(async () => {
-  await import('../core/engine.js');
-  auth = await import('../storage/auth.js');
-  storage = await import('../core/storage.js');
+  await load('core/engine.js');
+  auth = await load('storage/auth.js');
+  storage = await load('core/storage.js');
   await waitFor(() => $('#btn-create-profile'), 'welcome screen');
 });
 
@@ -273,8 +276,30 @@ describe('full course: sign up -> every lesson + quiz -> 100%', () => {
     const me = auth.getProfiles()[0];
     expect(await auth.loginWithPin(me.id, PIN)).toBeTruthy();
     expect(storage.getProgress().completedLessons).toHaveLength(28);
-    const { validateProgressIntegrity } = await import('../storage/progress.js');
+    const { validateProgressIntegrity } = await load('storage/progress.js');
     expect(validateProgressIntegrity(lessonsData).tampered).toBe(false);
+  });
+
+  test('every other page opens: home, all modules, library, about, unknown route', async () => {
+    const pages = [
+      ['#/', 'Home'],
+      ...lessonsData.modules.map((m) => [`#/module/${m.id}`, 'Module']),
+      ['#/library', 'Library'],
+      ['#/about', 'About']
+    ];
+    for (const [hash, title] of pages) {
+      await go(hash);
+      check(`${hash} renders content`, text().trim().length > 40, text().slice(0, 80));
+      check(`${hash} shows no error card`, !$('#main-content .error-card'), text().slice(0, 120));
+      check(`${hash} has title "${title} — PyKnowledge"`, w.document.title === `${title} — PyKnowledge`, w.document.title);
+    }
+    for (const m of lessonsData.modules) {
+      await go(`#/module/${m.id}`);
+      for (const l of m.lessons) check(`#/module/${m.id} lists ${l.id}`, text().includes(l.title), l.title);
+    }
+    await go('#/no-such-page');
+    check('unknown route shows Not Found', Boolean($('.not-found')) && /Not Found/.test(w.document.title));
+    expect(failures).toEqual([]);
   });
 
   test('no uncaught page errors', () => {

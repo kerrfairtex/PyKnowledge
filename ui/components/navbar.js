@@ -198,7 +198,18 @@ function initStatusPill() {
     }
   }
 
-  setInterval(updatePill, 1000);
+  // React to changes instead of polling every second: the indicator only ever
+  // toggles `hidden` and the sync chip only changes its text.
+  const MO = window.MutationObserver;
+  if (MO) {
+    const observer = new MO(updatePill);
+    const offlineEl = document.getElementById('offlineIndicator');
+    const syncEl = document.getElementById('syncStatus');
+    if (offlineEl) observer.observe(offlineEl, { attributes: true, attributeFilter: ['hidden'] });
+    if (syncEl) observer.observe(syncEl, { childList: true, characterData: true, subtree: true });
+  }
+  window.addEventListener('online', updatePill);
+  window.addEventListener('offline', updatePill);
   updatePill();
 }
 

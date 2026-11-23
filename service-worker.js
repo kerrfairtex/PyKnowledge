@@ -104,10 +104,11 @@ async function cacheAndReport(cache) {
   const total = STATIC_ASSETS.length;
   const failed = [];
 
-  // Pass 1
+  // Pass 1. `cache: 'reload'` skips the browser HTTP cache, so an update
+  // never copies a stale file (e.g. a long-cached asset) into the new cache.
   await Promise.all(STATIC_ASSETS.map(async (asset) => {
     try {
-      await cache.add(asset);
+      await cache.add(freshRequest(asset));
     } catch (err) {
       console.warn(`[SW] Failed to cache ${asset}:`, err);
       failed.push(asset);
@@ -118,7 +119,7 @@ async function cacheAndReport(cache) {
   // Pass 2: retry transient failures (flaky mobile networks)
   await Promise.all(failed.map(async (asset) => {
     try {
-      await cache.add(asset);
+      await cache.add(freshRequest(asset));
     } catch (err) {
       console.warn(`[SW] Retry failed for ${asset}:`, err);
     }
@@ -145,6 +146,10 @@ async function cacheAndReport(cache) {
     console.warn(`[SW] ${missing.length} asset(s) could not be cached; ` +
       'offline coverage incomplete:', missing);
   }
+}
+
+function freshRequest(asset) {
+  return new Request(asset, { cache: 'reload' });
 }
 
 function broadcastCacheCount(cache, total, verified) {
