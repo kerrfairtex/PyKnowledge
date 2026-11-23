@@ -35,6 +35,9 @@ jobs:
       - name: Run server tests
         run: npm run test:server
 
+      - name: Build site (dist/ must be complete)
+        run: npm run build
+
   # Optional: Integration tests with PostgreSQL
   integration-tests:
     runs-on: ubuntu-latest

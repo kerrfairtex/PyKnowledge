@@ -132,8 +132,8 @@ async function waitForHash(page, fragment, timeout = 8000) {
   try {
     await page.waitForFunction(
       (frag) => window.location.hash === frag || window.location.hash.startsWith(frag + '/'),
-      { timeout },
-      (arg) => frag
+      fragment,
+      { timeout }
     );
     return true;
   } catch (e) {

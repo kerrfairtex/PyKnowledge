@@ -30,7 +30,7 @@ for (const asset of assetList) {
 
 const manifestPath = join(root, 'tests', '.sw-hashes.json');
 let previous = {};
-try { previous = JSON.parse(readFileSync(manifestPath, 'utf8')); } catch {}
+try { previous = JSON.parse(readFileSync(manifestPath, 'utf8')); } catch { /* no baseline yet */ }
 
 let changes = 0;
 for (const [a, h] of Object.entries(hashes)) {

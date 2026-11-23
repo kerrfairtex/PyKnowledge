@@ -246,7 +246,7 @@
             {
               "id": "ex-1-2-d",
               "type": "write_code",
-              "prompt": "Write code that asks for the user's name and prints a greeting.",
+              "prompt": "Write code that asks for the user's name and prints a greeting. If the user types Maria, print exactly: Hello, Maria!",
               "starter_code": "# your code here",
               "test_cases": [
                 {
@@ -385,6 +385,16 @@
                   "hint": "Convert each input to an integer with int() before adding.",
                   "remediationExerciseId": "ex-2-1-d"
                 }
+              ],
+              "test_cases": [
+                {
+                  "expected_stdin": "3\n4\n",
+                  "expected_stdout": "7\n"
+                },
+                {
+                  "expected_stdin": "10\n5\n",
+                  "expected_stdout": "15\n"
+                }
               ]
             },
             {
@@ -418,7 +428,7 @@
             {
               "id": "ex-1-3-d",
               "type": "write_code",
-              "prompt": "Write code that asks for the user's age and prints whether they are a teenager (13-19).",
+              "prompt": "Write code that asks for the user's age and prints whether they are a teenager (13-19).\nPrint exactly: You are a teenager!\nor: You are not a teenager.",
               "starter_code": "# your code here",
               "test_cases": [
                 {
@@ -551,9 +561,9 @@
             {
               "id": "ex-2-1-b",
               "type": "fix_the_code",
-              "prompt": "This code should check if a number is positive. Fix it.",
-              "buggy_code": "num = 5\nif num > 0:\n    print('Positive')",
-              "solution_code": "num = 5\nif num > 0:\n    print('Positive')\nelse:\n    print('Not positive')",
+              "prompt": "This code should print 'Positive' when the number is above 0 and 'Not positive' otherwise. For num = -3 it prints nothing. Fix it.",
+              "buggy_code": "num = -3\nif num > 0:\n    print('Positive')",
+              "solution_code": "num = -3\nif num > 0:\n    print('Positive')\nelse:\n    print('Not positive')",
               "hints": [
                 "An if statement needs an else clause to handle the false case.",
                 "Add an else block to print when the number is not positive.",
@@ -609,7 +619,7 @@
             {
               "id": "ex-2-1-d",
               "type": "write_code",
-              "prompt": "Write code that checks if a number is even or odd.",
+              "prompt": "Write code that checks if a number is even or odd. Print exactly: Even\nor: Odd",
               "starter_code": "# your code here\nnum = int(input())",
               "test_cases": [
                 {
@@ -724,12 +734,12 @@
               "prompt": "What will this code print?",
               "code": "for i in range(3):\n    print(i * 2)",
               "options": [
-                "0 2 4",
-                "1 2 3",
-                "0 1 2",
-                "2 4 6"
+                "0\n2\n4",
+                "1\n2\n3",
+                "0\n1\n2",
+                "2\n4\n6"
               ],
-              "answer": "0 2 4",
+              "answer": "0\n2\n4",
               "explanation": "range(3) produces 0,1,2. Each value is multiplied by 2.",
               "difficulty": "easy",
               "concept": "range",
@@ -1202,11 +1212,11 @@
               "code": "def greet():\n    print('Hi!')\n\nprint('Start')\ngreet()\nprint('End')",
               "options": [
                 "Hi!",
-                "Start\\nHi!\\nEnd",
-                "Hi!\\nStart\\nEnd",
-                "Start\\nEnd"
+                "Start\nHi!\nEnd",
+                "Hi!\nStart\nEnd",
+                "Start\nEnd"
               ],
-              "answer": "Start\\nHi!\\nEnd",
+              "answer": "Start\nHi!\nEnd",
               "explanation": "The function is defined but not executed until it's called. So 'Start' prints first, then greet() runs and prints 'Hi!', then 'End' prints.",
               "difficulty": "easy",
               "concept": "function-call",
@@ -1680,12 +1690,12 @@
               "prompt": "What will this code print?",
               "code": "x = 10\n\ndef change():\n    x = 5\n    print(x)\n\nchange()\nprint(x)",
               "options": [
-                "5\\n10",
-                "10\\n10",
-                "5\\n5",
-                "10\\n5"
+                "5\n10",
+                "10\n10",
+                "5\n5",
+                "10\n5"
               ],
-              "answer": "5\\n10",
+              "answer": "5\n10",
               "explanation": "Inside change(), x = 5 creates a new local variable that shadows the global. So the function prints 5. Outside, the global x is still 10.",
               "difficulty": "medium",
               "concept": "scope",
@@ -1743,7 +1753,7 @@
             {
               "id": "ex-4-4-d",
               "type": "challenge",
-              "prompt": "Combine everything you've learned. Define three functions:\n\n1. get_input(msg) - takes a prompt message, returns int(input(msg))\n2. calculate_total(price, tax_rate) - returns price + (price * tax_rate / 100)\n3. main() - uses get_input to ask for price and tax rate, calls calculate_total, and prints the formatted total with 2 decimal places\n\nThen call main().",
+              "prompt": "Combine everything you've learned. Define three functions:\n\n1. get_input(msg) - takes a prompt message, returns int(input(msg))\n2. calculate_total(price, tax_rate) - returns price + (price * tax_rate / 100)\n3. main() - uses get_input to ask for price and tax rate, calls calculate_total, and prints the total with 2 decimal places, like: Total: $112.00\n\nThen call main().",
               "starter_code": "# your code here\n\nmain()",
               "test_cases": [
                 {
@@ -1867,11 +1877,11 @@
             {
               "id": "ex-5-1-c",
               "type": "write_code",
-              "prompt": "Define a function called stack_demo that takes a list of numbers. Use it as a stack: push 99 and 100, then pop two items. Return the final stack.",
+              "prompt": "Define a function called stack_demo that takes a list of numbers. Use it as a stack: push 99 and 100, then pop one item. Return the final stack.",
               "starter_code": "def stack_demo(stack):\n    # your code here\n    return stack\n\nprint(stack_demo([1, 2, 3]))",
               "test_cases": [
                 {
-                  "expected_stdout": "[1, 2, 3]\n"
+                  "expected_stdout": "[1, 2, 3, 99]\n"
                 }
               ],
               "hints": [
@@ -1998,7 +2008,7 @@
               "id": "ex-5-2-b",
               "type": "write_code",
               "prompt": "Use a list comprehension to create a list of squares for numbers 1 through 5. Print the result.",
-              "starter_code": "squares = [n**2 for n in range(1, 6)]\nprint(squares)",
+              "starter_code": "# your code here",
               "test_cases": [
                 {
                   "expected_stdout": "[1, 4, 9, 16, 25]\n"
@@ -2120,7 +2130,7 @@
               "id": "ex-5-3-b",
               "type": "write_code",
               "prompt": "Create a dictionary called student with keys 'name', 'age', and 'grade', set to your own values. Print the value of 'name'.",
-              "starter_code": "student = {'name': 'Maria', 'age': 20, 'grade': 'A'}\nprint(student['name'])",
+              "starter_code": "# your code here",
               "test_cases": [
                 {
                   "expected_pattern": "^\\S[^\\n]*$"
@@ -2136,7 +2146,7 @@
               "id": "ex-5-3-c",
               "type": "write_code",
               "prompt": "Write a function called find_common that takes two lists and returns a sorted list of elements they have in common (using sets).",
-              "starter_code": "def find_common(a, b):\n    return sorted(list(set(a) & set(b)))\n\nprint(find_common([1, 2, 3, 4], [3, 4, 5, 6]))",
+              "starter_code": "def find_common(a, b):\n    # your code here\n    pass\n\nprint(find_common([1, 2, 3, 4], [3, 4, 5, 6]))",
               "test_cases": [
                 {
                   "expected_stdout": "[3, 4]\n"
@@ -2247,12 +2257,12 @@
               "prompt": "What does this code print?",
               "code": "names = ['Ana', 'Ben', 'Eli']\nfor i, name in enumerate(names):\n    print(i, name)",
               "options": [
-                "0 Ana\\n1 Ben\\n2 Eli",
-                "1 Ana\\n2 Ben\\n3 Eli",
-                "Ana\\nBen\\nEli",
-                "0: Ana\\n1: Ben\\n2: Eli"
+                "0 Ana\n1 Ben\n2 Eli",
+                "1 Ana\n2 Ben\n3 Eli",
+                "Ana\nBen\nEli",
+                "0: Ana\n1: Ben\n2: Eli"
               ],
-              "answer": "0 Ana\\n1 Ben\\n2 Eli",
+              "answer": "0 Ana\n1 Ben\n2 Eli",
               "explanation": "enumerate() returns (index, value) starting from 0 by default.",
               "difficulty": "easy",
               "concept": "enumerate",
@@ -2270,7 +2280,7 @@
               "id": "ex-5-4-b",
               "type": "write_code",
               "prompt": "Write a function called combine that takes two lists (names and ages) and prints 'name is age years old' for each pair.",
-              "starter_code": "def combine(names, ages):\n    for name, age in zip(names, ages):\n        print(f'{name} is {age} years old')\n\ncombine(['Ali', 'Beth'], [22, 25])",
+              "starter_code": "def combine(names, ages):\n    # your code here\n    pass\n\ncombine(['Ali', 'Beth'], [22, 25])",
               "test_cases": [
                 {
                   "expected_stdout": "Ali is 22 years old\nBeth is 25 years old\n"
@@ -2287,7 +2297,7 @@
               "id": "ex-5-4-c",
               "type": "write_code",
               "prompt": "Write a function called all_positive that takes a list of numbers and returns True if all numbers are greater than 0.",
-              "starter_code": "def all_positive(nums):\n    return all(n > 0 for n in nums)\n\nprint(all_positive([1, 5, 3]))\nprint(all_positive([1, -2, 3]))",
+              "starter_code": "def all_positive(nums):\n    # your code here\n    pass\n\nprint(all_positive([1, 5, 3]))\nprint(all_positive([1, -2, 3]))",
               "test_cases": [
                 {
                   "expected_stdout": "True\nFalse\n"
@@ -2400,7 +2410,7 @@
               "id": "ex-6-1-b",
               "type": "write_code",
               "prompt": "Import the math module and use sqrt() to print the square root of 144.",
-              "starter_code": "import math\nprint(math.sqrt(144))",
+              "starter_code": "# your code here",
               "test_cases": [
                 {
                   "expected_stdout": "12.0\n"
@@ -2417,7 +2427,7 @@
               "id": "ex-6-1-c",
               "type": "write_code",
               "prompt": "From the math module, import pi and floor. Print pi rounded down (floored).",
-              "starter_code": "from math import pi, floor\nprint(floor(pi))",
+              "starter_code": "# your code here",
               "test_cases": [
                 {
                   "expected_stdout": "3\n"
@@ -2526,8 +2536,8 @@
             {
               "id": "ex-6-2-b",
               "type": "write_code",
-              "prompt": "Write a print statement that only runs when the file is executed directly (not when imported).",
-              "starter_code": "if __name__ == '__main__':\n    print('Running standalone')",
+              "prompt": "Write a print statement that only runs when the file is executed directly (not when imported). It should print: Running standalone",
+              "starter_code": "# your code here",
               "test_cases": [
                 {
                   "expected_stdout": "Running standalone\n"
@@ -2566,7 +2576,7 @@
               {
                 "heading": "statistics and datetime",
                 "body": "The statistics module has basic statistical functions. The datetime module handles dates and times.",
-                "code": "import statistics\ndata = [2.75, 1.75, 1.25, 0.25, 0.5, 1.25, 3.5]\nprint(statistics.mean(data))     # 1.607...\nprint(statistics.median(data))   # 1.25\nprint(statistics.stdev(data))    # 1.119...\n\nfrom datetime import date, timedelta\ntoday = date.today()\nprint(today)                     # 2026-08-22\nprint(today.year)                # 2026\n\n# Add days\nfuture = today + timedelta(days=7)\nprint(future)                    # 2026-08-29"
+                "code": "import statistics\ndata = [2.75, 1.75, 1.25, 0.25, 0.5, 1.25, 3.5]\nprint(statistics.mean(data))     # 1.607...\nprint(statistics.median(data))   # 1.25\nprint(statistics.stdev(data))    # 1.171...\n\nfrom datetime import date, timedelta\ntoday = date.today()\nprint(today)                     # e.g. 2026-08-22 (today's date)\nprint(today.year)                # e.g. 2026\n\n# Add days\nfuture = today + timedelta(days=7)\nprint(future)                    # 7 days later, e.g. 2026-08-29"
               },
               {
                 "heading": "Worked Example: Math Quiz Game",
@@ -2608,7 +2618,7 @@
               "id": "ex-6-3-b",
               "type": "write_code",
               "prompt": "Use the math module to print the value of pi squared (pi * pi).",
-              "starter_code": "import math\nprint(math.pi ** 2)",
+              "starter_code": "# your code here",
               "test_cases": [
                 {
                   "expected_stdout": "9.869604401089358\n"
@@ -2732,7 +2742,7 @@
               "id": "ex-7-1-b",
               "type": "write_code",
               "prompt": "Print the string 'Hello' right-aligned in a 10-character field using an f-string.",
-              "starter_code": "print(f'{\"Hello\":>10}')",
+              "starter_code": "# your code here",
               "test_cases": [
                 {
                   "expected_stdout": "     Hello\n"
@@ -2748,7 +2758,7 @@
               "id": "ex-7-1-c",
               "type": "write_code",
               "prompt": "Create a variable price = 19.995 and print it formatted as a currency with 2 decimal places.",
-              "starter_code": "price = 19.995\nprint(f'${price:.2f}')",
+              "starter_code": "price = 19.995\n# your code here",
               "test_cases": [
                 {
                   "expected_stdout": "$20.00\n"
@@ -2764,7 +2774,7 @@
               "id": "ex-7-1-d",
               "type": "challenge",
               "prompt": "Print a multiplication table row for 7, showing '7 x 1 = 7' up to '7 x 5 = 35'. Each line should be formatted so the numbers are aligned. Use an f-string with format specifiers.",
-              "starter_code": "n = 7\nfor i in range(1, 6):\n    print(f'{n} x {i} = {n * i:>2}')",
+              "starter_code": "n = 7\n# your code here",
               "test_cases": [
                 {
                   "expected_stdout": "7 x 1 =  7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n"
@@ -2843,7 +2853,7 @@
               "id": "ex-7-2-b",
               "type": "write_code",
               "prompt": "Open a file called 'greeting.txt' in write mode and write 'Good morning!\\n' to it. Then open it in read mode and print the contents.",
-              "starter_code": "with open('greeting.txt', 'w') as f:\n    f.write('Good morning!\\n')\n\nwith open('greeting.txt', 'r') as f:\n    print(f.read())",
+              "starter_code": "# write 'Good morning!\\n' to greeting.txt\n\n# read it back and print the contents",
               "test_cases": [
                 {
                   "expected_stdout": "Good morning!\n\n"
@@ -2879,7 +2889,7 @@
               "id": "ex-7-2-d",
               "type": "challenge",
               "prompt": "Write a program that creates a file called 'numbers.txt' and writes the numbers 1 through 10, one per line. Then read the file back and print the sum of all numbers.",
-              "starter_code": "# Write numbers 1-10 to file\nwith open('numbers.txt', 'w') as f:\n    for n in range(1, 11):\n        f.write(f'{n}\\n')\n\n# Read and sum\ntotal = 0\nwith open('numbers.txt', 'r') as f:\n    for line in f:\n        total += int(line.strip())\n\nprint(total)",
+              "starter_code": "# Write numbers 1-10 to numbers.txt\n\n# Read them back and print the sum",
               "test_cases": [
                 {
                   "expected_stdout": "55\n"
@@ -2947,7 +2957,7 @@
               {
                 "heading": "Deserializing with json.loads()",
                 "body": "Use json.loads() to parse a JSON string back into a Python object.",
-                "code": "json_string = '{\"name\": \"Bob\", \"age\": 25, \"grades\": [88, 76]}'\ndata = json.loads(json_string)\nprint(data['name'])    # Bob\nprint(data['grades'])  # [88, 76]\nprint(type(data))      # <class 'dict'>"
+                "code": "import json\n\njson_string = '{\"name\": \"Bob\", \"age\": 25, \"grades\": [88, 76]}'\ndata = json.loads(json_string)\nprint(data['name'])    # Bob\nprint(data['grades'])  # [88, 76]\nprint(type(data))      # <class 'dict'>"
               },
               {
                 "heading": "Reading and Writing JSON Files",
@@ -2989,7 +2999,7 @@
               "id": "ex-7-3-b",
               "type": "write_code",
               "prompt": "Convert the list [1, 2, 3] to a JSON string with indent=2 and print it.",
-              "starter_code": "import json\nprint(json.dumps([1, 2, 3], indent=2))",
+              "starter_code": "import json\n# your code here",
               "test_cases": [
                 {
                   "expected_stdout": "[\n  1,\n  2,\n  3\n]\n"
@@ -3005,7 +3015,7 @@
               "id": "ex-7-3-c",
               "type": "write_code",
               "prompt": "Given the JSON string '{\"city\": \"Bongao\", \"province\": \"Tawi-Tawi\"}', parse it and print the value of 'city'.",
-              "starter_code": "import json\ndata = json.loads('{\"city\": \"Bongao\", \"province\": \"Tawi-Tawi\"}')\nprint(data['city'])",
+              "starter_code": "import json\ntext = '{\"city\": \"Bongao\", \"province\": \"Tawi-Tawi\"}'\n# your code here",
               "test_cases": [
                 {
                   "expected_stdout": "Bongao\n"
@@ -3022,7 +3032,7 @@
               "id": "ex-7-3-d",
               "type": "challenge",
               "prompt": "Create a list of dictionaries representing 3 people (each with 'name' and 'age'). Write it to 'people.json' using json.dump() with indent=2. Then read it back and print the name of the oldest person.",
-              "starter_code": "import json\n\npeople = [\n    {'name': 'Anna', 'age': 25},\n    {'name': 'Ben', 'age': 30},\n    {'name': 'Eli', 'age': 22}\n]\n\nwith open('people.json', 'w') as f:\n    json.dump(people, f, indent=2)\n\nwith open('people.json', 'r') as f:\n    loaded = json.load(f)\n\noldest = max(loaded, key=lambda p: p['age'])\nprint(oldest['name'])",
+              "starter_code": "import json\n\npeople = [\n    {'name': 'Anna', 'age': 25},\n    {'name': 'Ben', 'age': 30},\n    {'name': 'Eli', 'age': 22}\n]\n\n# write people to people.json, read it back, print the oldest person's name",
               "test_cases": [
                 {
                   "expected_stdout": "Ben\n"
@@ -3130,7 +3140,7 @@
               "id": "ex-8-1-c",
               "type": "write_code",
               "prompt": "Write a function called get_item that takes a list and an index. If the index is valid, return the item. Otherwise, return 'Invalid index'.",
-              "starter_code": "def get_item(lst, idx):\n    if 0 <= idx < len(lst):\n        return lst[idx]\n    return 'Invalid index'\n\nprint(get_item([10, 20, 30], 1))\nprint(get_item([10, 20, 30], 5))",
+              "starter_code": "def get_item(lst, idx):\n    # your code here\n    pass\n\nprint(get_item([10, 20, 30], 1))\nprint(get_item([10, 20, 30], 5))",
               "test_cases": [
                 {
                   "expected_stdout": "20\nInvalid index\n"
@@ -3190,12 +3200,12 @@
               "prompt": "What does this code print?",
               "code": "try:\n    x = int('5')\n    print('Success')\nexcept ValueError:\n    print('Error')\nelse:\n    print('Done')",
               "options": [
-                "Success\\nDone",
+                "Success\nDone",
                 "Success",
-                "Error\\nSuccess",
-                "Error\\nDone"
+                "Error\nSuccess",
+                "Error\nDone"
               ],
-              "answer": "Success\\nDone",
+              "answer": "Success\nDone",
               "explanation": "'5' is a valid integer string, so int('5') succeeds. The try block prints 'Success'. Since no exception, else runs and prints 'Done'.",
               "difficulty": "medium",
               "concept": "try-except",
@@ -3235,7 +3245,7 @@
               "id": "ex-8-2-c",
               "type": "write_code",
               "prompt": "Write a function safe_int that takes a value and returns it as an integer. If conversion fails, return 0.",
-              "starter_code": "def safe_int(value):\n    try:\n        return int(value)\n    except ValueError:\n        return 0\n\nprint(safe_int('42'))\nprint(safe_int('hello'))",
+              "starter_code": "def safe_int(value):\n    # your code here\n    pass\n\nprint(safe_int('42'))\nprint(safe_int('hello'))",
               "test_cases": [
                 {
                   "expected_stdout": "42\n0\n"
@@ -3336,12 +3346,12 @@
               "prompt": "What does this code print?",
               "code": "try:\n    print('A')\n    raise ValueError('Oops')\nexcept ValueError:\n    print('B')\nfinally:\n    print('C')",
               "options": [
-                "A\\nB\\nC",
-                "A\\nC",
-                "A\\nB",
-                "A\\nOops\\nB\\nC"
+                "A\nB\nC",
+                "A\nC",
+                "A\nB",
+                "A\nOops\nB\nC"
               ],
-              "answer": "A\\nB\\nC",
+              "answer": "A\nB\nC",
               "explanation": "'A' prints first. Then raise triggers the except which prints 'B'. Finally always runs and prints 'C'.",
               "difficulty": "medium",
               "concept": "raise-finally",
@@ -3358,16 +3368,17 @@
             {
               "id": "ex-8-3-b",
               "type": "write_code",
-              "prompt": "Write a function called check_positive that takes a number. If it's negative, raise a ValueError with the message 'Number must be positive'. If it's positive, return 'OK'.",
-              "starter_code": "def check_positive(n):\n    if n < 0:\n        raise ValueError('Number must be positive')\n    return 'OK'\n\nprint(check_positive(5))\nprint(check_positive(-3))",
+              "prompt": "Write a function called check_positive that takes a number. If it's negative, raise a ValueError with the message 'Number must be positive'. If it's positive, return 'OK'. The code below calls it and catches the error for you.",
+              "starter_code": "def check_positive(n):\n    # your code here\n    pass\n\nprint(check_positive(5))\ntry:\n    check_positive(-3)\nexcept ValueError as err:\n    print(err)",
               "test_cases": [
                 {
-                  "expected_stdout": "OK\n"
+                  "expected_stdout": "OK\nNumber must be positive\n"
                 }
               ],
               "hints": [
-                "Use if n < 0: raise ValueError(...)",
-                "The exception will be unhandled and crash with -3 (which is fine for this test)."
+                "Use if n < 0: raise ValueError('Number must be positive')",
+                "Otherwise, return 'OK'.",
+                "The try/except at the bottom catches the ValueError and prints its message."
               ],
               "difficulty": "medium",
               "concept": "raise"
@@ -3473,7 +3484,7 @@
               "id": "ex-9-1-b",
               "type": "write_code",
               "prompt": "Define a class called Person with __init__ that sets name and age. Add a method greet that returns 'Hello, my name is name'.",
-              "starter_code": "class Person:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n    \n    def greet(self):\n        return f'Hello, my name is {self.name}'\n\np = Person('Ali', 25)\nprint(p.greet())",
+              "starter_code": "class Person:\n    # your code here\n    pass\n\np = Person('Ali', 25)\nprint(p.greet())",
               "test_cases": [
                 {
                   "expected_stdout": "Hello, my name is Ali\n"
@@ -3508,7 +3519,7 @@
               "id": "ex-9-1-d",
               "type": "challenge",
               "prompt": "Define a class called Rectangle with __init__(self, width, height). Add methods: area() returns width * height, and __str__ returns 'Rectangle: width x height'. Create a 4x5 rectangle, print its area, then print the rectangle itself.",
-              "starter_code": "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n    \n    def area(self):\n        return self.width * self.height\n    \n    def __str__(self):\n        return f'Rectangle: {self.width} x {self.height}'\n\nr = Rectangle(4, 5)\nprint(r.area())\nprint(r)",
+              "starter_code": "class Rectangle:\n    # your code here\n    pass\n\nr = Rectangle(4, 5)\nprint(r.area())\nprint(r)",
               "test_cases": [
                 {
                   "expected_stdout": "20\nRectangle: 4 x 5\n"
@@ -3596,7 +3607,7 @@
                 "Hello from B",
                 "Hello from A",
                 "Error",
-                "Hello from A\\nHello from B"
+                "Hello from A\nHello from B"
               ],
               "answer": "Hello from B",
               "explanation": "B inherits from A but overrides the greet() method, so B's version is called.",
@@ -3616,7 +3627,7 @@
               "id": "ex-9-2-b",
               "type": "write_code",
               "prompt": "Define a base class Animal with __init__(self, name) and a method speak that returns '...'. Define a subclass Duck that overrides speak to return 'Quack! Quack!'. Create a Duck and call speak.",
-              "starter_code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return '...'\n\nclass Duck(Animal):\n    def speak(self):\n        return 'Quack! Quack!'\n\nd = Duck('Donald')\nprint(d.speak())",
+              "starter_code": "class Animal:\n    # your code here\n    pass\n\nclass Duck(Animal):\n    # your code here\n    pass\n\nd = Duck('Donald')\nprint(d.speak())",
               "test_cases": [
                 {
                   "expected_stdout": "Quack! Quack!\n"
@@ -3633,7 +3644,7 @@
               "id": "ex-9-2-c",
               "type": "write_code",
               "prompt": "Create a base class Employee with __init__(self, name, salary). Create a subclass Manager that adds a bonus parameter and uses super() to call Employee's __init__. Add a method get_total that returns salary + bonus.",
-              "starter_code": "class Employee:\n    def __init__(self, name, salary):\n        self.name = name\n        self.salary = salary\n\nclass Manager(Employee):\n    def __init__(self, name, salary, bonus):\n        super().__init__(name, salary)\n        self.bonus = bonus\n    \n    def get_total(self):\n        return self.salary + self.bonus\n\nm = Manager('Alice', 50000, 10000)\nprint(m.get_total())",
+              "starter_code": "class Employee:\n    # your code here\n    pass\n\nclass Manager(Employee):\n    # your code here\n    pass\n\nm = Manager('Alice', 50000, 10000)\nprint(m.get_total())",
               "test_cases": [
                 {
                   "expected_stdout": "60000\n"
@@ -3650,7 +3661,7 @@
               "id": "ex-9-2-d",
               "type": "challenge",
               "prompt": "Build a class hierarchy: Device (brand), Phone(Device) with battery_level, Laptop(Device) with battery_level. Both override a method status() that uses super() to include brand info. Create one of each and print their status.",
-              "starter_code": "class Device:\n    def __init__(self, brand):\n        self.brand = brand\n    def status(self):\n        return f'Device: {self.brand}'\n\nclass Phone(Device):\n    def __init__(self, brand, battery):\n        super().__init__(brand)\n        self.battery = battery\n    def status(self):\n        return f'{super().status()} | Battery: {self.battery}%'\n\nclass Laptop(Device):\n    def __init__(self, brand, battery):\n        super().__init__(brand)\n        self.battery = battery\n    def status(self):\n        return f'{super().status()} | Battery: {self.battery}%'\n\np = Phone('Samsung', 80)\nl = Laptop('Dell', 60)\nprint(p.status())\nprint(l.status())",
+              "starter_code": "class Device:\n    # your code here\n    pass\n\nclass Phone(Device):\n    # your code here\n    pass\n\nclass Laptop(Device):\n    # your code here\n    pass\n\np = Phone('Samsung', 80)\nl = Laptop('Dell', 60)\nprint(p.status())\nprint(l.status())",
               "test_cases": [
                 {
                   "expected_stdout": "Device: Samsung | Battery: 80%\nDevice: Dell | Battery: 60%\n"
@@ -3729,7 +3740,7 @@
               "id": "ex-9-3-b",
               "type": "write_code",
               "prompt": "Write a generator function called even_numbers that takes a max value n and yields even numbers from 0 up to n (inclusive).",
-              "starter_code": "def even_numbers(n):\n    for i in range(0, n + 1, 2):\n        yield i\n\nprint(list(even_numbers(10)))",
+              "starter_code": "def even_numbers(n):\n    # your code here\n    pass\n\nprint(list(even_numbers(10)))",
               "test_cases": [
                 {
                   "expected_stdout": "[0, 2, 4, 6, 8, 10]\n"
@@ -3746,7 +3757,7 @@
               "id": "ex-9-3-c",
               "type": "challenge",
               "prompt": "Write a class called Fibonacci that implements an iterator to generate Fibonacci numbers up to a limit. The sequence starts 0, 1, 1, 2, 3, 5, 8... Test by printing the first 8 numbers.",
-              "starter_code": "class Fibonacci:\n    def __init__(self, limit):\n        self.limit = limit\n        self.a, self.b = 0, 1\n        self.count = 0\n    \n    def __iter__(self):\n        return self\n    \n    def __next__(self):\n        if self.count >= self.limit:\n            raise StopIteration\n        val = self.a\n        self.a, self.b = self.b, self.a + self.b\n        self.count += 1\n        return val\n\nprint(list(Fibonacci(8)))",
+              "starter_code": "class Fibonacci:\n    # your code here\n    pass\n\nprint(list(Fibonacci(8)))",
               "test_cases": [
                 {
                   "expected_stdout": "[0, 1, 1, 2, 3, 5, 8, 13]\n"

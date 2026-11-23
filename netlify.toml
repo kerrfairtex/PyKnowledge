@@ -1,6 +1,7 @@
 [build]
-  publish = "/"
-  functions = "netlify/functions"
+  # Copies only the runtime files into dist/ and verifies them.
+  command = "npm run build"
+  publish = "dist"
 
 [[redirects]]
   from = "/user-guidelines"
@@ -17,8 +18,15 @@
   to = "/index.html"
   status = 200
 
+# The service worker and its version file must never be cached, or learners
+# keep getting the old app after an update.
 [[headers]]
-  for = "/core/service-worker.js"
+  for = "/service-worker.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/core/sw-version.js"
   [headers.values]
     Cache-Control = "no-cache"
 

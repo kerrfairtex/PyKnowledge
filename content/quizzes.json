@@ -589,12 +589,12 @@
           "type": "multiple-choice",
           "question": "def order(item, qty=1): — what does qty=1 do?",
           "options": [
-            "Gives qty a default value of 1",
-            "Makes qty optional AND default to 1",
-            "Both answers are correct",
-            "Forces the caller to always pass 1"
+            "Makes qty optional: it is 1 when the caller leaves it out",
+            "Forces the caller to always pass 1",
+            "Sets qty to 1 even when the caller passes another value",
+            "Causes an error, because defaults are not allowed"
           ],
-          "correctAnswer": 2,
+          "correctAnswer": 0,
           "concept": "functions"
         }
       ]
@@ -1188,7 +1188,7 @@
         {
           "id": "lesson-7-1-q4",
           "type": "fill-blank",
-          "question": "Prefix the string with this single letter to enable brace substitution:  ___f\"Total: {total}\"",
+          "question": "Which single letter goes before the opening quote to make an f-string?  ___\"Total: {total}\"",
           "concept": "formatting",
           "correctAnswer": [
             "f",
@@ -1198,12 +1198,12 @@
         {
           "id": "lesson-7-1-q5",
           "type": "multiple-choice",
-          "question": "What does f\"{price:.2f}\" do to 3.14159?",
+          "question": "What does f\"{price:.2f}\" produce when price is 3.14159?",
           "options": [
-            "Prints 3.14",
-            "Prints 3.14159",
-            "Rounds the variable permanently",
-            "Raises ValueError"
+            "3.14",
+            "3.14159",
+            "It changes price to 3.14 permanently",
+            "It raises ValueError"
           ],
           "correctAnswer": 0,
           "concept": "formatting"
@@ -1372,8 +1372,9 @@
           "question": "int(\"12x\") raises a ___Error.",
           "concept": "exceptions",
           "correctAnswer": [
+            "Value",
             "value",
-            "Value"
+            "ValueError"
           ]
         },
         {
@@ -1609,10 +1610,9 @@
         {
           "id": "lesson-9-2-q5",
           "type": "fill-blank",
-          "question": "Inside a child class, call the parent's initializer using super().__ ___()",
+          "question": "Inside a child class, call the parent's initializer with:  super().___(name)",
           "concept": "inheritance",
           "correctAnswer": [
-            "init__",
             "__init__"
           ]
         }
@@ -1718,7 +1718,7 @@
         {
           "id": "cap-q4",
           "type": "multiple-choice",
-          "question": "What will this print? def f(x): return x * 2; print(f(f(3)))",
+          "question": "Given  def f(x): return x * 2  — what does print(f(f(3))) show?",
           "options": [
             "12",
             "6",

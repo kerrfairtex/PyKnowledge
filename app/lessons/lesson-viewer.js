@@ -159,7 +159,7 @@ function renderExercises(exercises) {
             ${exercise.options.map((opt, i) => `
               <label class="quiz-option">
                 <input type="radio" name="ex-${exercise.id}" value="${i}" required>
-                ${escapeHtml(opt)}
+                <span class="ex-option-text">${escapeHtml(opt)}</span>
               </label>
             `).join('')}
           </fieldset>
@@ -459,9 +459,15 @@ function initializeCodeEditors(exercises) {
               showExerciseFeedback(exercise.id, 'error', '[FAIL] The code is unchanged. Fix the bug first.');
               return;
             }
-            const ref = await executePython(exercise.solution_code, '');
-            if (ref.error) throw new Error('Reference solution failed to run: ' + ref.error);
-            cases = [{ expected_stdout: ref.output }];
+            // Exercises that read input() supply their own test_cases (with
+            // stdin). Otherwise the expected output comes from running the
+            // reference fix — with empty stdin, which would pop up prompt()
+            // dialogs for any input() call, so that path is only for no-input code.
+            if (!cases.length) {
+              const ref = await executePython(exercise.solution_code, '');
+              if (ref.error) throw new Error('Reference solution failed to run: ' + ref.error);
+              cases = [{ expected_stdout: ref.output }];
+            }
           }
           result = await gradeExercise(code, cases, executePython);
         } catch (err) {

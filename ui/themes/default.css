@@ -637,6 +637,14 @@ body {
   cursor: pointer;
 }
 
+/* Predicted output can span several lines: keep its line breaks. */
+.ex-option-text {
+  white-space: pre-line;
+  vertical-align: top;
+  display: inline-block;
+  font-family: var(--font-mono, monospace);
+}
+
 .quiz-option:hover {
   background: var(--color-bg);
   border-radius: var(--radius);

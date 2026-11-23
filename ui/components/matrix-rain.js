@@ -186,7 +186,7 @@ function writeFx(v) {
 // ---- public API ----
 export function startRain() {
   if (typeof performance !== 'undefined' && performance.mark) {
-    try { performance.mark('rain-init'); } catch {}
+    try { performance.mark('rain-init'); } catch { /* marks are optional */ }
   }
   applyState();
   if (!themeObs) {

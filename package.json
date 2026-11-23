@@ -1,6 +1,6 @@
 {
   "name": "pyknowledge",
-  "version": "0.22.8",
+  "version": "0.22.11",
   "description": "Offline Python Learning Platform for TRAC/BARMM/CHED curriculum",
   "private": true,
   "type": "module",
@@ -10,6 +10,8 @@
   "scripts": {
     "start": "npm run start:client",
     "start:client": "npx --yes serve -s . -l 8080",
+    "build": "node scripts/render-build.js && node scripts/build-user-guidelines.js && node tests/sw-version-check.cjs && node scripts/build-dist.mjs",
+    "preview": "npm run build && npx --yes serve dist -l 8080",
     "start:server": "npm run start -w pyknowledge-server",
     "dev:server": "npm run dev -w pyknowledge-server",
     "db:up": "docker compose up -d",

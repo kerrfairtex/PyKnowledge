@@ -322,6 +322,7 @@ function renderRegister(main, onAuthenticated) {
                 <button type="button" class="os-key" data-key="6" aria-label="6">6</button>
                 <button type="button" class="os-key" data-key="7" aria-label="7">7</button>
                 <button type="button" class="os-key" data-key="8" aria-label="8">8</button>
+                <button type="button" class="os-key" data-key="9" aria-label="9">9</button>
                 <button type="button" class="os-key os-key-back" data-key="backspace" aria-label="Backspace">⌫</button>
                 <button type="button" class="os-key" data-key="0" aria-label="0">0</button>
                 <button type="button" class="os-key os-key-enter" data-key="enter" aria-label="Create">CREATE</button>
