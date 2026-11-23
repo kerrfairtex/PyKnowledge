@@ -56,5 +56,9 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "overrides": {
+    "mysql2": "^3.22.0",
+    "minimatch": "^11.0.1"
   }
 }
