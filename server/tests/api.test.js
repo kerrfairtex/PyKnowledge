@@ -93,3 +93,23 @@ describe('Auth API - validation only', () => {
     expect(res.status).toBe(401);
   });
 });
+describe('Auth API - sign-up cannot pick a role', () => {
+  test('POST /api/auth/register ignores role: ADMIN and creates a STUDENT', async () => {
+    prisma.user.findUnique.mockResolvedValue(null);
+    prisma.institution.findFirst.mockResolvedValue({ id: 'inst-1', name: 'TRAC' });
+    let created;
+    prisma.user.create.mockImplementation(async ({ data }) => ({
+      ...((created = data), {}),
+      id: 'u-1', email: data.email, displayName: data.displayName, role: data.role,
+      institutionId: data.institutionId, createdAt: new Date()
+    }));
+
+    const res = await request(app)
+      .post('/api/auth/register')
+      .send({ email: 'evil@example.test', password: 'Secret123!', displayName: 'Evil', role: 'ADMIN' });
+
+    expect(res.status).toBe(201);
+    expect(created.role).toBe('STUDENT');
+    expect(res.body.user.role).toBe('STUDENT');
+  });
+});

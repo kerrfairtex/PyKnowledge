@@ -4,7 +4,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  // Connection URL: prisma.config.ts (CLI) and src/lib/prisma.js (runtime).
 }
 
 enum UserRole {

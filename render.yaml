@@ -47,8 +47,9 @@ services:
     repo: https://github.com/kerrfairtex/PyKnowledge
     branch: main
     autoDeploy: true
-    buildCommand: cd server && npm install
-    startCommand: cd server && node src/index.js
+    # Prisma 7: generate the client at build time; apply migrations on start.
+    buildCommand: npm ci && npm run db:generate
+    startCommand: npm run db:migrate && npm run start:server
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV

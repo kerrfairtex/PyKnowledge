@@ -9,8 +9,9 @@ const router = Router();
 const registerSchema = z.object({
   email: z.string().email(),
   password: z.string().min(6),
-  displayName: z.string().min(2).max(60),
-  role: z.enum(['STUDENT', 'INSTRUCTOR', 'ADMIN']).optional()
+  displayName: z.string().min(2).max(60)
+  // No `role` here: public sign-up must never let a caller pick INSTRUCTOR or
+  // ADMIN. Unknown keys (including `role`) are stripped by zod.
 });
 
 const loginSchema = z.object({
@@ -20,7 +21,7 @@ const loginSchema = z.object({
 
 router.post('/register', asyncHandler(async (req, res) => {
   const data = registerSchema.parse(req.body);
-  const result = await registerUser(data);
+  const result = await registerUser({ ...data, role: 'STUDENT' });
   res.status(201).json(result);
 }));
 

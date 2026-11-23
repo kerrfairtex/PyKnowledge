@@ -1,9 +1,8 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '../src/lib/prisma.js';
 import { readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
-const prisma = new PrismaClient();
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
 async function main() {

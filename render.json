@@ -7,8 +7,8 @@
       "repo": "https://github.com/kerrfairtex/PyKnowledge",
       "branch": "main",
       "runtime": "node",
-      "buildCommand": "cd server && npm install && npx prisma generate",
-      "startCommand": "cd server && node src/index.js",
+      "buildCommand": "npm ci && npm run db:generate",
+      "startCommand": "npm run db:migrate && npm run start:server",
       "envVars": [
         {
           "key": "NODE_ENV",
@@ -47,8 +47,8 @@
       "name": "pyknowledge-client",
       "repo": "https://github.com/kerrfairtex/PyKnowledge",
       "branch": "main",
-      "buildCommand": "node scripts/render-build.js && node scripts/build-user-guidelines.js && node tests/sw-version-check.cjs",
-      "publishPath": ".",
+      "buildCommand": "npm ci && npm run build",
+      "publishPath": "dist",
       "envVars": [
         {
           "key": "API_URL",

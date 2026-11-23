@@ -15,6 +15,7 @@ RUN npm ci
 # Generate Prisma client
 WORKDIR /app/server
 COPY server/prisma/ ./prisma/
+COPY server/prisma.config.ts ./
 RUN npx prisma generate
 
 # ── Production image ──────────────────────────────────
