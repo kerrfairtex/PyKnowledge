@@ -326,7 +326,7 @@ function showQuizQuestions(main, quiz, lessonsData) {
       return `
         <fieldset class="quiz-question">
           <legend>${escapeHtml(q.question)}</legend>
-          <input type="text" name="q${i}" class="quiz-input" required placeholder="Your answer" autocomplete="off">
+          <input type="text" name="q${i}" class="quiz-input" required placeholder="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
         </fieldset>`;
     }
     return '';

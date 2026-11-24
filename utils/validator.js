@@ -7,10 +7,26 @@ function isBlank(value) {
   return value === null || value === undefined || value === '';
 }
 
-// Fill-blank answers are compared with ALL whitespace removed, so `print( )`,
-// `print ()` and ` PRINT() ` all match `print()`.
+// Fill-blank answers are forgiving about things that are not the point of the
+// question, so phone users are not marked wrong for their keyboard:
+//  - all whitespace and letter case are ignored (`print( )` == `PRINT()`)
+//  - straight and curly quotes are ignored (`"w"`, `“w”`, `'w'` == `w`)
+//  - a trailing `()` or full stop/colon/semicolon/comma is ignored
+//    (`max()` == `max`, `break.` == `break`)
 function normalizeFill(value) {
-  return String(value).replace(/\s+/g, '').toLowerCase();
+  return String(value)
+    .replace(/[\u2018\u2019\u201A\u201B\u201C\u201D\u201E\u201F\u00B4`'"]/g, '')
+    .replace(/\s+/g, '')
+    .toLowerCase()
+    .replace(/[.;:,!]+$/, '')
+    .replace(/\(\)$/, '');
+}
+
+// `json.loads`, `fruits.append`, `super().__init__`: the learner typed the
+// object in front of the blank too. Keep only the part after the last dot.
+function afterLastDot(normalized) {
+  const i = normalized.lastIndexOf('.');
+  return i > 0 && i < normalized.length - 1 ? normalized.slice(i + 1).replace(/\(\)$/, '') : null;
 }
 
 export function validateAnswer(question, userAnswer) {
@@ -29,7 +45,9 @@ export function validateAnswer(question, userAnswer) {
     if (normalized === '') return false;
     const expected = (Array.isArray(question.correctAnswer) ? question.correctAnswer : [question.correctAnswer])
       .map(normalizeFill);
-    return expected.includes(normalized);
+    if (expected.includes(normalized)) return true;
+    const tail = afterLastDot(normalized);
+    return tail !== null && expected.some((e) => !e.includes('.') && e === tail);
   }
   return false;
 }

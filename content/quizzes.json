@@ -99,7 +99,9 @@
           "question": "What symbol is used to assign a value to a variable?",
           "correctAnswer": [
             "=",
-            "equals"
+            "equals",
+            "equal sign",
+            "equals sign"
           ],
           "concept": "variable-assignment"
         },
@@ -295,7 +297,8 @@
           "question": "Which loop type is best when you know the exact number of repetitions: a ___ loop?",
           "concept": "for-loop",
           "correctAnswer": [
-            "for"
+            "for",
+            "for loop"
           ]
         }
       ]
@@ -708,7 +711,8 @@
           "question": "Variables created inside a function have ___ scope — they cannot be seen outside it.",
           "concept": "scope",
           "correctAnswer": [
-            "local"
+            "local",
+            "local scope"
           ]
         }
       ]
@@ -1057,7 +1061,8 @@
           "question": "Any Python file can serve as a module and be brought in with the ___ statement.",
           "concept": "modules",
           "correctAnswer": [
-            "import"
+            "import",
+            "import statement"
           ]
         },
         {
