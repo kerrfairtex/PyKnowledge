@@ -1,8 +1,8 @@
 {
-  "version": "0.22.13",
+  "version": "0.22.14",
   "hashes": {
     "/": "__dir__",
-    "/index.html": "9df34e9b3dda",
+    "/index.html": "46a58cfdad81",
     "/privacy.html": "075e4fdbfacf",
     "/manifest.json": "a5c796258c49",
     "/core/engine.js": "a9bea39faf1e",
@@ -12,7 +12,7 @@
     "/core/storage.js": "f7e5c642575c",
     "/core/idb.js": "5855c95b63ea",
     "/core/errors.js": "247e427ce49f",
-    "/core/version.js": "b4e56a343e55",
+    "/core/version.js": "84fbc04b6185",
     "/app/dashboard/dashboard.js": "1e8936937ac6",
     "/app/lessons/lesson-viewer.js": "59525c8e220d",
     "/app/quizzes/quiz-engine.js": "feaa64c56502",
@@ -68,7 +68,7 @@
     "/content/lessons.json": "b275ee2b3f57",
     "/content/quizzes.json": "4876589e347a",
     "/content/reference.json": "2b7a4f080921",
-    "/core/sw-version.js": "641c540cee30",
+    "/core/sw-version.js": "70c54809d115",
     "/ui/assets/icon-192.png": "21529772fec6",
     "/ui/assets/icon-512.png": "be4f9dc207b7",
     "/ui/assets/maskable-icon-192.png": "91c53693f257",

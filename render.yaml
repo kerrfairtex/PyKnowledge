@@ -3,7 +3,7 @@
 #
 # After first deploy:
 #   1. Set CORS_ORIGIN on the API service to your static site URL
-#      (https://pyknowledge-client.onrender.com)
+#      (https://pyknowledge.onrender.com)
 #   2. Set API_URL on the static site to your API URL
 #      (https://pyknowledge-api.onrender.com)
 #   3. Run migrations: npm run db:migrate -w pyknowledge-server
@@ -23,6 +23,26 @@ services:
       - key: API_URL
         value: "" # ← set to https://pyknowledge-api.onrender.com after deploy
     headers:
+      # Security headers. Keep in sync with netlify.toml and vercel.json
+      # (npm run build checks they match).
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.onrender.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+      - path: /*
+        name: X-Content-Type-Options
+        value: "nosniff"
+      - path: /*
+        name: X-Frame-Options
+        value: "SAMEORIGIN"
+      - path: /*
+        name: Referrer-Policy
+        value: "strict-origin-when-cross-origin"
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: "same-origin"
       - path: /service-worker.js
         name: Cache-Control
         value: "no-cache"
@@ -65,7 +85,7 @@ services:
           name: pyknowledge-db
           property: connectionString
       - key: CORS_ORIGIN
-        value: "" # ← set to https://pyknowledge-client.onrender.com after deploy
+        value: "https://pyknowledge.onrender.com" # comma-separate extra origins
 
 databases:
   # ── PostgreSQL ──────────────────────────────────────────────────

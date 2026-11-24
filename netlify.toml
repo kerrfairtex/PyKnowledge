@@ -13,10 +13,20 @@
   to = "/user-guidelines/:splat"
   status = 200
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# No catch-all rewrite: the app uses #/ routes, so unknown paths should get a
+# real 404 (404.html) instead of a 200 copy of the home page.
+
+# Security headers for every page. Keep in sync with render.yaml and vercel.json
+# (npm run build checks they match).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.onrender.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Cross-Origin-Opener-Policy = "same-origin"
 
 # The service worker and its version file must never be cached, or learners
 # keep getting the old app after an update.
@@ -39,3 +49,8 @@
   for = "/user-guidelines/*"
   [headers.values]
     Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/ui/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

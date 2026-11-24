@@ -113,3 +113,32 @@ describe('Auth API - sign-up cannot pick a role', () => {
     expect(res.body.user.role).toBe('STUDENT');
   });
 });
+
+describe('Hardening', () => {
+  test('responses carry security headers and hide Express', async () => {
+    const res = await request(app).get('/api/health');
+    expect(res.headers['x-content-type-options']).toBe('nosniff');
+    expect(res.headers['content-security-policy']).toBeDefined();
+    expect(res.headers['x-powered-by']).toBeUndefined();
+  });
+
+  test('login is rate limited per IP', async () => {
+    const fresh = createApp();
+    let last;
+    for (let i = 0; i < 21; i++) {
+      last = await request(fresh).post('/api/auth/login').send({ email: 'x' });
+    }
+    expect(last.status).toBe(429);
+  });
+
+  test('server refuses to start in production without JWT_SECRET', async () => {
+    const { spawnSync } = await import('node:child_process');
+    const env = { ...process.env, NODE_ENV: 'production' };
+    delete env.JWT_SECRET;
+    const r = spawnSync(process.execPath, ['-e', "import('./src/config.js')"], {
+      cwd: new URL('..', import.meta.url).pathname, env, encoding: 'utf8'
+    });
+    expect(r.status).not.toBe(0);
+    expect(r.stderr).toMatch(/JWT_SECRET must be set/);
+  });
+});
