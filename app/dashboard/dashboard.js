@@ -25,6 +25,8 @@
 import { checkPrerequisite, validateProgressIntegrity } from '../../storage/progress.js';
 import { escapeHtml } from '../../utils/sanitize.js';
 import { getActiveUser } from '../../storage/auth.js';
+import { getQuizRecord } from '../../core/storage.js';
+import { startTour, tourStatus, dashboardTourSteps } from '../../ui/components/guided-tour.js';
 
 // ---- Prerequisite / completion state -----------------------------------
 
@@ -168,7 +170,7 @@ function pickTrivia() {
 // ---- Up next: the one thing to do now ---------------------------------
 // Says where the learner is (module X of N, lesson Y of Z), what the steps
 // of a lesson are, and gives one big button. Nothing else competes with it.
-function primaryContinueButton(modules, progress) {
+function primaryContinueButton(modules, progress, finalQuiz = null) {
   for (let mi = 0; mi < modules.length; mi++) {
     const m = modules[mi];
     const { done, total } = moduleCompletion(m, progress);
@@ -193,10 +195,30 @@ function primaryContinueButton(modules, progress) {
         </section>`;
     }
   }
+  // Every lesson passed: the course ends with the final quiz.
+  const fin = finalQuiz;
+  if (fin && !getQuizRecord(fin.id).passed) {
+    return `
+        <section class="dash-primary dash-next dash-next--final" aria-labelledby="dash-next-title">
+          <p class="dash-next-kicker">Up next · Last step · Final quiz</p>
+          <h2 id="dash-next-title" class="dash-next-title">${escapeHtml(fin.title.replace(/^Final Capstone:\s*/, 'Final quiz: '))}</h2>
+          <p class="dash-next-module">All ${modules.length} modules done. ${fin.questions.length} questions from every module. Pass with 70% to complete the course.</p>
+          <a class="btn btn-primary btn-lg dash-next-btn" href="#/quiz/${encodeURIComponent(fin.id)}">START: Final quiz</a>
+        </section>`;
+  }
   return `
     <div class="dash-primary">
-      <span class="dash-all-done">&#10003; All modules complete</span>
+      <span class="dash-all-done">&#10003; Course complete. Every module${fin ? ' and the final quiz' : ''} passed.</span>
     </div>`;
+}
+
+// ---- Tour replay request (set by the account menu before navigating here) --
+function consumeTourRequest() {
+  try {
+    if (sessionStorage.getItem('pk-tour-request') !== 'dashboard') return false;
+    sessionStorage.removeItem('pk-tour-request');
+    return true;
+  } catch { return false; }
 }
 
 // ---- Greeting (time-aware, uses the signed-in user's name) ----------------
@@ -211,7 +233,7 @@ function greetUser() {
 
 // ---- Render --------------------------------------------------------------
 
-export async function renderDashboard(main, _params, _route, lessonsData) {
+export async function renderDashboard(main, _params, _route, lessonsData, quizzesData = null) {
   // Stale-render guard: only the latest invocation may paint.
   const renderId = Symbol('dashboard-render');
   renderDashboard._latest = renderId;
@@ -230,6 +252,9 @@ export async function renderDashboard(main, _params, _route, lessonsData) {
   const totalDone = progress.completedLessons.length;
   const stats = curriculumStats(modules);
   const overallPct = totalLessons ? Math.round((totalDone / totalLessons) * 100) : 0;
+  // The course's last step: a special assessment whose id is not a lesson id.
+  const finalQuiz = ((quizzesData && quizzesData.quizzes) || [])
+    .find((q) => q.lessonId && q.id !== q.lessonId) || null;
 
   // Resolve ALL module cards before painting once — no out-of-order flicker.
   const cardsHtml = (await Promise.all(
@@ -251,10 +276,13 @@ export async function renderDashboard(main, _params, _route, lessonsData) {
 
       <header class="dash-head">
         <p class="os-boot-line" aria-hidden="true">$ whoami</p>
-        <h1 id="dash-greeting">${greetUser()}</h1>
+        <div class="dash-head-row">
+          <h1 id="dash-greeting">${greetUser()}</h1>
+          <button type="button" class="dash-howto-btn" id="dash-howto">How it works</button>
+        </div>
       </header>
 
-      ${primaryContinueButton(modules, progress)}
+      ${primaryContinueButton(modules, progress, finalQuiz)}
 
       <section class="dash-overall" aria-label="Overall progress">
         <div class="dash-overall-row">
@@ -299,6 +327,19 @@ export async function renderDashboard(main, _params, _route, lessonsData) {
 
     </div>
   `;
+
+  // Guided tour: offered once per profile, replayable from "How it works".
+  const runTour = () => {
+    const next = main.querySelector('.dash-next-btn');
+    startTour(dashboardTourSteps({
+      nextHref: next ? next.getAttribute('href') : null,
+      nextLabel: totalDone > 0 ? 'Continue learning' : 'Start my first lesson',
+      modules: modules.length,
+      finalQuestions: finalQuiz ? finalQuiz.questions.length : 10
+    }), { name: 'dashboard' });
+  };
+  main.querySelector('#dash-howto')?.addEventListener('click', runTour);
+  if (consumeTourRequest() || (!tourStatus('dashboard') && totalDone === 0)) runTour();
 
   if (flash) {
     clearFlashFromUrl();

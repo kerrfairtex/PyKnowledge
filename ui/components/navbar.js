@@ -56,6 +56,10 @@ export function renderNavbar(container) {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5V6.5"/></svg>
               <span>My progress</span>
             </a>
+            <button type="button" role="menuitem" class="nav-dialog-item" id="btn-howto">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16M4 12h10M4 19h6"/><path d="m16 16 3 3 3-3"/></svg>
+              <span>How it works (tour)</span>
+            </button>
             <a role="menuitem" href="#/about" class="nav-dialog-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
               <span>About this app</span>
@@ -130,6 +134,19 @@ export function renderNavbar(container) {
       trig.focus();
     });
     dlg.addEventListener('cancel', () => trig.focus());
+  }
+
+  // "How it works": replay the guided tour on the dashboard.
+  const howtoBtn = document.getElementById('btn-howto');
+  if (howtoBtn && !howtoBtn.dataset.wired) {
+    howtoBtn.dataset.wired = '1';
+    howtoBtn.addEventListener('click', () => {
+      if (dlg && dlg.open) dlg.close();
+      const onDash = document.getElementById('dash-howto');
+      if (onDash) { onDash.click(); return; }
+      try { sessionStorage.setItem('pk-tour-request', 'dashboard'); } catch { /* storage blocked */ }
+      window.location.hash = '#/dashboard';
+    });
   }
 
   const logoutBtn = document.getElementById('btn-logout');

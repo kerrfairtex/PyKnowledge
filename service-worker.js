@@ -42,6 +42,7 @@ const STATIC_ASSETS = [
   '/ui/themes/library.css',
   '/ui/themes/about.css',
   '/ui/components/navbar.js',
+  '/ui/components/guided-tour.js',
   '/ui/components/progress-bar.js',
   '/ui/components/video-player.js',
   '/ui/components/toast.js',

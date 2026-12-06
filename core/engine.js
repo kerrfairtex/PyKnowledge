@@ -116,7 +116,7 @@ async function initApp() {
 
     registerRoute('/dashboard', (m, p, r) => {
       clearFrontPageLayout();
-      renderDashboard(m, p, r, lessonsData);
+      renderDashboard(m, p, r, lessonsData, quizzesData);
       updateNavbarActiveState();
     });
 

@@ -234,7 +234,11 @@ export function recordSummaryHtml(quizId) {
     </div>`;
 }
 
+// Set by renderQuiz so the result screen can find the final quiz.
+let allQuizzes = [];
+
 export function renderQuiz(main, quizId, quizzesData, lessonsData) {
+  allQuizzes = (quizzesData && quizzesData.quizzes) || [];
   const quiz = quizzesData.quizzes.find((q) => q.id === quizId);
   if (!quiz) {
     renderNotFound(main, 'Quiz');
@@ -251,6 +255,22 @@ export function renderQuiz(main, quizId, quizzesData, lessonsData) {
     const idx = mod.lessons.findIndex((l) => l.id === gateLessonId);
     if (idx > -1) { lessonModule = mod; lessonIndex = idx; break; }
   }
+  // The final quiz (a special assessment, id differs from its lessonId) opens
+  // only once every lesson in the course is passed.
+  if (quiz.lessonId && quiz.id !== quiz.lessonId) {
+    const all = (lessonsData.modules || []).flatMap((m) => m.lessons);
+    const left = all.filter((l) => !progress.completedLessons.includes(l.id));
+    if (left.length) {
+      main.innerHTML = `
+        <div class="error-card" role="alert">
+          <h2>Quiz Locked</h2>
+          <p>The final quiz opens after you pass every lesson. ${left.length} of ${all.length} to go.</p>
+          <a href="#/lesson/${escapeHtml(left[0].id)}" class="btn btn-primary">Go to next lesson</a>
+        </div>`;
+      return;
+    }
+  }
+
   if (lessonModule && lessonIndex > 0) {
     const prevLesson = lessonModule.lessons[lessonIndex - 1];
     if (!progress.completedLessons.includes(prevLesson.id)) {
@@ -524,6 +544,10 @@ function handleQuizSubmit(main, quiz, lessonsData, questions, answers) {
           const nextMod = lessonsData.modules.find((m) => m.id === `module-${modNum + 1}`);
           if (nextMod && nextMod.lessons.length > 0) {
             continueHref = `#/lesson/${escapeHtml(nextMod.lessons[0].id)}`;
+          } else {
+            // Last lesson of the course: the final quiz is the next step.
+            const finalQ = allQuizzes.find((q) => q.lessonId && q.id !== q.lessonId);
+            if (finalQ) continueHref = `#/quiz/${escapeHtml(finalQ.id)}`;
           }
         }
       }
@@ -537,9 +561,13 @@ function handleQuizSubmit(main, quiz, lessonsData, questions, answers) {
       const moduleNum = parseInt(String(moduleId).split('-')[1], 10) || 0;
       const nextModuleNum = moduleNum + 1;
       const hasNext = lessonsData.modules.some((m) => m.id === `module-${nextModuleNum}`);
-      unlockLine = hasNext
-        ? `<p class="quiz-unlock">Module ${nextModuleNum} is now open.</p>`
-        : '<p class="quiz-unlock">Course complete. You have passed every module.</p>';
+      const lessonIsLastInModule = (lessonsData.modules.find((m) => m.id === moduleId) || { lessons: [] })
+        .lessons.slice(-1)[0]?.id === lessonId;
+      unlockLine = !lessonIsLastInModule
+        ? ''
+        : hasNext
+          ? `<p class="quiz-unlock">Module ${nextModuleNum} is now open.</p>`
+          : '<p class="quiz-unlock">All modules passed. The final quiz is now open: pass it to complete the course.</p>';
     }
 
     resultsEl.innerHTML = `

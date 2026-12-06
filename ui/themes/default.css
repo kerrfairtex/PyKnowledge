@@ -2756,3 +2756,145 @@ body {
 .lesson-item.is-next .lesson-item-num { border-color: var(--ok); color: var(--ok); }
 .lesson-item-state { flex: none; font-size: 0.6875rem; }
 .module-detail .btn-primary { white-space: normal; text-align: center; }
+
+/* ==========================================================================
+   v0.22.18 — guided tour, "How it works", lesson quiz bar, tappable steps
+   ========================================================================== */
+
+/* ---- Guided tour (ui/components/guided-tour.js) ---- */
+.tour-root { position: fixed; inset: 0; z-index: 1000; }
+.tour-blocker { position: absolute; inset: 0; }
+.tour-root.is-centered .tour-blocker { background: rgba(2, 6, 10, 0.72); }
+.tour-spot {
+  position: fixed;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px var(--ok), 0 0 0 9999px rgba(2, 6, 10, 0.72);
+  pointer-events: none;
+  transition: top .25s var(--ease), left .25s var(--ease), width .25s var(--ease), height .25s var(--ease);
+}
+.tour-root.is-centered .tour-spot { display: none; }
+.tour-card {
+  position: fixed;
+  top: 50%;
+  margin: 0;
+  padding: 20px;
+  background: var(--panel, #08131a);
+  color: var(--text);
+  border: 1px solid var(--ok);
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  font-family: var(--font-sans);
+  outline: none;
+}
+.tour-root.is-centered .tour-card { transform: translateY(-50%); }
+.tour-count {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.tour-title { margin: 0 0 8px; font-size: 1.1875rem; line-height: 1.3; color: var(--text); }
+.tour-body { margin: 0; font-size: 0.9875rem; line-height: 1.55; color: var(--text); }
+.tour-dots { display: flex; gap: 6px; margin: 14px 0 0; }
+.tour-dots span { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--dim); }
+.tour-dots span.is-on { background: var(--ok); border-color: var(--ok); }
+.tour-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+}
+.tour-actions-end { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+.tour-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.tour-btn--primary { background: var(--ok); color: #03130b; border: 1px solid var(--ok); }
+.tour-btn--ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.tour-btn--text { background: none; border: 0; color: var(--dim); padding: 0 4px; text-decoration: underline; text-underline-offset: 3px; }
+.tour-btn:focus-visible { outline: 3px solid var(--info); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .tour-spot { transition: none; } }
+@media (forced-colors: active) {
+  .tour-spot { outline: 3px solid Highlight; }
+  .tour-card { border: 2px solid CanvasText; }
+}
+
+/* ---- Dashboard: "How it works" next to the greeting ---- */
+.dash-head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.dash-head-row h1 { margin: 0; }
+.dash-howto-btn {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.dash-howto-btn::before { content: '? '; color: var(--ok); font-family: var(--font-mono); }
+.dash-howto-btn:hover { border-color: var(--ok); }
+
+/* ---- Lesson: steps are buttons that jump to each part ---- */
+.lesson-steps li { display: block; }
+.lesson-step {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px;
+  margin: 0;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+.lesson-step:hover:not(:disabled) { border-color: var(--line); }
+.lesson-step:disabled { opacity: 0.5; cursor: default; }
+.lesson-steps li:first-child .lesson-step-num,
+.lesson-steps.is-complete .lesson-step-num { border-color: var(--ok); color: var(--ok); }
+.lesson-steps li:last-child .lesson-step { border-color: var(--ok); }
+
+/* ---- Lesson: quiz bar pinned above the tab bar ---- */
+.lesson-viewer { padding-bottom: 96px; }
+.lesson-dock {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 80;
+  width: min(760px, calc(100vw - 16px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 14px;
+  background: var(--panel, #08131a);
+  border: 1px solid var(--ok);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: opacity .2s var(--ease), transform .2s var(--ease);
+}
+@media (max-width: 720px) { .lesson-dock { bottom: calc(60px + env(safe-area-inset-bottom, 0px)); } }
+.lesson-dock.is-hidden { opacity: 0; transform: translate(-50%, 12px); pointer-events: none; visibility: hidden; }
+.lesson-dock-text { flex: 1; min-width: 0; font-size: 0.875rem; line-height: 1.35; color: var(--text); }
+.lesson-dock-btn { flex: none; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .lesson-dock { transition: none; } }

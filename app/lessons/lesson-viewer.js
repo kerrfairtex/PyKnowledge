@@ -11,6 +11,7 @@ import { animatePageEnter } from '../../ui/components/animations.js';
 import { createCodeEditor } from '../../ui/components/code-editor.js';
 import { executePython } from '../../lib/python-executor.js';
 import { isAuthenticated, hasProfiles } from '../../storage/auth.js';
+import { startTour, tourStatus, isTourOpen, lessonHintSteps } from '../../ui/components/guided-tour.js';
 
 export function renderLessonViewer(main, lessonId, lessonsData, quizzesData) {
   let lesson = null;
@@ -115,6 +116,7 @@ export function renderLessonViewer(main, lessonId, lessonsData, quizzesData) {
         ${exercisesHtml}
       </section>` : ''}
       ${renderLessonFooter(lessonComplete, lessonId, moduleId, nextLesson, prevLesson, currentQuizTitle)}
+      ${lessonDockHtml(lessonComplete, lessonId, nextLesson, nextModuleFirstLesson(lessonsData, mod, nextLesson))}
     </article>`;
 
   if (parsed.hasVideo) {
@@ -126,6 +128,7 @@ export function renderLessonViewer(main, lessonId, lessonsData, quizzesData) {
   initializeCodeEditors(lesson.exercises);
 
   animatePageEnter(main.querySelector('.page-content'));
+  wireLessonWayfinding(main);
 }
 
 // "You are here" strip: Dashboard / Module N / Lesson X of Y, plus the three
@@ -147,8 +150,84 @@ function lessonTrailHtml(lessonsData, mod, lessonIndex, lessonComplete, exercise
       </nav>
       <ol class="lesson-steps${lessonComplete ? ' is-complete' : ''}" aria-label="Steps in this lesson">
         ${steps.map(([name, note], i) => `
-        <li><span class="lesson-step-num" aria-hidden="true">${lessonComplete ? '&#10003;' : i + 1}</span><span><strong>${name}</strong> <span class="lesson-step-note">${escapeHtml(note)}</span></span></li>`).join('')}
+        <li><button type="button" class="lesson-step" data-jump="${name.toLowerCase()}"><span class="lesson-step-num" aria-hidden="true">${lessonComplete ? '&#10003;' : i + 1}</span><span><strong>${name}</strong> <span class="lesson-step-note">${escapeHtml(note)}</span></span></button></li>`).join('')}
       </ol>`;
+}
+
+// After the last lesson of a module, "next" is the first lesson of the next
+// module (or null at the end of the course).
+function nextModuleFirstLesson(lessonsData, mod, nextLesson) {
+  if (nextLesson) return null;
+  const i = lessonsData.modules.indexOf(mod);
+  const nm = lessonsData.modules[i + 1];
+  return nm && nm.lessons.length ? nm.lessons[0] : null;
+}
+
+// The quiz is the only way forward, and it sits at the end of a long page.
+// This bar keeps it one tap away; it hides itself once the page's own
+// footer buttons are on screen so the two never show at once.
+function lessonDockHtml(lessonComplete, lessonId, nextLesson, nextModuleLesson) {
+  if (!lessonComplete) {
+    return `
+      <div class="lesson-dock" role="region" aria-label="Next step">
+        <span class="lesson-dock-text"><strong>Step 3:</strong> pass the quiz (70%) to open the next lesson</span>
+        <a class="btn btn-primary lesson-dock-btn" href="#/quiz/${escapeHtml(lessonId)}">Take the quiz</a>
+      </div>`;
+  }
+  const next = nextLesson || nextModuleLesson;
+  return `
+      <div class="lesson-dock is-done" role="region" aria-label="Next step">
+        <span class="lesson-dock-text"><strong>&#10003; Lesson passed.</strong> ${next ? '' : 'Back to your path for what comes next.'}</span>
+        ${next
+          ? `<a class="btn btn-primary lesson-dock-btn" href="#/lesson/${escapeHtml(next.id)}">Next lesson</a>`
+          : '<a class="btn btn-primary lesson-dock-btn" href="#/dashboard">Your path</a>'}
+      </div>`;
+}
+
+function wireLessonWayfinding(main) {
+  const article = main.querySelector('.lesson-viewer');
+  if (!article) return;
+  const smooth = !(typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  const targets = {
+    read: article.querySelector('.lesson-content'),
+    practice: article.querySelector('.lesson-exercises'),
+    quiz: article.querySelector('.lesson-actions')
+  };
+  if (!targets.practice) {
+    const btn = article.querySelector('[data-jump="practice"]');
+    if (btn) btn.disabled = true;
+  }
+  article.querySelectorAll('[data-jump]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const el = targets[btn.getAttribute('data-jump')];
+      if (!el) return;
+      el.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
+      const focusable = el.querySelector('h3, a, button');
+      if (focusable) {
+        if (focusable.tagName === 'H3') focusable.setAttribute('tabindex', '-1');
+        focusable.focus({ preventScroll: true });
+      }
+    });
+  });
+
+  const dock = article.querySelector('.lesson-dock');
+  const footer = targets.quiz;
+  if (dock && footer && typeof IntersectionObserver === 'function') {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) dock.classList.toggle('is-hidden', e.isIntersecting);
+    });
+    io.observe(footer);
+    window.addEventListener('hashchange', () => io.disconnect(), { once: true });
+  }
+
+  // First lesson a profile ever opens: a two-step hint about the steps and
+  // where the quiz lives. Shown once.
+  if (!article.querySelector('.lesson-dock.is-done') && !tourStatus('lesson-hint') && !isTourOpen()) {
+    setTimeout(() => {
+      if (document.contains(article)) startTour(lessonHintSteps(), { name: 'lesson-hint' });
+    }, 400);
+  }
 }
 
 // Line-numbered code with >>> prompt on line 1. Text stays selectable;

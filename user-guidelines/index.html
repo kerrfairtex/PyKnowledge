@@ -261,45 +261,20 @@
 <p>The <strong>dashboard</strong> is the main hub after signing in. It is accessible at the route <code>#/dashboard</code>.</p>
 <h3>What you see</h3>
 <ol>
-<li><p><strong>Greeting</strong>: A time-aware greeting (&quot;Good morning/afternoon/evening, [name]&quot;) showing your profile name. Below it: &quot;Continue your Python learning journey.&quot;</p>
+<li><p><strong>Greeting</strong> with your profile name, and a <strong>&quot;How it works&quot;</strong> button that replays the guided tour.</p>
 </li>
-<li><p><strong>Primary action button</strong>: A prominent button that either says:</p>
-<ul>
-<li>&quot;START: [Next lesson title]&quot; (if no lessons completed)</li>
-<li>&quot;CONTINUE: [Next lesson title]&quot; (if some lessons completed)</li>
-<li>This button links directly to the next locked module (via <code>#/module/module-1</code>).</li>
-</ul>
+<li><p><strong>Up next card</strong>: where you are (&quot;Module 2 of 9 · Lesson 1 of 2&quot;), the next lesson&#39;s title, the three steps every lesson follows (<strong>Read → Practice → Pass the quiz at 70%</strong>), and one big <strong>START</strong> / <strong>CONTINUE</strong> button that opens that lesson. When every lesson is passed, this card offers the <strong>final quiz</strong>; after you pass it, it says <strong>Course complete</strong>.</p>
 </li>
-<li><p><strong>Overall progress section</strong>: Shows your total progress as:</p>
-<ul>
-<li>&quot;Overall progress&quot;</li>
-<li>Completion count: e.g., &quot;3/28 lessons · 11%&quot;</li>
-<li>A visual &quot;memory map&quot; of all 28 lessons (cells showing done/locked/current state)</li>
-<li>A progress bar</li>
-</ul>
+<li><p><strong>Your progress</strong>: &quot;3/28 lessons · 11%&quot;, one row per module with one box per lesson (green = passed, outlined = up next), and a progress bar. Tap a green or outlined box to open that lesson.</p>
 </li>
-<li><p><strong>Course statistics</strong>: &quot;This course, by the numbers&quot; — shows:</p>
-<ul>
-<li>9 modules</li>
-<li>Total hands-on exercises (counted from content)</li>
-<li>Total challenge exercises (counted from content)</li>
-<li>&quot;0 KB NET&quot; — indicating no data needed after install</li>
-</ul>
+<li><p><strong>Your path</strong>: the nine modules as cards (&quot;Module N of 9&quot;), each with a progress bar, a status chip (OPEN, DONE, or LOCKED: finish M1) and a Start / Continue / Review button.</p>
 </li>
-<li><p><strong>Daily trivia</strong>: A rotating Python fact (&quot;$ fortune&quot; style).</p>
-</li>
-<li><p><strong>Module cards</strong>: A list of all nine modules as cards, each showing:</p>
-<ul>
-<li>Module icon (inline SVG)</li>
-<li>Module title and description</li>
-<li>Progress bar with percentage</li>
-<li>Completion count: e.g., &quot;1/2 lessons&quot;</li>
-<li>Status chip: &quot;OPEN&quot;, &quot;DONE&quot;, or &quot;LOCKED: finish M1&quot;</li>
-<li>Action button: &quot;Start module&quot;, &quot;Continue module&quot;, or &quot;Review module&quot;</li>
-<li>Locked modules show: &quot;Complete all lessons in [previous module title] first&quot;</li>
-</ul>
+<li><p><strong>About this course</strong> (collapsed): course numbers and a daily Python fact.</p>
 </li>
 </ol>
+<h3>Guided tour</h3>
+<p>The first time a profile opens the dashboard, a short tour starts: 5 steps covering where to start, the three steps of a lesson (the quiz is the only way to move forward), your progress, the module path, and how the course ends (the final quiz). You can skip it, go back, or press <strong>Escape</strong>. Replay it any time with <strong>How it works</strong> on the dashboard or in the <strong>YOU</strong> / account menu.</p>
+<p>The first lesson you open also shows a two-step hint pointing at the lesson steps and the quiz bar.</p>
 <h3>Module locking rules</h3>
 <ul>
 <li><strong>Module 1</strong> (Introduction to Python) is unlocked by default for all users.</li>
@@ -447,6 +422,8 @@
 <p>Some exercises include <strong>misconception data</strong> — common student errors with detection rules. If your answer triggers a known misconception, the feedback includes a traceback-style explanation and a link to a remediation exercise.</p>
 <h3>Navigation between lessons</h3>
 <ul>
+<li>The <strong>Read / Practice / Quiz</strong> steps at the top of a lesson are buttons: tap one to jump to that part.</li>
+<li>A <strong>&quot;Take the quiz&quot;</strong> bar stays at the bottom of the screen while you read, so the quiz is always one tap away. It hides when the lesson&#39;s own buttons are on screen. After you pass, it becomes <strong>Next lesson</strong>.</li>
 <li>Use the &quot;Next Lesson&quot; button at the bottom of a lesson to advance.</li>
 <li>Use the &quot;Previous&quot; button to go back.</li>
 <li>You can also navigate via the module view or the dashboard.</li>
@@ -457,7 +434,7 @@
 <h2>9. Quizzes</h2>
 <p>After completing the last lesson in a module, you can take that module&#39;s quiz. The quiz route is <code>#/quiz/lesson-X-Y</code> (the quiz ID matches the lesson ID).</p>
 <h3>There is also a Capstone Quiz</h3>
-<p>The <strong>Final Capstone</strong> quiz (<code>capstone-final</code>) covers all nine modules. It contains 10 questions of mixed types. It is accessible at <code>#/quiz/capstone-final</code> and is linked from the last lesson of Module 9 (<code>lesson-9-3</code>).</p>
+<p>The <strong>Final Capstone</strong> quiz (<code>capstone-final</code>) covers all nine modules. It contains 10 questions of mixed types. It opens only after you pass every lesson. Passing the last lesson&#39;s quiz (<code>lesson-9-3</code>) takes you straight to it with <strong>Continue</strong>, and the dashboard&#39;s Up next card links to it until you pass it. Passing it completes the course.</p>
 <h3>Starting a quiz</h3>
 <p>When you navigate to a quiz, you see:</p>
 <ul>

@@ -177,35 +177,21 @@ The **dashboard** is the main hub after signing in. It is accessible at the rout
 
 ### What you see
 
-1. **Greeting**: A time-aware greeting ("Good morning/afternoon/evening, [name]") showing your profile name. Below it: "Continue your Python learning journey."
+1. **Greeting** with your profile name, and a **"How it works"** button that replays the guided tour.
 
-2. **Primary action button**: A prominent button that either says:
-   - "START: [Next lesson title]" (if no lessons completed)
-   - "CONTINUE: [Next lesson title]" (if some lessons completed)
-   - This button links directly to the next locked module (via `#/module/module-1`).
+2. **Up next card**: where you are ("Module 2 of 9 · Lesson 1 of 2"), the next lesson's title, the three steps every lesson follows (**Read → Practice → Pass the quiz at 70%**), and one big **START** / **CONTINUE** button that opens that lesson. When every lesson is passed, this card offers the **final quiz**; after you pass it, it says **Course complete**.
 
-3. **Overall progress section**: Shows your total progress as:
-   - "Overall progress"
-   - Completion count: e.g., "3/28 lessons · 11%"
-   - A visual "memory map" of all 28 lessons (cells showing done/locked/current state)
-   - A progress bar
+3. **Your progress**: "3/28 lessons · 11%", one row per module with one box per lesson (green = passed, outlined = up next), and a progress bar. Tap a green or outlined box to open that lesson.
 
-4. **Course statistics**: "This course, by the numbers" — shows:
-   - 9 modules
-   - Total hands-on exercises (counted from content)
-   - Total challenge exercises (counted from content)
-   - "0 KB NET" — indicating no data needed after install
+4. **Your path**: the nine modules as cards ("Module N of 9"), each with a progress bar, a status chip (OPEN, DONE, or LOCKED: finish M1) and a Start / Continue / Review button.
 
-5. **Daily trivia**: A rotating Python fact ("$ fortune" style).
+5. **About this course** (collapsed): course numbers and a daily Python fact.
 
-6. **Module cards**: A list of all nine modules as cards, each showing:
-   - Module icon (inline SVG)
-   - Module title and description
-   - Progress bar with percentage
-   - Completion count: e.g., "1/2 lessons"
-   - Status chip: "OPEN", "DONE", or "LOCKED: finish M1"
-   - Action button: "Start module", "Continue module", or "Review module"
-   - Locked modules show: "Complete all lessons in [previous module title] first"
+### Guided tour
+
+The first time a profile opens the dashboard, a short tour starts: 5 steps covering where to start, the three steps of a lesson (the quiz is the only way to move forward), your progress, the module path, and how the course ends (the final quiz). You can skip it, go back, or press **Escape**. Replay it any time with **How it works** on the dashboard or in the **YOU** / account menu.
+
+The first lesson you open also shows a two-step hint pointing at the lesson steps and the quiz bar.
 
 ### Module locking rules
 
@@ -308,6 +294,8 @@ Some exercises include **misconception data** — common student errors with det
 
 ### Navigation between lessons
 
+- The **Read / Practice / Quiz** steps at the top of a lesson are buttons: tap one to jump to that part.
+- A **"Take the quiz"** bar stays at the bottom of the screen while you read, so the quiz is always one tap away. It hides when the lesson's own buttons are on screen. After you pass, it becomes **Next lesson**.
 - Use the "Next Lesson" button at the bottom of a lesson to advance.
 - Use the "Previous" button to go back.
 - You can also navigate via the module view or the dashboard.
@@ -323,7 +311,7 @@ After completing the last lesson in a module, you can take that module's quiz. T
 
 ### There is also a Capstone Quiz
 
-The **Final Capstone** quiz (`capstone-final`) covers all nine modules. It contains 10 questions of mixed types. It is accessible at `#/quiz/capstone-final` and is linked from the last lesson of Module 9 (`lesson-9-3`).
+The **Final Capstone** quiz (`capstone-final`) covers all nine modules. It contains 10 questions of mixed types. It opens only after you pass every lesson. Passing the last lesson's quiz (`lesson-9-3`) takes you straight to it with **Continue**, and the dashboard's Up next card links to it until you pass it. Passing it completes the course.
 
 ### Starting a quiz
 

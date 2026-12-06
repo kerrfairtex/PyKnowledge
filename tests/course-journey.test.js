@@ -172,6 +172,18 @@ describe('full course: sign up -> every lesson + quiz -> 100%', () => {
     expect($('#dash-greeting').textContent).toMatch(/Ana/);
     expect(auth.isAuthenticated()).toBe(true);
     expect($('.dash-overall-count').textContent).toMatch(/0\/28 lessons · 0%/);
+
+    // First visit: the guided tour opens on its own, and is skippable.
+    expect($('.tour-card')).toBeTruthy();
+    expect($('.tour-card').textContent).toMatch(/Welcome to PyKnowledge/);
+    click($('.tour-card [data-tour="skip"]'));
+    expect($('.tour-root')).toBeNull();
+    expect($('#dash-howto')).toBeTruthy();
+
+    // The final quiz stays locked until every lesson is passed.
+    await go('#/quiz/capstone-final');
+    expect(text()).toMatch(/Quiz Locked/);
+    expect(text()).toMatch(/28 of 28 to go/);
   });
 
   test('every lesson: locked until the previous quiz is passed; fail then pass; Continue moves on', async () => {
@@ -223,7 +235,7 @@ describe('full course: sign up -> every lesson + quiz -> 100%', () => {
       check(`${L.id} both attempts recorded`, (p.quizAttempts[L.id] || []).length === 2);
 
       const cont = [...r.querySelectorAll('a')].find((a) => a.textContent.trim() === 'Continue');
-      const want = next ? `#/lesson/${next.id}` : '#/dashboard';
+      const want = next ? `#/lesson/${next.id}` : '#/quiz/capstone-final';
       check(`${L.id} Continue -> ${want}`, cont?.getAttribute('href') === want, cont?.getAttribute('href'));
       nextHash = want === '#/dashboard' ? null : want;
     }
@@ -232,6 +244,10 @@ describe('full course: sign up -> every lesson + quiz -> 100%', () => {
   });
 
   test('capstone passes and reports course complete', async () => {
+    await go('#/dashboard');
+    await waitFor(() => $('.dash-overall-count'), 'dashboard');
+    const fin = $('.dash-next--final .dash-next-btn');
+    expect(fin && fin.getAttribute('href')).toBe('#/quiz/capstone-final');
     await go('#/quiz/capstone-final');
     const r = await takeQuiz(quizzesData.quizzes.find((q) => q.id === 'capstone-final'), 0);
     expect(r.classList.contains('passed')).toBe(true);
@@ -245,6 +261,8 @@ describe('full course: sign up -> every lesson + quiz -> 100%', () => {
     expect($('.dash-overall .dash-bar-fill').style.width).toBe('100%');
     expect($$('.dash-card--done')).toHaveLength(lessonsData.modules.length);
     expect($$('.dash-card--locked')).toHaveLength(0);
+    expect(text()).toMatch(/Course complete/);
+    expect($('.dash-next--final')).toBeNull();
   });
 
   test('progress page reads 100%, every quiz passed, all achievements', async () => {
