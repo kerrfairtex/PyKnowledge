@@ -81,3 +81,6 @@ fcc-reference/
 educational_resources/
 .env*
 audit-reports/
+
+# Local quiz answer key (never commit: exposes every answer)
+answer-key.txt
