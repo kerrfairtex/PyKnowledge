@@ -107,9 +107,6 @@ for (const file of all) {
 // 4. Security headers must be identical on every host we can deploy to.
 function hostHeaders() {
   const out = {};
-  const vercel = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8'));
-  const vAll = (vercel.headers || []).find((h) => h.source === '/(.*)');
-  out['vercel.json'] = Object.fromEntries((vAll ? vAll.headers : []).map((h) => [h.key, h.value]));
   const toml = readFileSync(join(ROOT, 'netlify.toml'), 'utf8');
   const nBlock = toml.match(/for = "\/\*"\s*\n\s*\[headers\.values\]\n((?:\s+[\w-]+ = "[^"]*"\n)+)/);
   out['netlify.toml'] = Object.fromEntries(nBlock
@@ -120,10 +117,10 @@ function hostHeaders() {
   return out;
 }
 const hdrs = hostHeaders();
-const ref = JSON.stringify(hdrs['vercel.json']);
-if (!hdrs['vercel.json']['Content-Security-Policy']) problems.push('vercel.json: no Content-Security-Policy on /(.*)');
+const ref = JSON.stringify(hdrs['render.yaml']);
+if (!hdrs['render.yaml']['Content-Security-Policy']) problems.push('render.yaml: no Content-Security-Policy on /*');
 for (const [f, h] of Object.entries(hdrs)) {
-  if (JSON.stringify(h) !== ref) problems.push(`${f}: security headers differ from vercel.json`);
+  if (JSON.stringify(h) !== ref) problems.push(`${f}: security headers differ from render.yaml`);
 }
 
 if (problems.length) {

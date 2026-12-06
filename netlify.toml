@@ -16,7 +16,7 @@
 # No catch-all rewrite: the app uses #/ routes, so unknown paths should get a
 # real 404 (404.html) instead of a 200 copy of the home page.
 
-# Security headers for every page. Keep in sync with render.yaml and vercel.json
+# Security headers for every page. Keep in sync with render.yaml
 # (npm run build checks they match).
 [[headers]]
   for = "/*"

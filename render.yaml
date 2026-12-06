@@ -23,7 +23,7 @@ services:
       - key: API_URL
         value: "" # ← set to https://pyknowledge-api.onrender.com after deploy
     headers:
-      # Security headers. Keep in sync with netlify.toml and vercel.json
+      # Security headers. Keep in sync with netlify.toml
       # (npm run build checks they match).
       - path: /*
         name: Content-Security-Policy

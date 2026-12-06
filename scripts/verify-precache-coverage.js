@@ -40,7 +40,7 @@ const EXCLUDED_DIRS = [
 ];
 
 const ROOT_BUILD_ONLY = [
-  'package.json', 'package-lock.json', 'vercel.json', 'netlify.toml',
+  'package.json', 'package-lock.json', 'netlify.toml',
   'docker-compose.yml', 'render.yaml', 'render.json',
   'eslint.config.js', 'jest.config.js', 'api-config.js',
   'app-shell.html',
