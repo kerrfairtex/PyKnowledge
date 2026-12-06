@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Pre-push hook: run sw-version-check to ensure CACHE_VERSION is bumped
 # when precached files change.
 
