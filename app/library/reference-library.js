@@ -46,7 +46,7 @@ async function renderIndex(main) {
       <header class="library-head">
         <p class="os-boot-line" aria-hidden="true">$ ls ~/reference/</p>
         <h1>Reference Library</h1>
-        <p>Read up on any Python topic — no locks, no quizzes. Works offline.</p>
+        <p>Look up any Python topic. Nothing here is locked, and it works offline.</p>
       </header>
 
       <ul class="os-filetree" role="list">

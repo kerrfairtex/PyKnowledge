@@ -14,7 +14,9 @@
   'use strict';
 
   const FACTS = {
-    creator: 'Kerr Fairtex',
+    team: ['Yusrie Arsad', 'Alfadzrie Alih', 'Najib Ilahan', 'Abukhail Jowak', 'Ryan Taib'],
+    // Who built Nova. Only Nova says this, when asked; it is not shown anywhere else.
+    novaCreator: 'Kerr Fairtex',
     modules: [
       'Introduction to Python',
       'Control Structures',
@@ -39,18 +41,25 @@
   // The topic with the most matching words wins; ties go to the earlier topic.
   const TOPICS = [
     {
+      id: 'nova-creator',
+      words: ['who made you', 'who created you', 'who built you', 'who programmed you', 'who developed you',
+        'made you', 'created you', 'built you', 'your creator', 'your developer', 'your maker',
+        'who made nova', 'who created nova', 'who built nova', 'nova creator', 'creator of nova'],
+      answer: `Nova was created by ${FACTS.novaCreator}.`
+    },
+    {
       id: 'creator',
       words: ['who made', 'who created', 'who built', 'who developed', 'who designed', 'who wrote',
-        'who owns', 'who is behind', 'creator', 'created by', 'made by', 'built by', 'developer',
-        'developed', 'author', 'owner', 'programmer', 'kerr', 'fairtex', 'founder', 'maker'],
-      answer: `PyKnowledge was created by ${FACTS.creator}. Kerr designed and built the course, `
-        + 'the lessons and quizzes, and this app, as a free way to learn Python that works even without internet.'
+        'who owns', 'who is behind', 'creator', 'created by', 'made by', 'built by', 'developer', 'developers',
+        'developed', 'author', 'owner', 'programmer', 'team', 'founder', 'maker'],
+      answer: 'PyKnowledge was developed by ' + FACTS.team.slice(0, -1).join(', ')
+        + ' and ' + FACTS.team[FACTS.team.length - 1] + '.'
     },
     {
       id: 'about',
       words: ['what is pyknowledge', 'about pyknowledge', 'about this app', 'what is this', 'what does this app',
         'what app', 'pyknowledge', 'purpose', 'tell me about'],
-      answer: `PyKnowledge is a free, offline-first Python course by ${FACTS.creator}. `
+      answer: 'PyKnowledge is a free Python course that works offline. '
         + `It has ${FACTS.modules.length} modules and ${FACTS.lessons} lessons, from your first print() to classes and generators. `
         + 'Every lesson has reading, hands-on code exercises, and a quiz that unlocks the next lesson. '
         + 'Install it once and it works with no internet.'
@@ -176,7 +185,7 @@
     {
       id: 'source',
       words: ['github', 'source code', 'repository', 'repo', 'contribute', 'bug', 'report', 'feedback', 'contact', 'support'],
-      answer: `PyKnowledge is open source (MIT licence), made by ${FACTS.creator}. `
+      answer: 'PyKnowledge is open source (MIT licence). '
         + 'The source code is on GitHub at github.com/kerrfairtex/PyKnowledge, '
         + 'and that is the place to report a problem or suggest an idea.'
     },
@@ -185,7 +194,7 @@
       words: ['your name', 'who are you', 'what are you', 'ai', 'real ai', 'artificial', 'nova', 'chatbot', 'bot'],
       answer: "I'm Nova, PyKnowledge's helper. I'm a small offline assistant, not a cloud AI: "
         + 'I answer questions about PyKnowledge and Python basics from what I know, with no internet. '
-        + 'Ask me who made PyKnowledge, how quizzes work, or how to install it.'
+        + 'Ask me how quizzes work, how to install it, or what you will learn.'
     },
     {
       id: 'devices',

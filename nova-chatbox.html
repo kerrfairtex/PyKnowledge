@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nova AI Chatbox — Built with Python</title>
+  <title>Nova chat demo — PyKnowledge</title>
   <link rel="stylesheet" href="ui/themes/default.css">
   <script src="ui/components/nova-knowledge.js"></script>
   <style>
@@ -435,14 +435,14 @@
         <span class="brand-orb"></span>
         <div>
           <div class="brand-name">Nova</div>
-          <div class="brand-tag">AI Chatbox Demo</div>
+          <div class="brand-tag">Chat demo</div>
         </div>
       </div>
 
       <div class="sidebar-section">
         <div class="sidebar-title">Features</div>
         <ul class="feature-list">
-          <li>Pattern matching responses</li>
+          <li>Answers by matching keywords</li>
           <li>Continuous conversation loop</li>
           <li>Input validation</li>
           <li>Random joke selection</li>
@@ -455,27 +455,27 @@
         <ul class="feature-list">
           <li>"Hello" or "Hey"</li>
           <li>"Tell me a joke"</li>
-          <li>"What modules?"</li>
+          <li>"What will I learn?"</li>
           <li>"How to install?"</li>
-          <li>"Calculate 5 + 3"</li>
+          <li>"calc 5 + 3"</li>
           <li>"Bye" to exit</li>
         </ul>
       </div>
 
-      <div class="sidebar-foot">Built with Python · PyKnowledge</div>
+      <div class="sidebar-foot">PyKnowledge</div>
     </aside>
 
     <!-- Main Chat -->
     <main class="main">
       <header class="chat-header">
         <span class="header-orb"></span>
-        <span class="header-title">Nova AI Chatbox</span>
-        <span class="header-status">Powered by Python</span>
+        <span class="header-title">Nova</span>
+        <span class="header-status">Works offline</span>
       </header>
 
       <div class="chat-messages" id="chatMessages">
         <div class="msg msg-bot">
-          <div class="bubble">Hey there! I'm <strong>Nova</strong>, your AI learning assistant. I'm built entirely with Python — the same language you'll learn in PyKnowledge!<br><br>Try asking me about modules, Python, installation, or just say hello!</div>
+          <div class="bubble">Hi, I'm <strong>Nova</strong>. I'm a simple chatbot that answers questions about PyKnowledge, with no internet needed.<br><br>Ask me what you will learn, how quizzes work, or how to install the app. Tap "View Source Code" to see how a chatbot like me is written in Python.</div>
         </div>
       </div>
 
@@ -515,10 +515,10 @@
   // ===== NOVA AI CHATBOX - Full Python Implementation =====
   const PYTHON_CODE = `#############################################
 #                                           #
-#   NOVA AI CHATBOX                         #
-#   A fully functional AI assistant built   #
-#   with Python — the same language you'll  #
-#   learn in PyKnowledge!                   #
+#   NOVA CHATBOX                            #
+#   A simple keyword chatbot in Python,     #
+#   using only what PyKnowledge teaches:    #
+#   strings, if/elif, loops, functions.     #
 #                                           #
 #############################################
 
@@ -526,11 +526,9 @@ import random
 
 # --- What Nova knows about PyKnowledge ---
 # (a short sample: the app's real list has about 20 topics)
-CREATOR = "Kerr Fairtex"
-
 PROJECT_FAQ = {
-    ("who made", "creator", "author", "developer"):
-        "PyKnowledge was created by " + CREATOR + ".",
+    ("modules", "curriculum", "topics"):
+        "PyKnowledge has 9 modules, from print() to classes.",
     ("quiz", "test", "pass"):
         "Every lesson ends with a quiz: 5 questions, pass with 70%.",
     ("offline", "internet", "signal"):
@@ -565,7 +563,7 @@ def get_response(message):
         greetings = [
             "Hello there! What can I help you with?",
             "Hey! Ready to learn some Python?",
-            "Hi! I'm Nova, your learning assistant."
+            "Hi! I'm Nova. Ask me about PyKnowledge."
         ]
         return random.choice(greetings)
 
@@ -637,7 +635,7 @@ def get_response(message):
 def main():
     """Run the Nova AI chatbox."""
     print("=" * 50)
-    print("  NOVA AI CHATBOX - Your Python Learning Buddy")
+    print("  NOVA CHATBOX")
     print("=" * 50)
     print("Type 'quit', 'bye', or 'exit' to end the chat.")
     print("Try: who made this, quiz, offline, joke, help")
@@ -749,7 +747,7 @@ if __name__ == "__main__":
       return pickRandom([
         "Hello there! What can I help you with?",
         "Hey! Ready to learn some Python?",
-        "Hi! I'm Nova, your learning assistant."
+        "Hi! I'm Nova. Ask me about PyKnowledge."
       ]);
     }
 

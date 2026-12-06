@@ -17,7 +17,9 @@ describe('Nova knows the project', () => {
     ['Who made this app?', 'creator'],
     ['who created pyknowledge', 'creator'],
     ['Who is the developer?', 'creator'],
-    ['who is kerr fairtex', 'creator'],
+    ['who made you?', 'nova-creator'],
+    ['Who created Nova?', 'nova-creator'],
+    ['who built you', 'nova-creator'],
     ['What is PyKnowledge?', 'about'],
     ['Is it free?', 'cost'],
     ['what modules are there', 'modules'],
@@ -36,8 +38,23 @@ describe('Nova knows the project', () => {
     expect(id(q)).toBe(want);
   });
 
-  test('names the creator', () => {
-    expect(Nova.lookup('who made this?').answer).toContain('Kerr Fairtex');
+  test('Nova names its own creator; PyKnowledge credits the team', () => {
+    expect(Nova.lookup('who created nova?').answer).toBe('Nova was created by Kerr Fairtex.');
+    const app = Nova.lookup('who made this app?').answer;
+    expect(app).toContain('Yusrie Arsad');
+    expect(app).not.toContain('Kerr');
+  });
+
+  test('Kerr Fairtex appears in no answer except Nova\'s creator', () => {
+    for (const t of Nova.TOPICS) if (t.id !== 'nova-creator') expect(t.answer).not.toContain('Kerr');
+    expect(Nova.HELP).not.toContain('Kerr');
+  });
+
+  test('no page shows the name', () => {
+    for (const f of ['index.html', 'nova-chatbox.html', 'privacy.html', '404.html', 'app/about/about-view.js',
+      'app/home/front-page.js', 'app/dashboard/dashboard.js', 'app/auth/auth-screen.js']) {
+      expect(readFileSync(f, 'utf8')).not.toMatch(/Kerr Fairtex/);
+    }
   });
 
   test('small talk and Python questions are left to the chat', () => {

@@ -29,7 +29,7 @@ function updateStatus() {
 
   indicator.hidden = !offline;
   indicator.className = `offline-indicator ${offline ? 'is-offline' : 'is-online'}`;
-  indicator.textContent = offline ? 'You are offline — cached content is available' : '';
+  indicator.textContent = offline ? "You're offline. The course still works." : '';
 }
 
 function onOffline() {

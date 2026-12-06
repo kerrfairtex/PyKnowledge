@@ -111,11 +111,11 @@
         <p class="lede">
           PyKnowledge is a free course built for TRAC, BARMM, and CHED students. Install it
           once on a shared computer or your own phone, and every lesson, exercise, and quiz
-          keeps working — connection or not.
+          works with or without a connection.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#/login">Start learning</a>
-          <a class="btn btn-ghost" href="nova-chatbox.html">Try the AI Chatbox Demo</a>
+          <a class="btn btn-ghost" href="nova-chatbox.html">Chat with Nova (demo)</a>
         </div>
         <div class="hero-stats os-telemetry">
           <div class="os-stat"><strong class="os-stat-value"><span class="os-stat-num">9</span><span class="os-stat-unit">MOD</span></strong><span class="os-stat-label">28 lessons in set path</span></div>
@@ -143,9 +143,9 @@
               <div class="code-body">
                 <span class="code-line"><span class="code-comment">#############################################</span></span>
                 <span class="code-line"><span class="code-comment">#                                           #</span></span>
-                <span class="code-line"><span class="code-comment">#   NOVA AI CHATBOX - Full Python Code       #</span></span>
-                <span class="code-line"><span class="code-comment">#   Interactive conversational AI that       #</span></span>
-                <span class="code-line"><span class="code-comment">#   learns from your responses!              #</span></span>
+                <span class="code-line"><span class="code-comment">#   NOVA CHATBOX - Python code              #</span></span>
+                <span class="code-line"><span class="code-comment">#   A simple chatbot that answers by        #</span></span>
+                <span class="code-line"><span class="code-comment">#   matching keywords in your message.      #</span></span>
                 <span class="code-line"><span class="code-comment">#                                           #</span></span>
                 <span class="code-line"><span class="code-comment">#############################################</span></span>
                 <span class="code-line">&nbsp;</span>
@@ -167,8 +167,8 @@
                 <span class="code-line">&nbsp;</span>
                 <span class="code-line">    <span class="code-comment"># Python questions</span></span>
                 <span class="code-line">    <span class="code-keyword">elif</span> <span class="code-string">"python"</span> <span class="code-keyword">in</span> <span class="code-plain">msg</span>:</span>
-                <span class="code-line">        <span class="code-keyword">return</span> (<span class="code-string">"Python is awesome! It's used at Google, NASA, and Instagram. "</span></span>
-                <span class="code-line">                <span class="code-string">"Want to learn it? Check out the 9 modules in PyKnowledge!"</span>)</span>
+                <span class="code-line">        <span class="code-keyword">return</span> (<span class="code-string">"Python is easy to read, and it's used at Google, NASA and Instagram. "</span></span>
+                <span class="code-line">                <span class="code-string">"PyKnowledge teaches it in 9 modules."</span>)</span>
                 <span class="code-line">&nbsp;</span>
                 <span class="code-line">    <span class="code-comment"># Help topics</span></span>
                 <span class="code-line">    <span class="code-keyword">elif</span> <span class="code-string">"modules"</span> <span class="code-keyword">in</span> <span class="code-plain">msg</span>:</span>
@@ -199,9 +199,9 @@
                 <span class="code-line">&nbsp;</span>
                 <span class="code-line">    <span class="code-comment"># Quiz info</span></span>
                 <span class="code-line">    <span class="code-keyword">elif</span> <span class="code-string">"quiz"</span> <span class="code-keyword">in</span> <span class="code-plain">msg</span>:</span>
-                <span class="code-line">        <span class="code-keyword">return</span> (<span class="code-string">"Quizzes appear at each module's end.\n"</span></span>
-                <span class="code-line">                <span class="code-string">"You need 70% to pass. Don't worry — "</span></span>
-                <span class="code-line">                <span class="code-string">"you can retry as many times as needed!"</span>)</span>
+                <span class="code-line">        <span class="code-keyword">return</span> (<span class="code-string">"Every lesson ends with a quiz.\n"</span></span>
+                <span class="code-line">                <span class="code-string">"You need 70% to pass, and "</span></span>
+                <span class="code-line">                <span class="code-string">"you can retry as often as you like."</span>)</span>
                 <span class="code-line">&nbsp;</span>
                 <span class="code-line">    <span class="code-comment"># Jokes for fun</span></span>
                 <span class="code-line">    <span class="code-keyword">elif</span> <span class="code-string">"joke"</span> <span class="code-keyword">in</span> <span class="code-plain">msg</span>:</span>
@@ -235,7 +235,7 @@
                 <span class="code-line"><span class="code-comment"># --- Main Chat Loop ---</span></span>
                 <span class="code-line"><span class="code-keyword">def</span> <span class="code-func">main</span>():</span>
                 <span class="code-line">    <span class="code-keyword">print</span>(<span class="code-string">"="</span> * <span class="code-plain">45</span>)</span>
-                <span class="code-line">    <span class="code-keyword">print</span>(<span class="code-string">"  NOVA AI CHATBOX - Your Python Learning Buddy"</span>)</span>
+                <span class="code-line">    <span class="code-keyword">print</span>(<span class="code-string">"  NOVA CHATBOX"</span>)</span>
                 <span class="code-line">    <span class="code-keyword">print</span>(<span class="code-string">"="</span> * <span class="code-plain">45</span>)</span>
                 <span class="code-line">    <span class="code-keyword">print</span>(<span class="code-string">"Type 'quit', 'bye', or 'exit' to end the chat."</span>)</span>
                 <span class="code-line">    <span class="code-keyword">print</span>(<span class="code-string">"Try: hello, modules, python, offline, joke, quiz"</span>)</span>
@@ -278,7 +278,7 @@
                 <span class="code-line">&nbsp;</span>
                 <span class="code-line"><span class="code-comment"># Output preview:</span></span>
                 <span class="code-line"><span class="code-comment"># ===========================================</span></span>
-                <span class="code-line"><span class="code-comment">#   NOVA AI CHATBOX - Your Python Learning Buddy</span></span>
+                <span class="code-line"><span class="code-comment">#   NOVA CHATBOX</span></span>
                 <span class="code-line"><span class="code-comment"># ===========================================</span></span>
                 <span class="code-line"><span class="code-comment"># You: hello</span></span>
                 <span class="code-line"><span class="code-comment"># Nova: Hello there! What can I help you with today?</span></span>
@@ -296,7 +296,7 @@
               <p class="os-sim-note" aria-hidden="false">SIMULATED DEMO — Nova is a scripted keyword bot, not live AI</p>
               <div class="nova-messages" id="novaMessages">
                 <div class="nova-msg nova-assistant">
-                  <div class="nova-bubble">Hey there! I'm Nova, your Python learning guide. Ask me anything about the curriculum, Python basics, or how to get started.</div>
+                  <div class="nova-bubble">Hi, I'm Nova. Ask me about the course, the quizzes, installing the app, or using it offline.</div>
                 </div>
               </div>
               <form class="nova-composer" id="novaForm">
@@ -316,8 +316,8 @@
         <div class="section-head">
           <span class="kicker">The path</span>
           <h2>Nine modules, in order</h2>
-          <p>Each module unlocks once you've finished the one before it — so you always know
-             exactly what's next, with no wrong turns.</p>
+          <p>Lessons open one at a time: pass a lesson's quiz to open the next one.
+             Finish every lesson in a module to open the next module.</p>
         </div>
         <div class="os-nodegraph" aria-hidden="true">
           <span class="os-node is-active">01</span><span class="os-link"></span>
@@ -335,7 +335,7 @@
             <span class="path-num">1</span>
             <div class="path-body">
               <h3>Introduction to Python</h3>
-              <p>Learn the fundamentals of Python programming including syntax, variables, and basic data types.</p>
+              <p>Write your first programs: print text, store values in variables, and read what the user types.</p>
             </div>
             <a class="path-start" href="#/login">Start here →</a>
           </li>
@@ -343,7 +343,7 @@
             <span class="path-num">2</span>
             <div class="path-body">
               <h3>Control Structures</h3>
-              <p>Master conditional statements and loops to control program flow.</p>
+              <p>Make decisions with if, elif and else, and repeat code with your first loops.</p>
             </div>
             <div class="path-status-row">
               <span class="path-status">Complete Module 1 to unlock</span>
@@ -353,7 +353,7 @@
             <span class="path-num">3</span>
             <div class="path-body">
               <h3>Loops</h3>
-              <p>Repeat work with for and while loops, without repeating code.</p>
+              <p>Repeat work with for and while loops, and control them with break and continue.</p>
             </div>
             <div class="path-status-row">
               <span class="path-status">Complete Module 2 to unlock</span>
@@ -363,7 +363,7 @@
             <span class="path-num">4</span>
             <div class="path-body">
               <h3>Functions</h3>
-              <p>Write reusable code with functions, pass data with parameters, get results with return values, and understand how variable scope works.</p>
+              <p>Write your own functions, pass them values, get results back, and learn where a variable can be used.</p>
             </div>
             <div class="path-status-row">
               <span class="path-status">Complete Module 3 to unlock</span>
@@ -373,7 +373,7 @@
             <span class="path-num">5</span>
             <div class="path-body">
               <h3>Data Structures</h3>
-              <p>Master Python's built-in data structures — lists, tuples, sets, and dictionaries — and learn powerful techniques like comprehensions and looping patterns.</p>
+              <p>Store and organize data in lists, tuples, sets and dictionaries, and build lists with comprehensions.</p>
             </div>
             <div class="path-status-row">
               <span class="path-status">Complete Module 4 to unlock</span>
@@ -383,7 +383,7 @@
             <span class="path-num">6</span>
             <div class="path-body">
               <h3>Modules and Imports</h3>
-              <p>Learn how to organize code across multiple files using modules, import code from the standard library, and create your own reusable packages.</p>
+              <p>Split code into files, import your own modules, and use what comes with Python.</p>
             </div>
             <div class="path-status-row">
               <span class="path-status">Complete Module 5 to unlock</span>
@@ -393,7 +393,7 @@
             <span class="path-num">7</span>
             <div class="path-body">
               <h3>Input and Output</h3>
-              <p>Go beyond basic print() — master f-strings, file I/O, and JSON serialization for real-world data handling.</p>
+              <p>Format output with f-strings, read and write files, and save data as JSON.</p>
             </div>
             <div class="path-status-row">
               <span class="path-status">Complete Module 6 to unlock</span>
@@ -403,7 +403,7 @@
             <span class="path-num">8</span>
             <div class="path-body">
               <h3>Errors and Exceptions</h3>
-              <p>Learn how to handle errors gracefully with try/except blocks, raise your own exceptions, and write cleanup code that always runs.</p>
+              <p>Read error messages, catch errors with try and except, raise your own, and clean up with finally.</p>
             </div>
             <div class="path-status-row">
               <span class="path-status">Complete Module 7 to unlock</span>
@@ -413,7 +413,7 @@
             <span class="path-num">9</span>
             <div class="path-body">
               <h3>Classes and Object-Oriented Programming</h3>
-              <p>Learn how to create your own types with classes, bundle data and behavior together, and design programs using object-oriented principles.</p>
+              <p>Make your own types with classes, reuse code with inheritance, and loop with iterators and generators.</p>
             </div>
             <div class="path-status-row">
               <span class="path-status">Complete Module 8 to unlock</span>
@@ -428,16 +428,16 @@
         <div class="section-head">
           <span class="kicker">Built for real conditions</span>
           <h2>Made for shared computers and patchy signal</h2>
-          <p>Every design choice here starts from the same constraint: this has to work on modest
-             hardware, without a steady connection.</p>
+          <p>It has to run on older phones and shared school computers, without a steady
+             connection.</p>
         </div>
         <div class="bento">
           <div class="feature-card">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z"/><path d="M8.5 14.5a5 5 0 0 1 7 0"/><path d="M5 11a10 10 0 0 1 14 0"/><path d="M2 7.5C6.5 3.5 17.5 3.5 22 7.5"/></svg>
             <h3>Install once, use anywhere</h3>
             <p>Add PyKnowledge to your home screen. After that first load, lessons, exercises,
-               and quizzes all run with no connection. Your progress lives on the device —
-               not in someone else's cloud.</p>
+               and quizzes all run with no connection. Your progress is saved on the
+               device, not on a server.</p>
           </div>
           <div class="feature-card">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22c5.5-3 8-7 8-12V6l-8-3-8 3v4c0 5 2.5 9 8 12Z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -448,8 +448,8 @@
           <div class="feature-card">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M4 19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
             <h3>Write real Python</h3>
-            <p>Code in the browser with Skulpt. Get instant feedback — no grader, no upload,
-               no waiting.</p>
+            <p>Write and run Python inside the app. The code runs on your device
+               (using Skulpt), so you see the result right away.</p>
           </div>
         </div>
       </div>
@@ -460,21 +460,21 @@
         <div class="section-head">
           <span class="kicker">About</span>
           <h2>A free Python course that works where the signal doesn't</h2>
-          <p>PyKnowledge is built for students in Tawi-Tawi and across BARMM — designed
-             around real classroom constraints, not ideal conditions.</p>
+          <p>PyKnowledge is built for students in Tawi-Tawi and across BARMM, where school
+             computers are shared and the signal comes and goes.</p>
         </div>
         <div class="bento">
           <div class="feature-card">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5V6.5"/></svg>
             <h3>What it is</h3>
-            <p>Nine CHED-aligned modules with lessons, exercises, and quizzes — from your
-               first print() to classes and object-oriented programming. Free, no ads.</p>
+            <p>Nine CHED-aligned modules with lessons, exercises and quizzes, from your
+               first print() to classes. Free, with no ads.</p>
           </div>
           <div class="feature-card">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z"/><path d="M8.5 14.5a5 5 0 0 1 7 0"/><path d="M5 11a10 10 0 0 1 14 0"/><path d="M2 7.5C6.5 3.5 17.5 3.5 22 7.5"/></svg>
             <h3>Built in Tawi-Tawi</h3>
-            <p>The curriculum, pacing, and offline-first design all come from teaching TRAC
-               and BARMM students on shared computers with patchy island signal.</p>
+            <p>The lessons, their pace, and the choice to work offline come from teaching TRAC
+               and BARMM students on shared computers with weak island signal.</p>
           </div>
           <div class="feature-card">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 13 4 4 10-10"/></svg>
@@ -486,8 +486,8 @@
         <div class="place-strip" style="margin-top:32px;">
           <div class="place-copy">
             <h2>Where this curriculum is taught</h2>
-            <p>Lesson content follows the CHED calendar and BARMM education standards
-               used by schools across the Tawi-Tawi islands.</p>
+            <p>The lessons follow CHED and BARMM education standards used by schools across
+               the Tawi-Tawi islands.</p>
           </div>
           <div class="place-photos">
             <img class="tall" src="ui/assets/place/academic-building.jpg" alt="School academic building" loading="lazy" />
@@ -772,10 +772,10 @@
 
     // Knowledge base for the chatbot
     const knowledge = {
-      'hello': "Hey there! I'm Nova, your Python learning guide. Ask me anything about the curriculum, Python basics, or how to get started.",
-      'hi': "Hi! Ready to learn Python? Ask me about modules, exercises, or how PyKnowledge works.",
-      'python': "Python is one of the world's most popular programming languages. It's used at Google, NASA, Instagram, and Dropbox. Our curriculum follows CHED standards for college-level Python education.",
-      'default': "I'm here to help with:\n• Module curriculum info\n• How to use PyKnowledge\n• Python basics\n• Installation help\n• Quiz and exercise info\n\nTry asking about 'modules', 'python', 'offline', 'install', 'quiz', or 'exercise'!"
+      'hello': "Hi, I'm Nova. Ask me about the course, the quizzes, installing the app, or using it offline.",
+      'hi': "Hi, I'm Nova. Ask me about the modules, the quizzes, or how PyKnowledge works.",
+      'python': "Python is one of the world's most popular programming languages. It's used at Google, NASA, Instagram, and Dropbox. PyKnowledge teaches it in 9 modules, from print() to classes.",
+      'default': "I'm not sure about that. Try asking who made PyKnowledge, what you will learn, how quizzes work, or how to install it."
     };
 
     function getResponse(message) {
@@ -784,7 +784,7 @@
       const known = window.NovaKnowledge ? window.NovaKnowledge.lookup(message) : null;
       if (known) return known.answer;
       for (const [key, value] of Object.entries(knowledge)) {
-        if (lower.includes(key)) return value;
+        if (key !== 'default' && new RegExp('\\b' + key + '\\b').test(lower)) return value;
       }
       return knowledge.default;
     }

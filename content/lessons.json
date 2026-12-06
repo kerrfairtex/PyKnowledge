@@ -5,7 +5,7 @@
     {
       "id": "module-1",
       "title": "Introduction to Python",
-      "description": "Learn the fundamentals of Python programming including syntax, variables, and basic data types.",
+      "description": "Write your first programs: print text, store values in variables, and read what the user types.",
       "prerequisite": null,
       "lessons": [
         {
@@ -501,7 +501,7 @@
     {
       "id": "module-2",
       "title": "Control Structures",
-      "description": "Master conditional statements and loops to control program flow.",
+      "description": "Make decisions with if, elif and else, and repeat code with your first loops.",
       "prerequisite": "module-1",
       "lessons": [
         {
@@ -866,7 +866,7 @@
     {
       "id": "module-3",
       "title": "Loops",
-      "description": "Repeat work with for and while loops, without repeating code.",
+      "description": "Repeat work with for and while loops, and control them with break and continue.",
       "prerequisite": "module-2",
       "lessons": [
         {
@@ -1172,7 +1172,7 @@
     {
       "id": "module-4",
       "title": "Functions",
-      "description": "Write reusable code with functions, pass data with parameters, get results with return values, and understand how variable scope works.",
+      "description": "Write your own functions, pass them values, get results back, and learn where a variable can be used.",
       "prerequisite": "module-3",
       "lessons": [
         {
@@ -1789,7 +1789,7 @@
     {
       "id": "module-5",
       "title": "Data Structures",
-      "description": "Master Python's built-in data structures — lists, tuples, sets, and dictionaries — and learn powerful techniques like comprehensions and looping patterns.",
+      "description": "Store and organize data in lists, tuples, sets and dictionaries, and build lists with comprehensions.",
       "prerequisite": "module-4",
       "lessons": [
         {
@@ -2343,7 +2343,7 @@
     {
       "id": "module-6",
       "title": "Modules and Imports",
-      "description": "Learn how to organize code across multiple files using modules, import code from the standard library, and create your own reusable packages.",
+      "description": "Split code into files, import your own modules, and use what comes with Python.",
       "prerequisite": "module-5",
       "lessons": [
         {
@@ -2671,7 +2671,7 @@
     {
       "id": "module-7",
       "title": "Input and Output",
-      "description": "Go beyond basic print() — master f-strings, file I/O, and JSON serialization for real-world data handling.",
+      "description": "Format output with f-strings, read and write files, and save data as JSON.",
       "prerequisite": "module-6",
       "lessons": [
         {
@@ -2708,7 +2708,7 @@
               },
               {
                 "heading": "Why Formatting Matters",
-                "body": "Raw output is fine for quick tests, but real programs present information neatly. Think of a receipt: items aligned in columns, totals right-aligned, prices to exactly two decimal places. Sloppy formatting makes programs harder to read even when they calculate correctly.\n\nf-strings solve this without clutter. The pattern f\"{value:>10}\" reserves 10 characters and pushes the value to the right — perfect for aligning numbers. Combining width and precision like f\"{price:8.2f}\" gives you fixed-width money columns.\n\nTry formatting the same data three ways in the editor below and compare which one a classmate could read fastest."
+                "body": "Raw output is fine for quick tests, but real programs present information neatly. Think of a receipt: items aligned in columns, totals right-aligned, prices to exactly two decimal places. Sloppy formatting makes programs harder to read even when they calculate correctly.\n\nf-strings solve this without clutter. The pattern f\"{value:>10}\" reserves 10 characters and pushes the value to the right, which lines numbers up in a column. Combining width and precision like f\"{price:8.2f}\" gives you fixed-width money columns.\n\nTry formatting the same data three ways in the editor below and compare which one a classmate could read fastest."
               }
             ]
           },
@@ -3061,7 +3061,7 @@
     {
       "id": "module-8",
       "title": "Errors and Exceptions",
-      "description": "Learn how to handle errors gracefully with try/except blocks, raise your own exceptions, and write cleanup code that always runs.",
+      "description": "Read error messages, catch errors with try and except, raise your own, and clean up with finally.",
       "prerequisite": "module-7",
       "lessons": [
         {
@@ -3168,7 +3168,7 @@
               },
               {
                 "heading": "Basic try/except",
-                "body": "Use try/except to catch exceptions and handle them gracefully instead of crashing.",
+                "body": "Use try/except to catch exceptions and keep the program running instead of crashing.",
                 "code": "try:\n    result = 10 / 0\n    print(result)  # never reached\nexcept ZeroDivisionError:\n    print('You cannot divide by zero!')\n\nprint('Program continues...')\n\n# Output:\n# You cannot divide by zero!\n# Program continues..."
               },
               {
@@ -3187,8 +3187,8 @@
                 "code": "try:\n    f = open('data.txt', 'r')\n    content = f.read()\nexcept FileNotFoundError:\n    print('File not found!')\nelse:\n    print(f'Read {len(content)} characters')\n    print('No error occurred!')\nfinally:\n    print('This always runs.')\n    f.close()  # clean up resources"
               },
               {
-                "heading": "Worked Example: Robust Input",
-                "body": "Keep asking until the user enters a valid number — the standard pattern for robust user input.",
+                "heading": "Worked Example: Ask Until the Input Is Valid",
+                "body": "Keep asking until the user enters a valid number. This is the usual way to read numbers safely.",
                 "code": "while True:\n    try:\n        age = int(input('Enter your age: '))\n        if age < 0:\n            print('Age cannot be negative.')\n            continue\n        break\n    except ValueError:\n        print('Please enter a valid number.')\n\nprint(f'You are {age} years old.')\n\n# This loop only exits when a valid non-negative integer is entered"
               }
             ]
@@ -3417,7 +3417,7 @@
     {
       "id": "module-9",
       "title": "Classes and Object-Oriented Programming",
-      "description": "Learn how to create your own types with classes, bundle data and behavior together, and design programs using object-oriented principles.",
+      "description": "Make your own types with classes, reuse code with inheritance, and loop with iterators and generators.",
       "prerequisite": "module-8",
       "lessons": [
         {

@@ -27,15 +27,15 @@ export function renderFrontPage(main, _params, _route, lessonsData) {
             <span class="fp-badge">CHED-Aligned</span>
           </div>
           <h2 id="fp-hero-title" class="fp-hero-title">PyKnowledge</h2>
-          <p class="fp-hero-lead">Offline Python Learning Platform for Remote Communities</p>
+          <p class="fp-hero-lead">A Python course that works offline</p>
           <p class="fp-hero-desc">
-            A browser-based learning system that keeps working when the internet doesn't —
-            designed for students, faculty, and institutions in areas with weak connectivity
-            and legacy hardware.
+            Learn Python on a phone or a shared school computer, with or without
+            a connection. Made for students and teachers in places with weak signal
+            and older devices.
           </p>
           <div class="fp-hero-actions">
             <a href="#/dashboard" class="btn btn-primary btn-lg fp-cta">Start Learning</a>
-            <a href="#the-area" class="btn btn-secondary btn-lg">Explore the Project</a>
+            <a href="#the-area" class="btn btn-secondary btn-lg">About the project</a>
           </div>
           ${overall ? `
             <p class="fp-hero-progress">
@@ -60,11 +60,11 @@ export function renderFrontPage(main, _params, _route, lessonsData) {
       <!-- The Area -->
       <section class="fp-section" id="the-area" aria-labelledby="fp-area-title">
         <div class="fp-section-header animate-item">
-          <span class="fp-section-label">Target Region</span>
-          <h2 id="fp-area-title">Serving Underserved Learning Communities</h2>
+          <span class="fp-section-label">Who it is for</span>
+          <h2 id="fp-area-title">Made for island schools</h2>
           <p class="fp-section-intro">
-            PyKnowledge is purpose-built for institutions operating in geographically
-            isolated and connectivity-challenged regions of the Philippines.
+            PyKnowledge was made for schools in parts of the Philippines where the
+            internet is slow or often down.
           </p>
         </div>
         <div class="fp-area-grid">
@@ -72,27 +72,24 @@ export function renderFrontPage(main, _params, _route, lessonsData) {
             <div class="fp-area-icon" aria-hidden="true">🏫</div>
             <h3>TRAC</h3>
             <p>
-              Tawi-Tawi Regional Agricultural College and partner institutions
-              serving students across island and coastal communities where
-              stable internet remains unreliable.
+              Tawi-Tawi Regional Agricultural College, whose students live across
+              islands and coastal towns where the internet is unreliable.
             </p>
           </article>
           <article class="fp-area-card animate-item">
             <div class="fp-area-icon" aria-hidden="true">🌴</div>
             <h3>BARMM</h3>
             <p>
-              Bangsamoro Autonomous Region in Muslim Mindanao — empowering learners
-              in a culturally diverse region where digital infrastructure
-              is still developing.
+              The Bangsamoro Autonomous Region in Muslim Mindanao, where many
+              schools still have limited internet and computers.
             </p>
           </article>
           <article class="fp-area-card animate-item">
             <div class="fp-area-icon" aria-hidden="true">📋</div>
             <h3>CHED Curriculum</h3>
             <p>
-              Content aligned with Commission on Higher Education Python programming
-              standards, ensuring academic rigor while remaining accessible
-              on low-spec school computers.
+              The lessons follow the Commission on Higher Education's standards for
+              Python, and run on low-spec school computers.
             </p>
           </article>
         </div>
@@ -120,32 +117,32 @@ export function renderFrontPage(main, _params, _route, lessonsData) {
       <section class="fp-section fp-section-alt" id="platform" aria-labelledby="fp-platform-title">
         <div class="fp-section-header animate-item">
           <span class="fp-section-label">The Platform</span>
-          <h2 id="fp-platform-title">Not a Traditional LMS</h2>
+          <h2 id="fp-platform-title">How it is built</h2>
           <p class="fp-section-intro">
-            PyKnowledge is a self-contained Progressive Web App — no servers,
-            no databases, no recurring fees. Everything runs inside the browser.
+            PyKnowledge is an installable web app. It needs no server, no database and
+            no fees: everything runs in the browser.
           </p>
         </div>
         <div class="fp-feature-grid">
           <div class="fp-feature animate-item">
             <span class="fp-feature-icon" aria-hidden="true">📚</span>
             <h3>Content Module</h3>
-            <p>JSON-driven lessons with code examples and embedded video playback.</p>
+            <p>Lessons with code examples and exercises you can run.</p>
           </div>
           <div class="fp-feature animate-item">
             <span class="fp-feature-icon" aria-hidden="true">✅</span>
             <h3>Assessment Module</h3>
-            <p>Interactive quizzes with scoring, validation, and a 70% pass threshold.</p>
+            <p>A quiz after every lesson. Score 70% to open the next one.</p>
           </div>
           <div class="fp-feature animate-item">
             <span class="fp-feature-icon" aria-hidden="true">📈</span>
             <h3>Progress Module</h3>
-            <p>Lesson unlocking, achievements, and per-student progress tracking.</p>
+            <p>Lessons open in order, with achievements and progress for each student.</p>
           </div>
           <div class="fp-feature animate-item">
             <span class="fp-feature-icon" aria-hidden="true">🔒</span>
             <h3>Local Profiles</h3>
-            <p>PIN-protected student profiles for shared school computers — fully offline.</p>
+            <p>Student profiles with a PIN for shared school computers, all offline.</p>
           </div>
         </div>
       </section>
@@ -154,10 +151,10 @@ export function renderFrontPage(main, _params, _route, lessonsData) {
       <section class="fp-section" id="design" aria-labelledby="fp-design-title">
         <div class="fp-section-header animate-item">
           <span class="fp-section-label">Design</span>
-          <h2 id="fp-design-title">Designed for Clarity and Access</h2>
+          <h2 id="fp-design-title">Easy to read and use</h2>
           <p class="fp-section-intro">
-            Every design decision prioritizes readability on small screens, low-end hardware,
-            and environments where students may be learning independently.
+            The app is made to be easy to read on small screens and older devices,
+            for students who often study on their own.
           </p>
         </div>
         <div class="fp-design-grid">
@@ -204,10 +201,10 @@ export function renderFrontPage(main, _params, _route, lessonsData) {
       <section class="fp-section fp-section-alt" id="development" aria-labelledby="fp-dev-title">
         <div class="fp-section-header animate-item">
           <span class="fp-section-label">Development</span>
-          <h2 id="fp-dev-title">Built with Modern Web Standards</h2>
+          <h2 id="fp-dev-title">Technology</h2>
           <p class="fp-section-intro">
-            A pure HTML5, CSS3, and Vanilla JavaScript stack — intentionally
-            excluding backends and frameworks to maximize sustainability and portability.
+            Plain HTML, CSS and JavaScript, with no server and no framework, so it is
+            cheap to host and easy to keep running.
           </p>
         </div>
         <div class="fp-stack">
@@ -249,7 +246,7 @@ export function renderFrontPage(main, _params, _route, lessonsData) {
           </div>
         </div>
         <div class="fp-architecture animate-item">
-          <h3>Architecture Flow</h3>
+          <h3>How a lesson flows</h3>
           <div class="fp-flow">
             <span class="fp-flow-step">Launch</span>
             <span class="fp-flow-arrow" aria-hidden="true">→</span>
@@ -287,16 +284,16 @@ export function renderFrontPage(main, _params, _route, lessonsData) {
           </div>
         </div>
         <p class="fp-curr-note animate-item">
-          Python fundamentals through control structures — expandable JSON content
-          pipeline for future CHED module additions.
+          From your first print() to classes, generators and inheritance.
+          More modules can be added later.
         </p>
       </section>
 
       <!-- Stakeholders -->
       <section class="fp-section fp-section-alt" id="stakeholders" aria-labelledby="fp-stake-title">
         <div class="fp-section-header animate-item">
-          <span class="fp-section-label">Governance</span>
-          <h2 id="fp-stake-title">Project Stakeholders</h2>
+          <span class="fp-section-label">Project</span>
+          <h2 id="fp-stake-title">People involved</h2>
         </div>
         <div class="fp-stakeholders">
           <div class="fp-stake animate-item"><strong>Students</strong><span>Primary learners</span></div>
@@ -310,9 +307,9 @@ export function renderFrontPage(main, _params, _route, lessonsData) {
 
       <!-- CTA -->
       <section class="fp-cta animate-item" aria-labelledby="fp-cta-title">
-        <h2 id="fp-cta-title">Ready to Learn Python?</h2>
-        <p>No internet required after your first visit. Install once, learn anywhere.</p>
-        <a href="#/dashboard" class="btn btn-primary btn-lg fp-cta">Enter Learning Dashboard</a>
+        <h2 id="fp-cta-title">Start learning Python</h2>
+        <p>After your first visit, you need no internet. Install it once and study anywhere.</p>
+        <a href="#/dashboard" class="btn btn-primary btn-lg fp-cta">Go to the dashboard</a>
         <p class="fp-version">PyKnowledge v${escapeHtml(APP_VERSION)}</p>
       </section>
 
