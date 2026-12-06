@@ -81,9 +81,16 @@ export function validateQuizzesSchema(data) {
       // Optional: draw this many questions per attempt from a larger bank.
       if (quiz.questionsPerAttempt !== undefined) {
         const n = quiz.questionsPerAttempt;
-        const bank = Array.isArray(quiz.questions) ? quiz.questions.length : 0;
+        const bank = Array.isArray(quiz.questions) ? quiz.questions.filter((q) => q && q.reviewPrompt !== true).length : 0;
         if (!Number.isInteger(n) || n < 1 || n > bank) {
           errors.push(`quizzes[${i}].questionsPerAttempt must be a whole number from 1 to ${bank}`);
+        }
+      }
+      // Optional: at least this many "read this code" questions per attempt.
+      if (quiz.codePerAttempt !== undefined) {
+        const codeQs = Array.isArray(quiz.questions) ? quiz.questions.filter((q) => q && q.code && q.reviewPrompt !== true).length : 0;
+        if (!Number.isInteger(quiz.codePerAttempt) || quiz.codePerAttempt < 0 || quiz.codePerAttempt > codeQs) {
+          errors.push(`quizzes[${i}].codePerAttempt must be a whole number from 0 to ${codeQs} (its code questions)`);
         }
       }
       if (!Array.isArray(quiz.questions) || quiz.questions.length === 0) {
@@ -99,7 +106,9 @@ export function validateQuizzesSchema(data) {
             if (seenIds.has(q.id)) errors.push(`quizzes[${i}].questions[${j}] repeats id "${q.id}"`);
             seenIds.add(q.id);
           }
-          const key = String(q.question || '').trim().toLowerCase();
+          // Code questions share a prompt ("What does this code print?"), so
+          // the code is part of what makes a question unique.
+          const key = `${String(q.question || '').trim().toLowerCase()}\n${String(q.code || '').trim()}`;
           if (key) {
             if (seenText.has(key)) errors.push(`quizzes[${i}].questions[${j}] repeats an earlier question's wording`);
             seenText.add(key);
@@ -114,6 +123,9 @@ export function validateQuizzesSchema(data) {
           // Optional text shown after the quiz is submitted: why the answer is right.
           if (q.explanation !== undefined && !isNonEmptyString(q.explanation)) {
             errors.push(`quizzes[${i}].questions[${j}].explanation must be a non-empty string when present`);
+          }
+          if (q.code !== undefined && !isNonEmptyString(q.code)) {
+            errors.push(`quizzes[${i}].questions[${j}].code must be a non-empty string when present`);
           }
           if (q.type === 'multiple-choice' && !Array.isArray(q.options)) {
             errors.push(`quizzes[${i}].questions[${j}].options is required for multiple-choice`);

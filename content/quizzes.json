@@ -17,14 +17,16 @@
             "Machine code"
           ],
           "correctAnswer": 1,
-          "concept": "output"
+          "concept": "language-basics",
+          "explanation": "Python is interpreted: the interpreter reads and runs your code directly, with no separate compile step for you to do."
         },
         {
           "id": "lesson-1-1-q2",
           "type": "true-false",
           "question": "Python is known for its readable syntax.",
           "correctAnswer": true,
-          "concept": "output"
+          "concept": "language-basics",
+          "explanation": "Python was designed to read almost like English, which is a big reason beginners start with it."
         },
         {
           "id": "lesson-1-1-q3",
@@ -34,17 +36,8 @@
             "print",
             "print()"
           ],
-          "concept": "output"
-        },
-        {
-          "id": "lesson-1-1-q4",
-          "type": "fill-blank",
-          "question": "Without looking at your notes, can you write a simple print() statement from memory?",
           "concept": "output",
-          "reviewPrompt": true,
-          "correctAnswer": [
-            "print(\"Hello, World!\")"
-          ]
+          "explanation": "print() shows text and values on the screen."
         },
         {
           "id": "lesson-1-1-q5",
@@ -57,16 +50,82 @@
             "It has a huge standard library"
           ],
           "correctAnswer": 2,
-          "concept": "language-basics"
+          "concept": "language-basics",
+          "explanation": "Python does not make you declare types: it works them out from the values. The other three really are reasons people choose Python."
         },
         {
-          "id": "lesson-1-1-q6",
+          "id": "lesson-1-1-q10",
           "type": "true-false",
-          "question": "The print() function displays text on the screen.",
+          "question": "You must compile your Python program into machine code yourself before you can run it.",
+          "correctAnswer": false,
+          "concept": "language-basics",
+          "explanation": "Python is interpreted. You run the .py file and the interpreter handles the rest."
+        },
+        {
+          "id": "lesson-1-1-q11",
+          "type": "multiple-choice",
+          "question": "Which line correctly prints the word Hello?",
+          "options": [
+            "print('Hello')",
+            "Print('Hello')",
+            "print Hello",
+            "echo('Hello')"
+          ],
+          "correctAnswer": 0,
+          "concept": "output",
+          "explanation": "print is all lowercase (Python is case-sensitive), and text goes inside quotes inside the parentheses."
+        },
+        {
+          "id": "lesson-1-1-q12",
+          "type": "true-false",
+          "question": "Python is used for web development, data science and automation.",
           "correctAnswer": true,
-          "concept": "output"
+          "concept": "language-basics",
+          "explanation": "The lesson lists all three: Python is used in many fields, from websites to data analysis to scripts that automate work."
+        },
+        {
+          "id": "lesson-1-1-q13",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "5",
+            "2 + 3",
+            "23",
+            "(2 + 3)"
+          ],
+          "correctAnswer": 0,
+          "concept": "output",
+          "explanation": "Without quotes, 2 + 3 is maths: Python works out 5 first, then prints it.",
+          "code": "print(2 + 3)"
+        },
+        {
+          "id": "lesson-1-1-q14",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "2 + 3",
+            "5",
+            "23",
+            "Nothing"
+          ],
+          "correctAnswer": 0,
+          "concept": "output",
+          "explanation": "With quotes, '2 + 3' is text, so Python prints it exactly as written instead of adding.",
+          "code": "print('2 + 3')"
+        },
+        {
+          "id": "lesson-1-1-q4",
+          "type": "fill-blank",
+          "question": "Without looking at your notes, can you write a simple print() statement from memory?",
+          "concept": "output",
+          "reviewPrompt": true,
+          "correctAnswer": [
+            "print(\"Hello, World!\")"
+          ]
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-1-2",
@@ -84,14 +143,16 @@
             "bool"
           ],
           "correctAnswer": 2,
-          "concept": "variable-assignment"
+          "concept": "data-types",
+          "explanation": "int holds whole numbers like 20. float is for decimals like 3.5, str for text, bool for True/False."
         },
         {
           "id": "lesson-1-2-q2",
           "type": "true-false",
           "question": "In Python, variable names are case-sensitive.",
           "correctAnswer": true,
-          "concept": "variable-assignment"
+          "concept": "variable-assignment",
+          "explanation": "Score and score are two different variables, because Python treats capital and small letters as different."
         },
         {
           "id": "lesson-1-2-q3",
@@ -103,7 +164,96 @@
             "equal sign",
             "equals sign"
           ],
-          "concept": "variable-assignment"
+          "concept": "variable-assignment",
+          "explanation": "A single = stores a value in a variable, as in age = 20."
+        },
+        {
+          "id": "lesson-1-2-q6",
+          "type": "multiple-choice",
+          "question": "age_text = '20' holds text. What does int(age_text) give you?",
+          "options": [
+            "'20' (still text)",
+            "20 (a whole number)",
+            "20.0 (a decimal)",
+            "An error"
+          ],
+          "correctAnswer": 1,
+          "concept": "type-conversion",
+          "explanation": "int() turns text that looks like a whole number into a real number you can do maths with."
+        },
+        {
+          "id": "lesson-1-2-q7",
+          "type": "true-false",
+          "question": "2nd_score is a valid variable name in Python.",
+          "correctAnswer": false,
+          "concept": "variable-assignment",
+          "explanation": "Names may contain digits but must not START with one. score_2nd would be fine."
+        },
+        {
+          "id": "lesson-1-2-q10",
+          "type": "multiple-choice",
+          "question": "What type is the value 3.5?",
+          "options": [
+            "float",
+            "int",
+            "str",
+            "bool"
+          ],
+          "correctAnswer": 0,
+          "concept": "data-types",
+          "explanation": "Numbers with a decimal point are floats."
+        },
+        {
+          "id": "lesson-1-2-q11",
+          "type": "true-false",
+          "question": "'20' (in quotes) and 20 are the same type.",
+          "correctAnswer": false,
+          "concept": "data-types",
+          "explanation": "Quotes make it text: '20' is a str, while 20 is an int."
+        },
+        {
+          "id": "lesson-1-2-q12",
+          "type": "multiple-choice",
+          "question": "Which variable name follows the PEP 8 style the lesson recommends?",
+          "options": [
+            "total_price",
+            "TotalPrice",
+            "total price",
+            "1total"
+          ],
+          "correctAnswer": 0,
+          "concept": "variable-assignment",
+          "explanation": "PEP 8 uses snake_case: lowercase words joined by underscores. total price has a space (not allowed) and 1total starts with a digit."
+        },
+        {
+          "id": "lesson-1-2-q13",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "7",
+            "5",
+            "x + 2",
+            "52"
+          ],
+          "correctAnswer": 0,
+          "concept": "variable-assignment",
+          "explanation": "x starts as 5, then x = x + 2 stores 7 back into x.",
+          "code": "x = 5\nx = x + 2\nprint(x)"
+        },
+        {
+          "id": "lesson-1-2-q14",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "201",
+            "21",
+            "'20' + '1'",
+            "An error"
+          ],
+          "correctAnswer": 0,
+          "concept": "type-conversion",
+          "explanation": "Both values are text, and + joins text: '20' + '1' is '201'. Use int() first if you want to add numbers.",
+          "code": "age = '20'\nprint(age + '1')"
         },
         {
           "id": "lesson-1-2-q4",
@@ -125,7 +275,9 @@
             "str() converts to text, int() converts to whole number"
           ]
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-1-3",
@@ -143,14 +295,93 @@
             "scan()"
           ],
           "correctAnswer": 1,
-          "concept": "input"
+          "concept": "input",
+          "explanation": "input() waits for the user to type and press Enter, then gives you what they typed."
         },
         {
           "id": "lesson-1-3-q2",
           "type": "true-false",
           "question": "The print() function can display multiple values separated by commas.",
           "correctAnswer": true,
-          "concept": "output"
+          "concept": "output",
+          "explanation": "print('Age:', 20) shows both values with a space between them."
+        },
+        {
+          "id": "lesson-1-3-q4",
+          "type": "fill-blank",
+          "question": "Turn the reply into a whole number:  age = ___(input('Age? '))",
+          "correctAnswer": [
+            "int",
+            "int()"
+          ],
+          "concept": "type-conversion",
+          "explanation": "input() always gives text; int() converts it to a whole number you can do maths with."
+        },
+        {
+          "id": "lesson-1-3-q10",
+          "type": "true-false",
+          "question": "input() gives you a number when the user types digits like 42.",
+          "correctAnswer": false,
+          "concept": "input",
+          "explanation": "input() ALWAYS returns text (a str). Typing 42 gives you '42' until you convert it."
+        },
+        {
+          "id": "lesson-1-3-q11",
+          "type": "multiple-choice",
+          "question": "What does input('Name: ') show on the screen before it waits?",
+          "options": [
+            "The text Name: as a prompt",
+            "Nothing at all",
+            "The word input",
+            "An error message"
+          ],
+          "correctAnswer": 0,
+          "concept": "input",
+          "explanation": "The text inside input() is shown as a prompt so the user knows what to type."
+        },
+        {
+          "id": "lesson-1-3-q12",
+          "type": "multiple-choice",
+          "question": "num holds what input() returned when the user typed 5. What does this print?",
+          "options": [
+            "55",
+            "10",
+            "5 + 5",
+            "An error"
+          ],
+          "correctAnswer": 0,
+          "concept": "input",
+          "explanation": "input() gave the text '5', and + joins text, so '5' + '5' is '55'.",
+          "code": "num = '5'\nprint(num + num)"
+        },
+        {
+          "id": "lesson-1-3-q13",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "60",
+            "3030",
+            "30 * 2",
+            "An error"
+          ],
+          "correctAnswer": 0,
+          "concept": "type-conversion",
+          "explanation": "int('30') is the number 30, so price * 2 is 60.",
+          "code": "price = int('30')\nprint(price * 2)"
+        },
+        {
+          "id": "lesson-1-3-q14",
+          "type": "multiple-choice",
+          "question": "Which line asks for a height like 1.5 and stores it as a number?",
+          "options": [
+            "h = float(input('Height: '))",
+            "h = input(float('Height: '))",
+            "h = int(input('Height: '))",
+            "h = input('Height: ')"
+          ],
+          "correctAnswer": 0,
+          "concept": "type-conversion",
+          "explanation": "float() converts decimal text. int() would fail on '1.5', and plain input() keeps it as text."
         },
         {
           "id": "lesson-1-3-q3",
@@ -161,31 +392,10 @@
           "correctAnswer": [
             "input() always returns a string; int() converts it to a number"
           ]
-        },
-        {
-          "id": "lesson-1-3-q4",
-          "type": "fill-blank",
-          "question": "Complete the code so it prints the value of the variable score:  ___(score)",
-          "concept": "output",
-          "correctAnswer": [
-            "print",
-            "print()"
-          ]
-        },
-        {
-          "id": "lesson-1-3-q5",
-          "type": "multiple-choice",
-          "question": "What does input(\"Name: \") return when the user types Ana?",
-          "options": [
-            "Ana (a str)",
-            "Ana (an int)",
-            "An error, because no number was entered",
-            "None"
-          ],
-          "correctAnswer": 0,
-          "concept": "input"
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-2-1",
@@ -203,14 +413,100 @@
             "or"
           ],
           "correctAnswer": 1,
-          "concept": "conditionals"
+          "concept": "conditionals",
+          "explanation": "else runs when the if condition (and any elif) is False."
         },
         {
           "id": "lesson-2-1-q2",
           "type": "true-false",
           "question": "Python uses indentation to define code blocks.",
           "correctAnswer": true,
-          "concept": "conditionals"
+          "concept": "conditionals",
+          "explanation": "The indented lines under if belong to it. Python has no { } braces for blocks."
+        },
+        {
+          "id": "lesson-2-1-q4",
+          "type": "fill-blank",
+          "question": "Complete the condition so the message prints when points are 100 or more:  if points ___ 100:",
+          "correctAnswer": [
+            ">="
+          ],
+          "concept": "conditionals",
+          "explanation": ">= means \"greater than or equal to\", so 100 itself also counts."
+        },
+        {
+          "id": "lesson-2-1-q10",
+          "type": "multiple-choice",
+          "question": "Which keyword checks another condition when the first if is False?",
+          "options": [
+            "elif",
+            "else if",
+            "elseif",
+            "orif"
+          ],
+          "correctAnswer": 0,
+          "concept": "conditionals",
+          "explanation": "Python spells it elif, short for \"else if\"."
+        },
+        {
+          "id": "lesson-2-1-q11",
+          "type": "true-false",
+          "question": "if x = 5: is the correct way to check whether x equals 5.",
+          "correctAnswer": false,
+          "concept": "conditionals",
+          "explanation": "A single = assigns a value. To compare, use two: if x == 5:"
+        },
+        {
+          "id": "lesson-2-1-q12",
+          "type": "multiple-choice",
+          "question": "What does 7 % 2 give?",
+          "options": [
+            "1",
+            "3",
+            "3.5",
+            "0"
+          ],
+          "correctAnswer": 0,
+          "concept": "conditionals",
+          "explanation": "% gives the remainder: 7 divided by 2 is 3 remainder 1. A remainder of 1 means 7 is odd."
+        },
+        {
+          "id": "lesson-2-1-q13",
+          "type": "true-false",
+          "question": "An if line must end with a colon (:).",
+          "correctAnswer": true,
+          "concept": "conditionals",
+          "explanation": "The colon starts the block. Forgetting it is a common syntax error."
+        },
+        {
+          "id": "lesson-2-1-q14",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "odd",
+            "even",
+            "even odd",
+            "1"
+          ],
+          "correctAnswer": 0,
+          "concept": "conditionals",
+          "explanation": "7 % 2 is 1, not 0, so the condition is False and the else branch runs.",
+          "code": "n = 7\nif n % 2 == 0:\n    print('even')\nelse:\n    print('odd')"
+        },
+        {
+          "id": "lesson-2-1-q15",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "B",
+            "A",
+            "C",
+            "B and C"
+          ],
+          "correctAnswer": 0,
+          "concept": "conditionals",
+          "explanation": "85 >= 90 is False, so Python tries the elif: 85 >= 80 is True, prints B, and skips the rest.",
+          "code": "score = 85\nif score >= 90:\n    print('A')\nelif score >= 80:\n    print('B')\nelse:\n    print('C')"
         },
         {
           "id": "lesson-2-1-q3",
@@ -221,24 +517,10 @@
           "correctAnswer": [
             "Returns remainder; num % 2 == 0 means even"
           ]
-        },
-        {
-          "id": "lesson-2-1-q4",
-          "type": "fill-blank",
-          "question": "Complete the condition so the message prints when points are 100 or more:  if points ___ 100:",
-          "concept": "conditionals",
-          "correctAnswer": [
-            ">="
-          ]
-        },
-        {
-          "id": "lesson-2-1-q5",
-          "type": "true-false",
-          "question": "In Python, the lines inside an if block must be indented.",
-          "correctAnswer": true,
-          "concept": "conditionals"
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-2-2",
@@ -256,7 +538,8 @@
             "repeat"
           ],
           "correctAnswer": 1,
-          "concept": "for-loops"
+          "concept": "for-loops",
+          "explanation": "A for loop with range(n) repeats exactly n times. Python has no do-while or repeat loop."
         },
         {
           "id": "lesson-2-2-q2",
@@ -266,17 +549,8 @@
             "range",
             "range()"
           ],
-          "concept": "range"
-        },
-        {
-          "id": "lesson-2-2-q3",
-          "type": "fill-blank",
-          "question": "From memory: what is the difference between a for loop and a while loop?",
-          "concept": "loops",
-          "reviewPrompt": true,
-          "correctAnswer": [
-            "for iterates over sequences; while repeats while condition is true"
-          ]
+          "concept": "range",
+          "explanation": "range(5) gives 0, 1, 2, 3, 4, ready for a for loop."
         },
         {
           "id": "lesson-2-2-q4",
@@ -289,19 +563,82 @@
             "The loop body runs once"
           ],
           "correctAnswer": 0,
-          "concept": "while-loop"
+          "concept": "while-loop",
+          "explanation": "Python keeps checking the condition. If it never turns False, the loop never ends."
         },
         {
-          "id": "lesson-2-2-q5",
+          "id": "lesson-2-2-q10",
+          "type": "true-false",
+          "question": "A while loop always runs a fixed number of times.",
+          "correctAnswer": false,
+          "concept": "while-loop",
+          "explanation": "A while loop runs as long as its condition is True, which is why it suits cases where you do not know the count."
+        },
+        {
+          "id": "lesson-2-2-q11",
+          "type": "multiple-choice",
+          "question": "What is the LAST number this code prints?",
+          "options": [
+            "2",
+            "3",
+            "0",
+            "1"
+          ],
+          "correctAnswer": 0,
+          "concept": "for-loops",
+          "explanation": "range(3) stops before 3, so i takes 0, 1 and 2.",
+          "code": "for i in range(3):\n    print(i)"
+        },
+        {
+          "id": "lesson-2-2-q12",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "0",
+            "1",
+            "3",
+            "-1"
+          ],
+          "correctAnswer": 0,
+          "concept": "while-loop",
+          "explanation": "count goes 3, 2, 1, 0. When it is 0, count > 0 is False, the loop stops, and 0 is printed.",
+          "code": "count = 3\nwhile count > 0:\n    count = count - 1\nprint(count)"
+        },
+        {
+          "id": "lesson-2-2-q13",
+          "type": "multiple-choice",
+          "question": "Which loop fits \"keep asking until the user types quit\"?",
+          "options": [
+            "A while loop",
+            "for i in range(10)",
+            "A for loop over a list",
+            "No loop is needed"
+          ],
+          "correctAnswer": 0,
+          "concept": "while-loop",
+          "explanation": "You cannot know how many times the user will answer, so repeat while the answer is not quit."
+        },
+        {
+          "id": "lesson-2-2-q14",
+          "type": "true-false",
+          "question": "In for i in range(5):, the loop variable has to be called i.",
+          "correctAnswer": false,
+          "concept": "for-loops",
+          "explanation": "Any valid name works: for n in range(5): or for day in range(5): do the same thing."
+        },
+        {
+          "id": "lesson-2-2-q3",
           "type": "fill-blank",
-          "question": "Which loop type is best when you know the exact number of repetitions: a ___ loop?",
-          "concept": "for-loop",
+          "question": "From memory: what is the difference between a for loop and a while loop?",
+          "concept": "loops",
+          "reviewPrompt": true,
           "correctAnswer": [
-            "for",
-            "for loop"
+            "for iterates over sequences; while repeats while condition is true"
           ]
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-3-1",
@@ -319,48 +656,94 @@
             "1, 2, 3, 4"
           ],
           "correctAnswer": 1,
-          "concept": "for-loop"
+          "concept": "for-loop",
+          "explanation": "range(n) starts at 0 and stops BEFORE n, so you get n numbers: 0 to 4."
         },
         {
           "id": "lesson-3-1-q2",
           "type": "true-false",
           "question": "A for loop can iterate directly over the characters of a string.",
           "correctAnswer": true,
-          "concept": "for-loop"
-        },
-        {
-          "id": "lesson-3-1-q3",
-          "type": "fill-blank",
-          "question": "What built-in function generates a sequence of numbers in Python?",
-          "correctAnswer": [
-            "range",
-            "range()"
-          ],
-          "concept": "for-loop"
+          "concept": "for-loop",
+          "explanation": "for letter in 'hi': gives 'h' and then 'i'."
         },
         {
           "id": "lesson-3-1-q4",
           "type": "fill-blank",
           "question": "range(1, 6) produces the numbers 1 up to but not including ___.",
-          "concept": "for-loop",
           "correctAnswer": [
             "6"
-          ]
+          ],
+          "concept": "for-loop",
+          "explanation": "The stop value is never included: range(1, 6) gives 1, 2, 3, 4, 5."
         },
         {
           "id": "lesson-3-1-q5",
           "type": "multiple-choice",
-          "question": "What does this loop print? for letter in \"hi\": print(letter)",
+          "question": "What does this code print?",
           "options": [
-            "h then i",
+            "h, then i on the next line",
             "hi on one line",
-            "0 then 1",
-            "Nothing — strings cannot be looped"
+            "0, then 1",
+            "Nothing: strings cannot be looped"
           ],
           "correctAnswer": 0,
-          "concept": "for-loop"
+          "concept": "for-loop",
+          "explanation": "Looping over a string gives one character per pass, and each print() starts a new line.",
+          "code": "for letter in 'hi':\n    print(letter)"
+        },
+        {
+          "id": "lesson-3-1-q11",
+          "type": "true-false",
+          "question": "for fruit in ['apple', 'mango']: runs its body 2 times.",
+          "correctAnswer": true,
+          "concept": "for-loop",
+          "explanation": "A for loop runs once per item, and the list has 2 items."
+        },
+        {
+          "id": "lesson-3-1-q12",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "6",
+            "3",
+            "123",
+            "0"
+          ],
+          "correctAnswer": 0,
+          "concept": "for-loop",
+          "explanation": "total adds each number in turn: 0 + 1 + 2 + 3 = 6.",
+          "code": "total = 0\nfor n in [1, 2, 3]:\n    total = total + n\nprint(total)"
+        },
+        {
+          "id": "lesson-3-1-q13",
+          "type": "multiple-choice",
+          "question": "What is the LAST number this code prints?",
+          "options": [
+            "30",
+            "40",
+            "10",
+            "3"
+          ],
+          "correctAnswer": 0,
+          "concept": "for-loop",
+          "explanation": "range(1, 4) gives 1, 2, 3, so the last value printed is 3 * 10.",
+          "code": "for i in range(1, 4):\n    print(i * 10)"
+        },
+        {
+          "id": "lesson-3-1-q14",
+          "type": "fill-blank",
+          "question": "How many times does the body of  for i in range(4):  run?",
+          "correctAnswer": [
+            "4",
+            "four"
+          ],
+          "concept": "for-loop",
+          "explanation": "range(4) gives 0, 1, 2, 3: four values, so four passes."
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-3-2",
@@ -378,7 +761,8 @@
             "None"
           ],
           "correctAnswer": 1,
-          "concept": "while-loop"
+          "concept": "while-loop",
+          "explanation": "Each pass, Python checks the condition. It keeps going while it is True and stops at the first False."
         },
         {
           "id": "lesson-3-2-q2",
@@ -391,7 +775,79 @@
             "Indenting the body wrong"
           ],
           "correctAnswer": 1,
-          "concept": "while-loop"
+          "concept": "while-loop",
+          "explanation": "If nothing inside the loop changes the condition, it never becomes False: an infinite loop."
+        },
+        {
+          "id": "lesson-3-2-q4",
+          "type": "fill-blank",
+          "question": "A countdown loop needs its counter to get smaller each time:  count ___ 1",
+          "correctAnswer": [
+            "-="
+          ],
+          "concept": "while-loop",
+          "explanation": "count -= 1 is the shortcut for count = count - 1."
+        },
+        {
+          "id": "lesson-3-2-q11",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "3",
+            "2",
+            "0",
+            "4"
+          ],
+          "correctAnswer": 0,
+          "concept": "while-loop",
+          "explanation": "count goes 1, 2, 3. At 3, count < 3 is False, so the loop stops and 3 is printed.",
+          "code": "count = 0\nwhile count < 3:\n    count += 1\nprint(count)"
+        },
+        {
+          "id": "lesson-3-2-q12",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "4",
+            "1",
+            "7",
+            "3"
+          ],
+          "correctAnswer": 0,
+          "concept": "while-loop",
+          "explanation": "n goes 10, 7, 4. At 4, n > 4 is False, so the loop stops.",
+          "code": "n = 10\nwhile n > 4:\n    n -= 3\nprint(n)"
+        },
+        {
+          "id": "lesson-3-2-q13",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "done",
+            "inside, then done",
+            "inside forever",
+            "Nothing"
+          ],
+          "correctAnswer": 0,
+          "concept": "while-loop",
+          "explanation": "The condition is checked BEFORE the first pass. 5 < 3 is False, so the body never runs.",
+          "code": "x = 5\nwhile x < 3:\n    print('inside')\nprint('done')"
+        },
+        {
+          "id": "lesson-3-2-q14",
+          "type": "true-false",
+          "question": "count = count + 1 and count += 1 do different things.",
+          "correctAnswer": false,
+          "concept": "while-loop",
+          "explanation": "They are the same: += is just a shorter way to write it."
+        },
+        {
+          "id": "lesson-3-2-q15",
+          "type": "true-false",
+          "question": "A while loop can keep asking a question until the user gives a valid answer.",
+          "correctAnswer": true,
+          "concept": "while-loop",
+          "explanation": "That is a classic while loop job: you cannot know in advance how many tries it will take."
         },
         {
           "id": "lesson-3-2-q3",
@@ -403,25 +859,10 @@
             "When you don't know how many times to repeat in advance",
             "When you don't know the number of iterations beforehand"
           ]
-        },
-        {
-          "id": "lesson-3-2-q4",
-          "type": "fill-blank",
-          "question": "A countdown loop needs its counter to get smaller each time: count ___ 1",
-          "concept": "while-loop",
-          "correctAnswer": [
-            "-=",
-            "-= "
-          ]
-        },
-        {
-          "id": "lesson-3-2-q5",
-          "type": "true-false",
-          "question": "A while loop checks its condition before each iteration, including the very first one.",
-          "correctAnswer": true,
-          "concept": "while-loop"
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-3-3",
@@ -439,7 +880,8 @@
             "Causes a syntax error"
           ],
           "correctAnswer": 1,
-          "concept": "break-continue"
+          "concept": "break-continue",
+          "explanation": "break leaves the loop at once; the code after the loop runs next."
         },
         {
           "id": "lesson-3-3-q2",
@@ -452,14 +894,83 @@
             "Repeats the current iteration"
           ],
           "correctAnswer": 1,
-          "concept": "break-continue"
+          "concept": "break-continue",
+          "explanation": "continue jumps straight to the next pass, skipping the lines below it this time only."
         },
         {
           "id": "lesson-3-3-q3",
           "type": "true-false",
           "question": "In nested loops, the inner loop completes all its iterations for each single pass of the outer loop.",
           "correctAnswer": true,
-          "concept": "nested-loops"
+          "concept": "nested-loops",
+          "explanation": "For every outer pass, the inner loop starts again and runs to the end."
+        },
+        {
+          "id": "lesson-3-3-q10",
+          "type": "multiple-choice",
+          "question": "What is the LAST number this code prints?",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "0"
+          ],
+          "correctAnswer": 0,
+          "concept": "break-continue",
+          "explanation": "When n reaches 3, break stops the loop before print runs, so 0, 1 and 2 are printed.",
+          "code": "for n in range(5):\n    if n == 3:\n        break\n    print(n)"
+        },
+        {
+          "id": "lesson-3-3-q11",
+          "type": "multiple-choice",
+          "question": "Which numbers does this code print?",
+          "options": [
+            "0, 2 and 3",
+            "0 and 1",
+            "2 and 3",
+            "0, 1, 2 and 3"
+          ],
+          "correctAnswer": 0,
+          "concept": "break-continue",
+          "explanation": "When n is 1, continue skips the print for that pass only. The loop carries on with 2 and 3.",
+          "code": "for n in range(4):\n    if n == 1:\n        continue\n    print(n)"
+        },
+        {
+          "id": "lesson-3-3-q12",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "6",
+            "5",
+            "3",
+            "2"
+          ],
+          "correctAnswer": 0,
+          "concept": "nested-loops",
+          "explanation": "The outer loop runs 2 times, and each time the inner loop runs 3 times: 2 x 3 = 6.",
+          "code": "count = 0\nfor i in range(2):\n    for j in range(3):\n        count += 1\nprint(count)"
+        },
+        {
+          "id": "lesson-3-3-q13",
+          "type": "true-false",
+          "question": "A break inside the inner loop also stops the outer loop.",
+          "correctAnswer": false,
+          "concept": "nested-loops",
+          "explanation": "break only leaves the loop it is directly inside. The outer loop carries on."
+        },
+        {
+          "id": "lesson-3-3-q14",
+          "type": "multiple-choice",
+          "question": "A loop goes through a list of ages and should ignore negative numbers but keep going. Which statement fits?",
+          "options": [
+            "continue",
+            "break",
+            "return",
+            "print"
+          ],
+          "correctAnswer": 0,
+          "concept": "break-continue",
+          "explanation": "continue skips the bad value and moves on; break would stop checking the rest of the list."
         },
         {
           "id": "lesson-3-3-q4",
@@ -471,17 +982,10 @@
             "break exits the loop entirely; continue skips only the current iteration",
             "break stops the loop; continue skips to the next iteration"
           ]
-        },
-        {
-          "id": "lesson-3-3-q5",
-          "type": "fill-blank",
-          "question": "To exit a loop immediately from inside its body, use the ___ statement.",
-          "concept": "loops",
-          "correctAnswer": [
-            "break"
-          ]
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-4-1",
@@ -499,14 +1003,94 @@
             "func"
           ],
           "correctAnswer": 1,
-          "concept": "function-definition"
+          "concept": "function-definition",
+          "explanation": "def starts a function definition: def greet():"
         },
         {
-          "id": "lesson-4-1-q2",
+          "id": "lesson-4-1-q10",
+          "type": "multiple-choice",
+          "question": "What does writing greet() on its own line do?",
+          "options": [
+            "Calls (runs) the function",
+            "Defines the function",
+            "Deletes the function",
+            "Prints the word greet"
+          ],
+          "correctAnswer": 0,
+          "concept": "function-call",
+          "explanation": "The name followed by parentheses runs the function body."
+        },
+        {
+          "id": "lesson-4-1-q11",
           "type": "true-false",
-          "question": "A function must be called after it is defined, or the code inside it never runs.",
+          "question": "One function can be called many times in the same program.",
           "correctAnswer": true,
-          "concept": "function-call"
+          "concept": "function-call",
+          "explanation": "That is the point of functions: write the code once and reuse it."
+        },
+        {
+          "id": "lesson-4-1-q12",
+          "type": "multiple-choice",
+          "question": "Which function name follows Python's naming rules and style?",
+          "options": [
+            "calculate_total",
+            "Calculate Total",
+            "2total",
+            "calculate-total"
+          ],
+          "correctAnswer": 0,
+          "concept": "function-definition",
+          "explanation": "Function names use snake_case. Spaces and hyphens are not allowed, and names cannot start with a digit."
+        },
+        {
+          "id": "lesson-4-1-q13",
+          "type": "multiple-choice",
+          "question": "How many times does this code print Hi?",
+          "options": [
+            "2",
+            "1",
+            "0",
+            "3"
+          ],
+          "correctAnswer": 0,
+          "concept": "function-call",
+          "explanation": "Defining the function prints nothing. Each of the two calls prints Hi once.",
+          "code": "def greet():\n    print('Hi')\n\ngreet()\ngreet()"
+        },
+        {
+          "id": "lesson-4-1-q14",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "B",
+            "A, then B",
+            "A",
+            "Nothing"
+          ],
+          "correctAnswer": 0,
+          "concept": "function-call",
+          "explanation": "show() is defined but never called, so its body never runs.",
+          "code": "def show():\n    print('A')\n\nprint('B')"
+        },
+        {
+          "id": "lesson-4-1-q15",
+          "type": "true-false",
+          "question": "Every function must have at least one parameter.",
+          "correctAnswer": false,
+          "concept": "function-definition",
+          "explanation": "def greet(): has no parameters and is perfectly valid."
+        },
+        {
+          "id": "lesson-4-1-q16",
+          "type": "fill-blank",
+          "question": "The lines inside a function must be ___ under the def line.",
+          "correctAnswer": [
+            "indented",
+            "indent",
+            "indentation"
+          ],
+          "concept": "function-definition",
+          "explanation": "Indentation shows which lines belong to the function."
         },
         {
           "id": "lesson-4-1-q3",
@@ -519,24 +1103,10 @@
             "They make code reusable and organised",
             "They avoid repeating the same code multiple times"
           ]
-        },
-        {
-          "id": "lesson-4-1-q4",
-          "type": "fill-blank",
-          "question": "Which keyword defines a new function:  ___ greet(): ",
-          "concept": "functions",
-          "correctAnswer": [
-            "def"
-          ]
-        },
-        {
-          "id": "lesson-4-1-q5",
-          "type": "true-false",
-          "question": "A function's body runs when the function is defined, not when it is called.",
-          "correctAnswer": false,
-          "concept": "functions"
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-4-2",
@@ -554,7 +1124,8 @@
             "Defaults"
           ],
           "correctAnswer": 1,
-          "concept": "parameters"
+          "concept": "parameters",
+          "explanation": "Parameters are the names in the def line; arguments are the real values you pass in the call."
         },
         {
           "id": "lesson-4-2-q2",
@@ -567,30 +1138,21 @@
             "They cannot be mixed with required parameters"
           ],
           "correctAnswer": 1,
-          "concept": "default-parameters"
+          "concept": "default-parameters",
+          "explanation": "def order(item, qty=1): works; def order(qty=1, item): is a syntax error."
         },
         {
           "id": "lesson-4-2-q3",
           "type": "true-false",
           "question": "A function can have any number of parameters.",
           "correctAnswer": true,
-          "concept": "parameters"
-        },
-        {
-          "id": "lesson-4-2-q4",
-          "type": "fill-blank",
-          "question": "Values written in a function definition are ___, while the real values passed during a call are arguments.",
-          "concept": "functions",
-          "correctAnswer": [
-            "parameters",
-            "parameter",
-            "params"
-          ]
+          "concept": "parameters",
+          "explanation": "Zero, one or many: def total(a, b, c): has three."
         },
         {
           "id": "lesson-4-2-q5",
           "type": "multiple-choice",
-          "question": "def order(item, qty=1): — what does qty=1 do?",
+          "question": "def order(item, qty=1): what does qty=1 do?",
           "options": [
             "Makes qty optional: it is 1 when the caller leaves it out",
             "Forces the caller to always pass 1",
@@ -598,9 +1160,75 @@
             "Causes an error, because defaults are not allowed"
           ],
           "correctAnswer": 0,
-          "concept": "functions"
+          "concept": "default-parameters",
+          "explanation": "A default is used only when no value is passed for that parameter."
+        },
+        {
+          "id": "lesson-4-2-q10",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "7",
+            "25",
+            "a + b",
+            "2 5"
+          ],
+          "correctAnswer": 0,
+          "concept": "parameters",
+          "explanation": "The arguments 2 and 5 go into a and b, and a + b is 7.",
+          "code": "def add(a, b):\n    print(a + b)\n\nadd(2, 5)"
+        },
+        {
+          "id": "lesson-4-2-q11",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "Hi, Ana",
+            "Hello, Ana",
+            "Ana, Hi",
+            "Hello, Hi"
+          ],
+          "correctAnswer": 0,
+          "concept": "default-parameters",
+          "explanation": "The caller passed 'Hi', so it replaces the default 'Hello'.",
+          "code": "def greet(name, greeting='Hello'):\n    print(greeting + ', ' + name)\n\ngreet('Ana', 'Hi')"
+        },
+        {
+          "id": "lesson-4-2-q12",
+          "type": "true-false",
+          "question": "If a function has two required parameters, you can call it with just one argument.",
+          "correctAnswer": false,
+          "concept": "parameters",
+          "explanation": "Python raises a TypeError for the missing argument, unless that parameter has a default."
+        },
+        {
+          "id": "lesson-4-2-q13",
+          "type": "multiple-choice",
+          "question": "def area(w, h): ...  In the call area(3, 4), what is h?",
+          "options": [
+            "4",
+            "3",
+            "7",
+            "12"
+          ],
+          "correctAnswer": 0,
+          "concept": "parameters",
+          "explanation": "Arguments are matched by position: 3 goes to w and 4 goes to h."
+        },
+        {
+          "id": "lesson-4-2-q14",
+          "type": "fill-blank",
+          "question": "How many parameters does  def total(a, b, c):  have?",
+          "correctAnswer": [
+            "3",
+            "three"
+          ],
+          "concept": "parameters",
+          "explanation": "Each name inside the parentheses is one parameter: a, b and c."
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-4-3",
@@ -618,14 +1246,87 @@
             "undefined"
           ],
           "correctAnswer": 2,
-          "concept": "return-values"
+          "concept": "return-values",
+          "explanation": "Without return, Python hands back None, meaning \"no value\"."
         },
         {
           "id": "lesson-4-3-q2",
           "type": "true-false",
           "question": "Once a return statement is reached, the function stops executing any further code inside it.",
           "correctAnswer": true,
-          "concept": "return-values"
+          "concept": "return-values",
+          "explanation": "return ends the function immediately and sends the value back."
+        },
+        {
+          "id": "lesson-4-3-q4",
+          "type": "fill-blank",
+          "question": "What keyword sends a result back to the caller:  ___ total",
+          "correctAnswer": [
+            "return"
+          ],
+          "concept": "return-values",
+          "explanation": "return total gives the value of total to whoever called the function."
+        },
+        {
+          "id": "lesson-4-3-q10",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "9",
+            "8",
+            "41",
+            "5"
+          ],
+          "correctAnswer": 0,
+          "concept": "return-values",
+          "explanation": "double(4) returns 8, and 8 + 1 is 9.",
+          "code": "def double(x):\n    return x * 2\n\nprint(double(4) + 1)"
+        },
+        {
+          "id": "lesson-4-3-q11",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "not positive",
+            "positive",
+            "positive, then not positive",
+            "None"
+          ],
+          "correctAnswer": 0,
+          "concept": "return-values",
+          "explanation": "-3 > 0 is False, so the first return is skipped and the second one runs.",
+          "code": "def check(n):\n    if n > 0:\n        return 'positive'\n    return 'not positive'\n\nprint(check(-3))"
+        },
+        {
+          "id": "lesson-4-3-q12",
+          "type": "multiple-choice",
+          "question": "What does the LAST line of output show?",
+          "options": [
+            "None",
+            "hi",
+            "0",
+            "Nothing"
+          ],
+          "correctAnswer": 0,
+          "concept": "return-values",
+          "explanation": "hello() prints hi but has no return, so result holds None.",
+          "code": "def hello():\n    print('hi')\n\nresult = hello()\nprint(result)"
+        },
+        {
+          "id": "lesson-4-3-q13",
+          "type": "true-false",
+          "question": "A function can only return numbers.",
+          "correctAnswer": false,
+          "concept": "return-values",
+          "explanation": "A function can return any value: text, a list, True/False and more."
+        },
+        {
+          "id": "lesson-4-3-q14",
+          "type": "true-false",
+          "question": "A function can contain only one return statement.",
+          "correctAnswer": false,
+          "concept": "return-values",
+          "explanation": "You can have several, for example an early return inside an if. The first one reached ends the function."
         },
         {
           "id": "lesson-4-3-q3",
@@ -637,24 +1338,10 @@
             "print() shows the value on screen but the caller cannot use it; return sends the value back to the caller",
             "print() displays it; return gives it to the caller to store in a variable"
           ]
-        },
-        {
-          "id": "lesson-4-3-q4",
-          "type": "fill-blank",
-          "question": "What keyword sends a result back to the caller:  ___ total",
-          "concept": "functions",
-          "correctAnswer": [
-            "return"
-          ]
-        },
-        {
-          "id": "lesson-4-3-q5",
-          "type": "true-false",
-          "question": "Code placed after a return statement inside the same function still runs.",
-          "correctAnswer": false,
-          "concept": "functions"
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-4-4",
@@ -672,7 +1359,8 @@
             "External"
           ],
           "correctAnswer": 1,
-          "concept": "scope"
+          "concept": "scope",
+          "explanation": "It is local: it exists only while the function runs."
         },
         {
           "id": "lesson-4-4-q2",
@@ -685,14 +1373,82 @@
             "outer"
           ],
           "correctAnswer": 0,
-          "concept": "scope"
+          "concept": "scope",
+          "explanation": "global count inside the function tells Python to use the outer count instead of making a new local one."
         },
         {
           "id": "lesson-4-4-q3",
           "type": "true-false",
           "question": "A docstring is a special comment that Python ignores at runtime.",
           "correctAnswer": false,
-          "concept": "docstrings"
+          "concept": "docstrings",
+          "explanation": "A docstring is a real string that Python keeps; tools like help() can show it."
+        },
+        {
+          "id": "lesson-4-4-q10",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "10",
+            "99",
+            "An error",
+            "None"
+          ],
+          "correctAnswer": 0,
+          "concept": "scope",
+          "explanation": "x = 99 inside the function makes a new LOCAL x (shadowing). The global x stays 10.",
+          "code": "x = 10\ndef change():\n    x = 99\n\nchange()\nprint(x)"
+        },
+        {
+          "id": "lesson-4-4-q11",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "2",
+            "0",
+            "1",
+            "An error"
+          ],
+          "correctAnswer": 0,
+          "concept": "scope",
+          "explanation": "global count lets bump() change the outer count, and it runs twice.",
+          "code": "count = 0\ndef bump():\n    global count\n    count += 1\n\nbump()\nbump()\nprint(count)"
+        },
+        {
+          "id": "lesson-4-4-q12",
+          "type": "multiple-choice",
+          "question": "Where does a docstring go?",
+          "options": [
+            "On the first line inside the function, in triple quotes",
+            "In a # comment above def",
+            "After the return statement",
+            "In a separate file"
+          ],
+          "correctAnswer": 0,
+          "concept": "docstrings",
+          "explanation": "Right after the def line, written in triple quotes."
+        },
+        {
+          "id": "lesson-4-4-q13",
+          "type": "true-false",
+          "question": "A variable created inside a function can be printed from outside it after the function runs.",
+          "correctAnswer": false,
+          "concept": "scope",
+          "explanation": "Local variables disappear when the function ends; printing one outside gives a NameError."
+        },
+        {
+          "id": "lesson-4-4-q14",
+          "type": "multiple-choice",
+          "question": "Two different functions each create a variable called total. What happens?",
+          "options": [
+            "Each function has its own separate total",
+            "Python raises an error",
+            "They share one total",
+            "The second function deletes the first one"
+          ],
+          "correctAnswer": 0,
+          "concept": "scope",
+          "explanation": "Each total is local to its own function, so they never clash."
         },
         {
           "id": "lesson-4-4-q4",
@@ -704,18 +1460,10 @@
             "When a local variable has the same name as a global one, the local version is used inside the function",
             "Creating a local variable with the same name as a global, hiding the global inside the function"
           ]
-        },
-        {
-          "id": "lesson-4-4-q5",
-          "type": "fill-blank",
-          "question": "Variables created inside a function have ___ scope — they cannot be seen outside it.",
-          "concept": "scope",
-          "correctAnswer": [
-            "local",
-            "local scope"
-          ]
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-5-1",
@@ -733,7 +1481,8 @@
             "Sorts the list"
           ],
           "correctAnswer": 1,
-          "concept": "list-methods"
+          "concept": "list-methods",
+          "explanation": "append() always adds to the end."
         },
         {
           "id": "lesson-5-1-q2",
@@ -746,29 +1495,21 @@
             "discard()"
           ],
           "correctAnswer": 2,
-          "concept": "list-methods"
+          "concept": "list-methods",
+          "explanation": "remove('x') deletes the first 'x'. pop() removes by position instead."
         },
         {
           "id": "lesson-5-1-q3",
           "type": "true-false",
           "question": "The pop() method returns the removed item from a list.",
           "correctAnswer": true,
-          "concept": "list-methods"
-        },
-        {
-          "id": "lesson-5-1-q4",
-          "type": "fill-blank",
-          "question": "Which list method adds an item to the END of a list: fruits.___(\"mango\")",
-          "concept": "lists",
-          "correctAnswer": [
-            "append",
-            "append()"
-          ]
+          "concept": "list-methods",
+          "explanation": "item = stack.pop() takes the last item off AND gives it to you."
         },
         {
           "id": "lesson-5-1-q5",
           "type": "multiple-choice",
-          "question": "nums = [4, 8, 15] — what is nums[1]?",
+          "question": "nums = [4, 8, 15]  What is nums[1]?",
           "options": [
             "8",
             "4",
@@ -776,9 +1517,75 @@
             "IndexError"
           ],
           "correctAnswer": 0,
-          "concept": "lists"
+          "concept": "lists",
+          "explanation": "Indexes start at 0, so nums[1] is the SECOND item."
+        },
+        {
+          "id": "lesson-5-1-q10",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "[1, 2]",
+            "[2, 3]",
+            "[1, 2, 3]",
+            "3"
+          ],
+          "correctAnswer": 0,
+          "concept": "list-methods",
+          "explanation": "pop() with no index removes the LAST item (3), like taking the top off a stack.",
+          "code": "stack = [1, 2, 3]\nstack.pop()\nprint(stack)"
+        },
+        {
+          "id": "lesson-5-1-q11",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "[1, 2, 3]",
+            "[3, 1, 2]",
+            "[3, 2, 1]",
+            "None"
+          ],
+          "correctAnswer": 0,
+          "concept": "list-methods",
+          "explanation": "sort() puts the list itself in order, smallest first.",
+          "code": "nums = [3, 1, 2]\nnums.sort()\nprint(nums)"
+        },
+        {
+          "id": "lesson-5-1-q12",
+          "type": "multiple-choice",
+          "question": "Which method puts an item at a position you choose?",
+          "options": [
+            "insert()",
+            "append()",
+            "add()",
+            "put()"
+          ],
+          "correctAnswer": 0,
+          "concept": "list-methods",
+          "explanation": "insert(0, 'x') puts 'x' at the front; append() can only add at the end."
+        },
+        {
+          "id": "lesson-5-1-q13",
+          "type": "true-false",
+          "question": "nums.sort() returns a new sorted list and leaves nums unchanged.",
+          "correctAnswer": false,
+          "concept": "list-methods",
+          "explanation": "sort() changes nums itself and returns None."
+        },
+        {
+          "id": "lesson-5-1-q14",
+          "type": "fill-blank",
+          "question": "letters = ['a', 'b', 'a']   letters.count('a') gives ___",
+          "correctAnswer": [
+            "2",
+            "two"
+          ],
+          "concept": "list-methods",
+          "explanation": "count() tells you how many times a value appears: 'a' appears twice."
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-5-2",
@@ -796,7 +1603,8 @@
             "[1, 2, 3, 4]"
           ],
           "correctAnswer": 0,
-          "concept": "list-comprehensions"
+          "concept": "list-comprehensions",
+          "explanation": "range(4) is 0 to 3, and each value is doubled."
         },
         {
           "id": "lesson-5-2-q2",
@@ -809,7 +1617,82 @@
             "It's not allowed"
           ],
           "correctAnswer": 1,
-          "concept": "list-comprehensions"
+          "concept": "list-comprehensions",
+          "explanation": "[n for n in nums if n > 0]: the filter comes last."
+        },
+        {
+          "id": "lesson-5-2-q10",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "[0, 2, 4]",
+            "[2, 4, 6]",
+            "[0, 1, 2, 3, 4, 5]",
+            "[1, 3, 5]"
+          ],
+          "correctAnswer": 0,
+          "concept": "list-comprehensions",
+          "explanation": "Only numbers where n % 2 == 0 (the even ones) are kept from 0 to 5.",
+          "code": "evens = [n for n in range(6) if n % 2 == 0]\nprint(evens)"
+        },
+        {
+          "id": "lesson-5-2-q11",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "['HI', 'YO']",
+            "['hi', 'yo']",
+            "HI YO",
+            "['Hi', 'Yo']"
+          ],
+          "correctAnswer": 0,
+          "concept": "list-comprehensions",
+          "explanation": "upper() makes each word capital, and the comprehension builds a new list.",
+          "code": "words = ['hi', 'yo']\nprint([w.upper() for w in words])"
+        },
+        {
+          "id": "lesson-5-2-q12",
+          "type": "true-false",
+          "question": "A list comprehension changes the original list in place.",
+          "correctAnswer": false,
+          "concept": "list-comprehensions",
+          "explanation": "It builds a NEW list. The original stays the same."
+        },
+        {
+          "id": "lesson-5-2-q13",
+          "type": "multiple-choice",
+          "question": "What does [x + 1 for x in nums] replace?",
+          "options": [
+            "A for loop that appends x + 1 to a new list",
+            "A while loop that deletes items",
+            "The sort() method",
+            "An if/else statement"
+          ],
+          "correctAnswer": 0,
+          "concept": "list-comprehensions",
+          "explanation": "A comprehension is a short way to write \"make a new list, loop, append\"."
+        },
+        {
+          "id": "lesson-5-2-q14",
+          "type": "true-false",
+          "question": "del nums[0] removes the first item of nums.",
+          "correctAnswer": true,
+          "concept": "del",
+          "explanation": "del removes the item at that index; the rest shift down."
+        },
+        {
+          "id": "lesson-5-2-q15",
+          "type": "multiple-choice",
+          "question": "Which comprehension gives [1, 4, 9]?",
+          "options": [
+            "[x * x for x in [1, 2, 3]]",
+            "[x * 2 for x in [1, 2, 3]]",
+            "[x + x for x in range(3)]",
+            "[x * x for x in range(3)]"
+          ],
+          "correctAnswer": 0,
+          "concept": "list-comprehensions",
+          "explanation": "Squaring 1, 2 and 3 gives 1, 4 and 9. range(3) would start at 0 and give [0, 1, 4]."
         },
         {
           "id": "lesson-5-2-q3",
@@ -821,24 +1704,10 @@
             "[x**2 for x in range(10)]",
             "[n**2 for n in range(10)]"
           ]
-        },
-        {
-          "id": "lesson-5-2-q4",
-          "type": "fill-blank",
-          "question": "Comprehensions use the keywords for and ___ to filter items.",
-          "concept": "list-comprehension",
-          "correctAnswer": [
-            "if"
-          ]
-        },
-        {
-          "id": "lesson-5-2-q5",
-          "type": "true-false",
-          "question": "[x * 2 for x in range(3)] produces [0, 2, 4].",
-          "correctAnswer": true,
-          "concept": "list-comprehension"
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-5-3",
@@ -856,7 +1725,8 @@
             "Any of the above"
           ],
           "correctAnswer": 1,
-          "concept": "dictionaries"
+          "concept": "dictionaries",
+          "explanation": "Keys must not change, so immutable types like tuples work. Lists and dictionaries can change, so they cannot be keys."
         },
         {
           "id": "lesson-5-3-q2",
@@ -869,25 +1739,8 @@
             "Symmetric difference"
           ],
           "correctAnswer": 1,
-          "concept": "sets"
-        },
-        {
-          "id": "lesson-5-3-q3",
-          "type": "true-false",
-          "question": "Tuples are immutable and can be used as dictionary keys.",
-          "correctAnswer": true,
-          "concept": "tuples"
-        },
-        {
-          "id": "lesson-5-3-q4",
-          "type": "fill-blank",
-          "question": "From memory: what is the difference between a list and a set?",
           "concept": "sets",
-          "reviewPrompt": true,
-          "correctAnswer": [
-            "A list is ordered and allows duplicates; a set is unordered with no duplicates",
-            "Lists keep order and duplicates; sets do not"
-          ]
+          "explanation": "a & b keeps only items that are in BOTH sets. | is union."
         },
         {
           "id": "lesson-5-3-q5",
@@ -900,9 +1753,98 @@
             "dictionary"
           ],
           "correctAnswer": 0,
-          "concept": "sets"
+          "concept": "sets",
+          "explanation": "Adding a value that is already in a set changes nothing."
+        },
+        {
+          "id": "lesson-5-3-q10",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "{1, 2, 3}",
+            "{1, 2, 2, 3}",
+            "[1, 2, 3]",
+            "3"
+          ],
+          "correctAnswer": 0,
+          "concept": "sets",
+          "explanation": "A set keeps one copy of each value, so the extra 2 disappears.",
+          "code": "s = {1, 2, 2, 3}\nprint(s)"
+        },
+        {
+          "id": "lesson-5-3-q11",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "0",
+            "None",
+            "An error (KeyError)",
+            "'Cy'"
+          ],
+          "correctAnswer": 0,
+          "concept": "dictionaries",
+          "explanation": "get() returns the default you give (0) when the key is missing, instead of crashing.",
+          "code": "ages = {'Ana': 20, 'Ben': 22}\nprint(ages.get('Cy', 0))"
+        },
+        {
+          "id": "lesson-5-3-q12",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "2",
+            "1",
+            "3",
+            "{'a': 2}"
+          ],
+          "correctAnswer": 0,
+          "concept": "dictionaries",
+          "explanation": "This is the word-counter pattern: 'a' is counted twice.",
+          "code": "counts = {}\nfor w in ['a', 'b', 'a']:\n    counts[w] = counts.get(w, 0) + 1\nprint(counts['a'])"
+        },
+        {
+          "id": "lesson-5-3-q13",
+          "type": "true-false",
+          "question": "You can change an item of a tuple after creating it, like point[0] = 5.",
+          "correctAnswer": false,
+          "concept": "tuples",
+          "explanation": "Tuples are immutable: that line raises a TypeError. Use a list if you need to change items."
+        },
+        {
+          "id": "lesson-5-3-q14",
+          "type": "multiple-choice",
+          "question": "How do you get the value stored under the key 'name' in a dictionary d?",
+          "options": [
+            "d['name']",
+            "d.name",
+            "d(name)",
+            "d[0]"
+          ],
+          "correctAnswer": 0,
+          "concept": "dictionaries",
+          "explanation": "Dictionaries are looked up by key in square brackets."
+        },
+        {
+          "id": "lesson-5-3-q15",
+          "type": "true-false",
+          "question": "Assigning to a key that already exists in a dictionary replaces its old value.",
+          "correctAnswer": true,
+          "concept": "dictionaries",
+          "explanation": "Keys are unique: ages['Ana'] = 21 overwrites Ana's old age."
+        },
+        {
+          "id": "lesson-5-3-q4",
+          "type": "fill-blank",
+          "question": "From memory: what is the difference between a list and a set?",
+          "concept": "sets",
+          "reviewPrompt": true,
+          "correctAnswer": [
+            "A list is ordered and allows duplicates; a set is unordered with no duplicates",
+            "Lists keep order and duplicates; sets do not"
+          ]
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-5-4",
@@ -920,7 +1862,8 @@
             "items()"
           ],
           "correctAnswer": 1,
-          "concept": "enumerate"
+          "concept": "enumerate",
+          "explanation": "enumerate() gives (index, value) pairs: for i, v in enumerate(items):"
         },
         {
           "id": "lesson-5-4-q2",
@@ -933,39 +1876,98 @@
             "merge()"
           ],
           "correctAnswer": 2,
-          "concept": "zip"
+          "concept": "zip",
+          "explanation": "zip(names, scores) pairs the first with the first, the second with the second, and so on."
         },
         {
           "id": "lesson-5-4-q3",
           "type": "true-false",
           "question": "The sorted() function modifies the original list.",
           "correctAnswer": false,
-          "concept": "sorted"
+          "concept": "sorted",
+          "explanation": "sorted() returns a NEW sorted list. The original keeps its order."
         },
         {
           "id": "lesson-5-4-q4",
           "type": "fill-blank",
-          "question": "Loop over BOTH key and value in a dict using:  for k, v in d.___():",
-          "concept": "dictionaries",
+          "question": "Loop over BOTH key and value in a dict:  for k, v in d.___():",
           "correctAnswer": [
             "items",
             "items()"
-          ]
+          ],
+          "concept": "dictionaries",
+          "explanation": "items() gives (key, value) pairs."
         },
         {
-          "id": "lesson-5-4-q5",
+          "id": "lesson-5-4-q10",
           "type": "multiple-choice",
-          "question": "Which is the cleanest way to get both index and value in a for loop?",
+          "question": "What is the LAST line this code prints?",
           "options": [
-            "for i, v in enumerate(items):",
-            "for i in range(len(items)): then items[i]",
-            "Manually track a counter variable",
-            "Lists cannot give indexes"
+            "1 Ben",
+            "2 Ben",
+            "Ben 1",
+            "0 Ana"
           ],
           "correctAnswer": 0,
-          "concept": "looping-techniques"
+          "concept": "enumerate",
+          "explanation": "enumerate counts from 0, so Ben (the second name) has index 1.",
+          "code": "for i, name in enumerate(['Ana', 'Ben']):\n    print(i, name)"
+        },
+        {
+          "id": "lesson-5-4-q11",
+          "type": "multiple-choice",
+          "question": "What is the LAST line this code prints?",
+          "options": [
+            "Ben 85",
+            "Ben 90",
+            "Ana 85",
+            "85 Ben"
+          ],
+          "correctAnswer": 0,
+          "concept": "zip",
+          "explanation": "zip pairs items by position: the second name goes with the second score.",
+          "code": "names = ['Ana', 'Ben']\nscores = [90, 85]\nfor n, s in zip(names, scores):\n    print(n, s)"
+        },
+        {
+          "id": "lesson-5-4-q12",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "3 2 1",
+            "1 2 3",
+            "[3, 2, 1]",
+            "321"
+          ],
+          "correctAnswer": 0,
+          "concept": "reversed",
+          "explanation": "reversed() walks the list backwards, and end=' ' keeps everything on one line.",
+          "code": "for x in reversed([1, 2, 3]):\n    print(x, end=' ')"
+        },
+        {
+          "id": "lesson-5-4-q13",
+          "type": "true-false",
+          "question": "enumerate() starts counting at 1 unless you tell it otherwise.",
+          "correctAnswer": false,
+          "concept": "enumerate",
+          "explanation": "It starts at 0, like list indexes."
+        },
+        {
+          "id": "lesson-5-4-q14",
+          "type": "multiple-choice",
+          "question": "Which loop goes through a dictionary's keys?",
+          "options": [
+            "for k in d:",
+            "for k in d.values():",
+            "for k in range(d):",
+            "for k, v in d:"
+          ],
+          "correctAnswer": 0,
+          "concept": "dictionaries",
+          "explanation": "Looping over a dictionary directly gives its keys."
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-6-1",
@@ -983,37 +1985,16 @@
             "use mymod"
           ],
           "correctAnswer": 1,
-          "concept": "imports"
+          "concept": "imports",
+          "explanation": "import mymod loads it; then you use mymod.something."
         },
         {
           "id": "lesson-6-1-q2",
           "type": "true-false",
-          "question": "The expression import math puts all math names into your global namespace.",
+          "question": "The line import math puts all of math's names straight into your program, so you can write sqrt() on its own.",
           "correctAnswer": false,
-          "concept": "imports"
-        },
-        {
-          "id": "lesson-6-1-q3",
-          "type": "fill-blank",
-          "question": "From memory: what is the difference between import math and from math import sqrt?",
           "concept": "imports",
-          "reviewPrompt": true,
-          "correctAnswer": [
-            "import math requires math.sqrt(); from math import sqrt lets you use sqrt() directly"
-          ]
-        },
-        {
-          "id": "lesson-6-1-q5",
-          "type": "multiple-choice",
-          "question": "You wrote utils.py in the same folder as main.py. How do you use its double() function in main.py?",
-          "options": [
-            "from utils import double",
-            "include utils.py",
-            "require(\"utils\")",
-            "Python finds it automatically"
-          ],
-          "correctAnswer": 0,
-          "concept": "modules"
+          "explanation": "import math keeps the names inside math: you write math.sqrt(). Only from math import sqrt lets you write sqrt() alone."
         },
         {
           "id": "lesson-6-1-q4",
@@ -1026,9 +2007,88 @@
             "using math.sqrt"
           ],
           "correctAnswer": 2,
-          "concept": "imports"
+          "concept": "imports",
+          "explanation": "from module import name brings just that name in."
+        },
+        {
+          "id": "lesson-6-1-q5",
+          "type": "multiple-choice",
+          "question": "You wrote utils.py in the same folder as main.py. How do you use its double() function in main.py?",
+          "options": [
+            "from utils import double",
+            "include utils.py",
+            "require(\"utils\")",
+            "Python finds it automatically"
+          ],
+          "correctAnswer": 0,
+          "concept": "modules",
+          "explanation": "Your own .py file is a module too. Import it by its name, without .py."
+        },
+        {
+          "id": "lesson-6-1-q10",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "4.0",
+            "4",
+            "16",
+            "256"
+          ],
+          "correctAnswer": 0,
+          "concept": "imports",
+          "explanation": "math.sqrt() returns a float, so the square root of 16 prints as 4.0.",
+          "code": "import math\nprint(math.sqrt(16))"
+        },
+        {
+          "id": "lesson-6-1-q11",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "4.0",
+            "10",
+            "3.0",
+            "An error"
+          ],
+          "correctAnswer": 0,
+          "concept": "imports",
+          "explanation": "from math import sqrt lets you write sqrt() directly: 3.0 + 1 is 4.0.",
+          "code": "from math import sqrt\nprint(sqrt(9) + 1)"
+        },
+        {
+          "id": "lesson-6-1-q12",
+          "type": "true-false",
+          "question": "A module is simply a .py file containing Python code.",
+          "correctAnswer": true,
+          "concept": "modules",
+          "explanation": "Any .py file can be imported as a module."
+        },
+        {
+          "id": "lesson-6-1-q13",
+          "type": "multiple-choice",
+          "question": "After  import math as m, how do you call the square root function?",
+          "options": [
+            "m.sqrt(25)",
+            "math.sqrt(25)",
+            "sqrt(25)",
+            "as.sqrt(25)"
+          ],
+          "correctAnswer": 0,
+          "concept": "imports",
+          "explanation": "as gives the module a nickname, so you use m. instead of math."
+        },
+        {
+          "id": "lesson-6-1-q3",
+          "type": "fill-blank",
+          "question": "From memory: what is the difference between import math and from math import sqrt?",
+          "concept": "imports",
+          "reviewPrompt": true,
+          "correctAnswer": [
+            "import math requires math.sqrt(); from math import sqrt lets you use sqrt() directly"
+          ]
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-6-2",
@@ -1046,46 +2106,105 @@
             "setup.py"
           ],
           "correctAnswer": 1,
-          "concept": "packages"
-        },
-        {
-          "id": "lesson-6-2-q2",
-          "type": "true-false",
-          "question": "When executed directly, a Python file's __name__ is set to '__main__'.",
-          "correctAnswer": true,
-          "concept": "name-main"
+          "concept": "packages",
+          "explanation": "A folder with an __init__.py file inside is treated as a package."
         },
         {
           "id": "lesson-6-2-q3",
           "type": "fill-blank",
           "question": "Any Python file can serve as a module and be brought in with the ___ statement.",
-          "concept": "modules",
           "correctAnswer": [
             "import",
             "import statement"
-          ]
+          ],
+          "concept": "modules",
+          "explanation": "import works for your own files as well as the standard library."
         },
         {
           "id": "lesson-6-2-q4",
           "type": "true-false",
-          "question": "Code under if __name__ == \"__main__\": runs when the file is imported by another module.",
+          "question": "Code under  if __name__ == \"__main__\":  runs when the file is imported by another module.",
           "correctAnswer": false,
-          "concept": "modules"
+          "concept": "name-main",
+          "explanation": "When imported, __name__ is the module name, not \"__main__\", so that block is skipped. It runs only when you run the file directly."
         },
         {
-          "id": "lesson-6-2-q5",
+          "id": "lesson-6-2-q10",
           "type": "multiple-choice",
-          "question": "What is a package in Python?",
+          "question": "Where does Python look first when you import a module?",
           "options": [
-            "A folder of modules that groups related code",
-            "Any single .py file",
-            "A compressed zip of programs",
-            "A special kind of function"
+            "The folder of the script you are running",
+            "The internet",
+            "Only the standard library",
+            "Your desktop"
           ],
           "correctAnswer": 0,
-          "concept": "packages"
+          "concept": "search-path",
+          "explanation": "The script's own folder is first on sys.path, which is why your own modules there are found."
+        },
+        {
+          "id": "lesson-6-2-q11",
+          "type": "multiple-choice",
+          "question": "How do you import the module helpers from a package folder named school?",
+          "options": [
+            "from school import helpers",
+            "import school/helpers",
+            "include school.helpers",
+            "from helpers import school"
+          ],
+          "correctAnswer": 0,
+          "concept": "packages",
+          "explanation": "from package import module, using dots or from, never slashes."
+        },
+        {
+          "id": "lesson-6-2-q12",
+          "type": "multiple-choice",
+          "question": "You run this file directly. What does it print?",
+          "options": [
+            "running",
+            "Nothing",
+            "__main__",
+            "main"
+          ],
+          "correctAnswer": 0,
+          "concept": "name-main",
+          "explanation": "Run directly, __name__ is \"__main__\", so main() is called.",
+          "code": "def main():\n    print('running')\n\nif __name__ == '__main__':\n    main()"
+        },
+        {
+          "id": "lesson-6-2-q13",
+          "type": "true-false",
+          "question": "A package can contain only one module.",
+          "correctAnswer": false,
+          "concept": "packages",
+          "explanation": "A package is a folder that groups many related modules."
+        },
+        {
+          "id": "lesson-6-2-q14",
+          "type": "multiple-choice",
+          "question": "You run this file directly. What does it print?",
+          "options": [
+            "__main__",
+            "the file name",
+            "Nothing",
+            "An error"
+          ],
+          "correctAnswer": 0,
+          "concept": "name-main",
+          "explanation": "Python sets __name__ to \"__main__\" for the file you run directly.",
+          "code": "print(__name__)"
+        },
+        {
+          "id": "lesson-6-2-q15",
+          "type": "true-false",
+          "question": "sys.path is the list of folders Python searches when you import a module.",
+          "correctAnswer": true,
+          "concept": "search-path",
+          "explanation": "Python checks each folder in sys.path in order until it finds the module."
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-6-3",
@@ -1095,15 +2214,16 @@
         {
           "id": "lesson-6-3-q1",
           "type": "multiple-choice",
-          "question": "Which module would you import to use the sqrt() function?",
+          "question": "Which module gives you today's date?",
           "options": [
-            "sys",
+            "datetime",
             "math",
             "random",
-            "os"
+            "statistics"
           ],
-          "correctAnswer": 1,
-          "concept": "math"
+          "correctAnswer": 0,
+          "concept": "stdlib",
+          "explanation": "datetime handles dates and times, for example datetime.date.today()."
         },
         {
           "id": "lesson-6-3-q2",
@@ -1116,19 +2236,8 @@
             "random.random(a, b)"
           ],
           "correctAnswer": 0,
-          "concept": "random"
-        },
-        {
-          "id": "lesson-6-3-q3",
-          "type": "fill-blank",
-          "question": "From memory: name one function from the statistics module and what it does.",
-          "concept": "statistics",
-          "reviewPrompt": true,
-          "correctAnswer": [
-            "mean() calculates the average",
-            "median() finds the middle value",
-            "stdev() calculates standard deviation"
-          ]
+          "concept": "random",
+          "explanation": "randint includes both ends: randint(1, 6) can give 1 or 6. randrange stops before b."
         },
         {
           "id": "lesson-6-3-q4",
@@ -1141,18 +2250,90 @@
             "print(module)"
           ],
           "correctAnswer": 0,
-          "concept": "stdlib"
+          "concept": "stdlib",
+          "explanation": "dir(math) lists everything math offers, a quick way to explore a new module."
         },
         {
-          "id": "lesson-6-3-q5",
-          "type": "fill-blank",
-          "question": "Which standard library module would you use to roll a random dice: import ___",
+          "id": "lesson-6-3-q10",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "4",
+            "12",
+            "3",
+            "6"
+          ],
+          "correctAnswer": 0,
+          "concept": "statistics",
+          "explanation": "The mean (average) of 2, 4 and 6 is 12 / 3 = 4.",
+          "code": "import statistics\nprint(statistics.mean([2, 4, 6]))"
+        },
+        {
+          "id": "lesson-6-3-q11",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "True",
+            "False",
+            "A random number",
+            "An error"
+          ],
+          "correctAnswer": 0,
+          "concept": "random",
+          "explanation": "randint(1, 3) always returns 1, 2 or 3, so the check is always True.",
+          "code": "import random\nx = random.randint(1, 3)\nprint(x in [1, 2, 3])"
+        },
+        {
+          "id": "lesson-6-3-q12",
+          "type": "multiple-choice",
+          "question": "random.choice(['a', 'b', 'c']) returns...",
+          "options": [
+            "One item picked at random",
+            "All the items shuffled",
+            "Always the first item",
+            "A random number between 0 and 1"
+          ],
+          "correctAnswer": 0,
+          "concept": "random",
+          "explanation": "choice() picks one element from a sequence."
+        },
+        {
+          "id": "lesson-6-3-q13",
+          "type": "true-false",
+          "question": "You must download math and random from the internet before you can use them.",
+          "correctAnswer": false,
           "concept": "stdlib",
+          "explanation": "They are part of the standard library, which comes with Python and works offline."
+        },
+        {
+          "id": "lesson-6-3-q14",
+          "type": "multiple-choice",
+          "question": "Which built-in shows the documentation for a module or function?",
+          "options": [
+            "help()",
+            "dir()",
+            "doc()",
+            "man()"
+          ],
+          "correctAnswer": 0,
+          "concept": "stdlib",
+          "explanation": "help(math.sqrt) explains what it does. dir() only lists names."
+        },
+        {
+          "id": "lesson-6-3-q3",
+          "type": "fill-blank",
+          "question": "From memory: name one function from the statistics module and what it does.",
+          "concept": "statistics",
+          "reviewPrompt": true,
           "correctAnswer": [
-            "random"
+            "mean() calculates the average",
+            "median() finds the middle value",
+            "stdev() calculates standard deviation"
           ]
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-7-1",
@@ -1170,14 +2351,102 @@
             "f'{x:.2}'"
           ],
           "correctAnswer": 1,
-          "concept": "f-strings"
+          "concept": "f-strings",
+          "explanation": "The dot before 2 means \"2 digits after the decimal point\", and f means fixed-point."
         },
         {
           "id": "lesson-7-1-q2",
           "type": "true-false",
           "question": "The format specifier :>10 right-aligns a value in a 10-character field.",
           "correctAnswer": true,
-          "concept": "f-strings"
+          "concept": "f-strings",
+          "explanation": "> points right: the value is pushed to the right of a 10-wide space."
+        },
+        {
+          "id": "lesson-7-1-q4",
+          "type": "fill-blank",
+          "question": "Which single letter goes before the opening quote to make an f-string?  ___\"Total: {total}\"",
+          "correctAnswer": [
+            "f",
+            "F"
+          ],
+          "concept": "f-strings",
+          "explanation": "The f prefix tells Python to fill in the {} parts."
+        },
+        {
+          "id": "lesson-7-1-q10",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "Ana is 20",
+            "{name} is {age}",
+            "name is age",
+            "Ana is '20'"
+          ],
+          "correctAnswer": 0,
+          "concept": "f-strings",
+          "explanation": "Inside an f-string, {name} and {age} are replaced by their values.",
+          "code": "name = 'Ana'\nage = 20\nprint(f'{name} is {age}')"
+        },
+        {
+          "id": "lesson-7-1-q11",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "14",
+            "x * 2",
+            "7 * 2",
+            "{x * 2}"
+          ],
+          "correctAnswer": 0,
+          "concept": "f-strings",
+          "explanation": "You can put any expression inside {}: x * 2 is worked out to 14.",
+          "code": "x = 7\nprint(f'{x * 2}')"
+        },
+        {
+          "id": "lesson-7-1-q12",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "'hi'",
+            "hi",
+            "repr(hi)",
+            "An error"
+          ],
+          "correctAnswer": 0,
+          "concept": "repr",
+          "explanation": "repr() shows a value the way you would type it in code, so text keeps its quotes.",
+          "code": "print(repr('hi'))"
+        },
+        {
+          "id": "lesson-7-1-q13",
+          "type": "multiple-choice",
+          "question": "Which line uses str.format() correctly?",
+          "options": [
+            "'Total: {}'.format(5)",
+            "'Total: %'.format(5)",
+            "'Total: {5}'.format()",
+            "format.str('Total: {}', 5)"
+          ],
+          "correctAnswer": 0,
+          "concept": "format-method",
+          "explanation": "Each {} in the string is filled by the arguments to .format(), in order."
+        },
+        {
+          "id": "lesson-7-1-q14",
+          "type": "true-false",
+          "question": "In an f-string you can only put variable names inside { }, not expressions like {x + 1}.",
+          "correctAnswer": false,
+          "concept": "f-strings",
+          "explanation": "Any expression works inside the braces, such as {x + 1} or {price * 2}."
+        },
+        {
+          "id": "lesson-7-1-q15",
+          "type": "true-false",
+          "question": "f'{price:.2f}' permanently changes price to 2 decimal places.",
+          "correctAnswer": false,
+          "concept": "f-strings",
+          "explanation": "It only changes how the number is SHOWN. price itself keeps all its digits."
         },
         {
           "id": "lesson-7-1-q3",
@@ -1189,31 +2458,10 @@
             "str() returns a human-readable form; repr() returns an unambiguous form that Python can read",
             "str() is for humans; repr() is for Python"
           ]
-        },
-        {
-          "id": "lesson-7-1-q4",
-          "type": "fill-blank",
-          "question": "Which single letter goes before the opening quote to make an f-string?  ___\"Total: {total}\"",
-          "concept": "formatting",
-          "correctAnswer": [
-            "f",
-            "F"
-          ]
-        },
-        {
-          "id": "lesson-7-1-q5",
-          "type": "multiple-choice",
-          "question": "What does f\"{price:.2f}\" produce when price is 3.14159?",
-          "options": [
-            "3.14",
-            "3.14159",
-            "It changes price to 3.14 permanently",
-            "It raises ValueError"
-          ],
-          "correctAnswer": 0,
-          "concept": "formatting"
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-7-2",
@@ -1231,7 +2479,8 @@
             "'x'"
           ],
           "correctAnswer": 1,
-          "concept": "file-io"
+          "concept": "file-io",
+          "explanation": "'w' starts the file empty, erasing what was there."
         },
         {
           "id": "lesson-7-2-q2",
@@ -1244,34 +2493,100 @@
             "The file is deleted on exit"
           ],
           "correctAnswer": 1,
-          "concept": "with-statement"
+          "concept": "with-statement",
+          "explanation": "When the with block ends, even because of an error, the file is closed for you."
         },
         {
           "id": "lesson-7-2-q3",
           "type": "true-false",
           "question": "The write() method automatically adds a newline character.",
           "correctAnswer": false,
-          "concept": "file-io"
+          "concept": "file-io",
+          "explanation": "write() writes exactly what you give it. Add '\\n' yourself to end a line."
         },
         {
-          "id": "lesson-7-2-q4",
-          "type": "fill-blank",
-          "question": "Open a file for writing with:  open(\"data.txt\", ___)",
-          "concept": "files",
-          "correctAnswer": [
-            "\"w\"",
-            "w",
-            "'w'"
-          ]
+          "id": "lesson-7-2-q10",
+          "type": "multiple-choice",
+          "question": "Which mode adds to the end of a file without erasing it?",
+          "options": [
+            "'a'",
+            "'w'",
+            "'r'",
+            "'x'"
+          ],
+          "correctAnswer": 0,
+          "concept": "file-io",
+          "explanation": "'a' is append mode: new text goes after what is already there."
         },
         {
-          "id": "lesson-7-2-q5",
+          "id": "lesson-7-2-q11",
+          "type": "multiple-choice",
+          "question": "Which mode opens a file only for reading?",
+          "options": [
+            "'r'",
+            "'w'",
+            "'a'",
+            "'rw'"
+          ],
+          "correctAnswer": 0,
+          "concept": "file-io",
+          "explanation": "'r' is read mode, and it is the default when you leave the mode out."
+        },
+        {
+          "id": "lesson-7-2-q12",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "onetwo",
+            "two",
+            "one",
+            "one two"
+          ],
+          "correctAnswer": 0,
+          "concept": "file-io",
+          "explanation": "'w' writes one, then 'a' appends two right after it (no newline was written).",
+          "code": "with open('notes.txt', 'w') as f:\n    f.write('one')\nwith open('notes.txt', 'a') as f:\n    f.write('two')\nwith open('notes.txt') as f:\n    print(f.read())"
+        },
+        {
+          "id": "lesson-7-2-q13",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "2",
+            "1",
+            "3",
+            "0"
+          ],
+          "correctAnswer": 0,
+          "concept": "file-io",
+          "explanation": "The file holds two lines (a and b), and the for loop reads one line per pass.",
+          "code": "with open('n.txt', 'w') as f:\n    f.write('a\\nb\\n')\ncount = 0\nwith open('n.txt') as f:\n    for line in f:\n        count += 1\nprint(count)"
+        },
+        {
+          "id": "lesson-7-2-q14",
+          "type": "multiple-choice",
+          "question": "Why call line.strip() on lines read from a file?",
+          "options": [
+            "To remove the newline (and spaces) at the end of each line",
+            "To delete the line from the file",
+            "To close the file",
+            "To make the text uppercase"
+          ],
+          "correctAnswer": 0,
+          "concept": "file-io",
+          "explanation": "Each line read from a file ends with '\\n'; strip() removes it so printing does not add blank lines."
+        },
+        {
+          "id": "lesson-7-2-q15",
           "type": "true-false",
-          "question": "Opening an existing file in \"w\" mode erases its previous contents.",
+          "question": "Opening a file in 'r' mode does not change the file.",
           "correctAnswer": true,
-          "concept": "files"
+          "concept": "file-io",
+          "explanation": "Read mode only reads. Only w and a can change the contents."
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-7-3",
@@ -1289,14 +2604,114 @@
             "json.encode()"
           ],
           "correctAnswer": 1,
-          "concept": "json"
+          "concept": "json",
+          "explanation": "dumps = \"dump to string\". loads goes the other way."
         },
         {
           "id": "lesson-7-3-q2",
           "type": "true-false",
           "question": "The json.dumps() function can optionally pretty-print with an indent parameter.",
           "correctAnswer": true,
-          "concept": "json"
+          "concept": "json",
+          "explanation": "json.dumps(data, indent=2) adds line breaks and spaces so people can read it."
+        },
+        {
+          "id": "lesson-7-3-q4",
+          "type": "fill-blank",
+          "question": "Which json function converts a JSON string back into a Python object:  json.___(text)",
+          "correctAnswer": [
+            "loads"
+          ],
+          "concept": "json",
+          "explanation": "loads = \"load from string\"."
+        },
+        {
+          "id": "lesson-7-3-q5",
+          "type": "multiple-choice",
+          "question": "After json.dump(data, f), you change the data variable again. What is in the file?",
+          "options": [
+            "The old data: you must dump again",
+            "The new data automatically",
+            "Nothing; dump clears the file",
+            "The file updates continuously"
+          ],
+          "correctAnswer": 0,
+          "concept": "json",
+          "explanation": "dump writes a snapshot. Later changes stay in memory until you save again."
+        },
+        {
+          "id": "lesson-7-3-q10",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "{\"a\": 1}",
+            "{'a': 1}",
+            "a: 1",
+            "[a, 1]"
+          ],
+          "correctAnswer": 0,
+          "concept": "json",
+          "explanation": "JSON always uses double quotes, so the key is written as \"a\".",
+          "code": "import json\nprint(json.dumps({'a': 1}))"
+        },
+        {
+          "id": "lesson-7-3-q11",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "4",
+            "13",
+            "[1, 3]",
+            "An error"
+          ],
+          "correctAnswer": 0,
+          "concept": "json",
+          "explanation": "loads turns the text '[1, 2, 3]' into a real list, so data[0] + data[2] is 1 + 3.",
+          "code": "import json\ndata = json.loads('[1, 2, 3]')\nprint(data[0] + data[2])"
+        },
+        {
+          "id": "lesson-7-3-q12",
+          "type": "multiple-choice",
+          "question": "How are json.dump() and json.dumps() different?",
+          "options": [
+            "dump() writes to a file; dumps() returns a string",
+            "dump() is faster; dumps() is slower",
+            "dump() reads; dumps() writes",
+            "There is no difference"
+          ],
+          "correctAnswer": 0,
+          "concept": "json",
+          "explanation": "The s stands for string. dump(data, f) needs an open file."
+        },
+        {
+          "id": "lesson-7-3-q13",
+          "type": "true-false",
+          "question": "json.dumps() can save any Python object, including objects made from your own classes, with no extra work.",
+          "correctAnswer": false,
+          "concept": "json",
+          "explanation": "JSON knows only dicts, lists, text, numbers, True/False and None. Your own objects need converting first."
+        },
+        {
+          "id": "lesson-7-3-q14",
+          "type": "true-false",
+          "question": "JSON text can be read by many programming languages, not just Python.",
+          "correctAnswer": true,
+          "concept": "json",
+          "explanation": "That is a big reason JSON won: almost every language can read and write it."
+        },
+        {
+          "id": "lesson-7-3-q15",
+          "type": "multiple-choice",
+          "question": "A JSON object (in curly braces) becomes which Python type when loaded?",
+          "options": [
+            "dict",
+            "list",
+            "tuple",
+            "set"
+          ],
+          "correctAnswer": 0,
+          "concept": "json",
+          "explanation": "JSON objects map to dictionaries; JSON arrays map to lists."
         },
         {
           "id": "lesson-7-3-q3",
@@ -1308,30 +2723,10 @@
             "A list",
             "list"
           ]
-        },
-        {
-          "id": "lesson-7-3-q4",
-          "type": "fill-blank",
-          "question": "Which json function converts a JSON string back into a Python object: json.___(text)",
-          "concept": "json",
-          "correctAnswer": [
-            "loads"
-          ]
-        },
-        {
-          "id": "lesson-7-3-q5",
-          "type": "multiple-choice",
-          "question": "After json.dump(data, f), you change the data variable again. What is in the file?",
-          "options": [
-            "The old data — you must dump again",
-            "The new data automatically",
-            "Nothing; dump clears the file",
-            "The file updates continuously"
-          ],
-          "correctAnswer": 0,
-          "concept": "json"
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-8-1",
@@ -1349,47 +2744,99 @@
             "ValueError"
           ],
           "correctAnswer": 1,
-          "concept": "syntax-errors"
-        },
-        {
-          "id": "lesson-8-1-q2",
-          "type": "multiple-choice",
-          "question": "What exception occurs when you try to use an undefined variable?",
-          "options": [
-            "ValueError",
-            "TypeError",
-            "NameError",
-            "IndexError"
-          ],
-          "correctAnswer": 2,
-          "concept": "exceptions"
+          "concept": "syntax-errors",
+          "explanation": "Python checks the whole file for grammar mistakes first, before it runs any line."
         },
         {
           "id": "lesson-8-1-q3",
           "type": "true-false",
           "question": "The last line of a traceback shows the exception type and message.",
           "correctAnswer": true,
-          "concept": "tracebacks"
+          "concept": "tracebacks",
+          "explanation": "Read the last line first: for example, ValueError: invalid literal for int()."
         },
         {
           "id": "lesson-8-1-q4",
           "type": "fill-blank",
           "question": "int(\"12x\") raises a ___Error.",
-          "concept": "exceptions",
           "correctAnswer": [
             "Value",
             "value",
             "ValueError"
-          ]
+          ],
+          "concept": "exceptions",
+          "explanation": "The type is right (text) but the value cannot become a number, so it is a ValueError."
         },
         {
-          "id": "lesson-8-1-q5",
+          "id": "lesson-8-1-q10",
+          "type": "multiple-choice",
+          "question": "What error does this code raise?",
+          "options": [
+            "ZeroDivisionError",
+            "ValueError",
+            "SyntaxError",
+            "NameError"
+          ],
+          "correctAnswer": 0,
+          "concept": "exceptions",
+          "explanation": "Dividing by zero is impossible, so Python raises ZeroDivisionError.",
+          "code": "print(10 / 0)"
+        },
+        {
+          "id": "lesson-8-1-q11",
+          "type": "multiple-choice",
+          "question": "What error does this code raise?",
+          "options": [
+            "TypeError",
+            "ValueError",
+            "NameError",
+            "SyntaxError"
+          ],
+          "correctAnswer": 0,
+          "concept": "exceptions",
+          "explanation": "You cannot use + on text and a number. Use str(5) or an f-string instead.",
+          "code": "print('Age: ' + 5)"
+        },
+        {
+          "id": "lesson-8-1-q12",
+          "type": "multiple-choice",
+          "question": "What error does this code raise?",
+          "options": [
+            "NameError",
+            "TypeError",
+            "ValueError",
+            "SyntaxError"
+          ],
+          "correctAnswer": 0,
+          "concept": "exceptions",
+          "explanation": "totl is a typo: no variable has that name, so Python raises NameError.",
+          "code": "total = 5\nprint(totl)"
+        },
+        {
+          "id": "lesson-8-1-q13",
           "type": "true-false",
-          "question": "Syntax errors are detected before the program starts running.",
-          "correctAnswer": true,
-          "concept": "syntax-errors"
+          "question": "A program with a syntax error runs normally until it reaches the bad line.",
+          "correctAnswer": false,
+          "concept": "syntax-errors",
+          "explanation": "With a syntax error, no line runs at all: Python stops before starting."
+        },
+        {
+          "id": "lesson-8-1-q14",
+          "type": "multiple-choice",
+          "question": "Which line has a syntax error?",
+          "options": [
+            "print('hi'",
+            "print('hi')",
+            "x = 5",
+            "if x > 3:"
+          ],
+          "correctAnswer": 0,
+          "concept": "syntax-errors",
+          "explanation": "The closing parenthesis is missing, so the line is not valid Python."
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-8-2",
@@ -1407,7 +2854,8 @@
             "throw"
           ],
           "correctAnswer": 0,
-          "concept": "try-except"
+          "concept": "try-except",
+          "explanation": "try: marks the risky code; except: handles the error."
         },
         {
           "id": "lesson-8-2-q2",
@@ -1420,38 +2868,97 @@
             "Never"
           ],
           "correctAnswer": 1,
-          "concept": "try-except"
+          "concept": "try-except",
+          "explanation": "else runs only if the try block finished without an error."
         },
         {
           "id": "lesson-8-2-q3",
           "type": "true-false",
-          "question": "A bare except: clause catches all exceptions including keyboard interrupts.",
+          "question": "A bare except: clause catches all exceptions, including keyboard interrupts.",
           "correctAnswer": true,
-          "concept": "try-except"
-        },
-        {
-          "id": "lesson-8-2-q4",
-          "type": "multiple-choice",
-          "question": "Why prefer except ValueError over a bare except:?",
-          "options": [
-            "Bare except catches ALL errors, hiding real bugs",
-            "except ValueError runs faster",
-            "Bare except only works in functions",
-            "There is no difference"
-          ],
-          "correctAnswer": 0,
-          "concept": "exceptions"
+          "concept": "try-except",
+          "explanation": "That is why a bare except can hide real bugs. Name the error you expect instead."
         },
         {
           "id": "lesson-8-2-q5",
           "type": "fill-blank",
-          "question": "Only run cleanup no-matter-what code in a ___ block.",
-          "concept": "exceptions",
+          "question": "Cleanup code that must run no matter what goes in a ___ block.",
           "correctAnswer": [
             "finally"
-          ]
+          ],
+          "concept": "try-except",
+          "explanation": "finally runs whether or not an error happened."
+        },
+        {
+          "id": "lesson-8-2-q10",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "0",
+            "abc",
+            "An error",
+            "None"
+          ],
+          "correctAnswer": 0,
+          "concept": "try-except",
+          "explanation": "int('abc') raises ValueError, the except block sets n = 0, and the program carries on.",
+          "code": "try:\n    n = int('abc')\nexcept ValueError:\n    n = 0\nprint(n)"
+        },
+        {
+          "id": "lesson-8-2-q11",
+          "type": "multiple-choice",
+          "question": "Which letters does this code print?",
+          "options": [
+            "A, then C",
+            "Only A",
+            "A, B and C",
+            "Only B"
+          ],
+          "correctAnswer": 0,
+          "concept": "try-except",
+          "explanation": "No error happens in try, so except is skipped and else runs.",
+          "code": "try:\n    print('A')\nexcept ValueError:\n    print('B')\nelse:\n    print('C')"
+        },
+        {
+          "id": "lesson-8-2-q12",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "Error: division by zero",
+            "Error: e",
+            "ZeroDivisionError",
+            "Nothing"
+          ],
+          "correctAnswer": 0,
+          "concept": "try-except",
+          "explanation": "as e gives you the error object; printing it shows its message.",
+          "code": "try:\n    x = 1 / 0\nexcept ZeroDivisionError as e:\n    print('Error:', e)"
+        },
+        {
+          "id": "lesson-8-2-q13",
+          "type": "true-false",
+          "question": "If an error happens inside try and no except matches it, the program carries on quietly.",
+          "correctAnswer": false,
+          "concept": "try-except",
+          "explanation": "An unmatched error still crashes the program with a traceback."
+        },
+        {
+          "id": "lesson-8-2-q14",
+          "type": "multiple-choice",
+          "question": "Which except clause catches only the error from int('abc')?",
+          "options": [
+            "except ValueError:",
+            "except TypeError:",
+            "except NameError:",
+            "except ZeroDivisionError:"
+          ],
+          "correctAnswer": 0,
+          "concept": "try-except",
+          "explanation": "Turning bad text into a number raises ValueError."
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-8-3",
@@ -1469,7 +2976,8 @@
             "exception"
           ],
           "correctAnswer": 1,
-          "concept": "raise"
+          "concept": "raise",
+          "explanation": "raise ValueError(\"message\") creates the error on purpose. Python has no throw."
         },
         {
           "id": "lesson-8-3-q2",
@@ -1482,32 +2990,88 @@
             "Only if there's no except block"
           ],
           "correctAnswer": 2,
-          "concept": "finally"
+          "concept": "finally",
+          "explanation": "finally runs after try, error or not. It is meant for cleanup."
         },
         {
           "id": "lesson-8-3-q3",
           "type": "true-false",
           "question": "Custom exception classes should inherit from the Exception class.",
           "correctAnswer": true,
-          "concept": "custom-exceptions"
-        },
-        {
-          "id": "lesson-8-3-q4",
-          "type": "fill-blank",
-          "question": "Create your own error deliberately with the ___ statement.",
-          "concept": "exceptions",
-          "correctAnswer": [
-            "raise"
-          ]
+          "concept": "custom-exceptions",
+          "explanation": "class InvalidAge(Exception): makes it work with try/except like built-in errors."
         },
         {
           "id": "lesson-8-3-q5",
           "type": "true-false",
-          "question": "raise ValueError(\"bad input\") immediately stops normal flow of the function.",
+          "question": "raise ValueError(\"bad input\") immediately stops the normal flow of the function.",
           "correctAnswer": true,
-          "concept": "exceptions"
+          "concept": "raise",
+          "explanation": "Nothing after the raise runs; Python looks for a matching except."
+        },
+        {
+          "id": "lesson-8-3-q10",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "negative",
+            "ValueError",
+            "-1",
+            "Nothing"
+          ],
+          "correctAnswer": 0,
+          "concept": "raise",
+          "explanation": "check(-1) raises ValueError(\"negative\"); the except prints the message.",
+          "code": "def check(age):\n    if age < 0:\n        raise ValueError('negative')\n    return age\n\ntry:\n    check(-1)\nexcept ValueError as e:\n    print(e)"
+        },
+        {
+          "id": "lesson-8-3-q11",
+          "type": "multiple-choice",
+          "question": "What is the LAST line this code prints?",
+          "options": [
+            "done",
+            "try",
+            "Nothing",
+            "An error"
+          ],
+          "correctAnswer": 0,
+          "concept": "finally",
+          "explanation": "finally always runs after the try block.",
+          "code": "try:\n    print('try')\nfinally:\n    print('done')"
+        },
+        {
+          "id": "lesson-8-3-q12",
+          "type": "true-false",
+          "question": "A custom exception must be written in a separate file.",
+          "correctAnswer": false,
+          "concept": "custom-exceptions",
+          "explanation": "You can define it anywhere, usually near the code that raises it."
+        },
+        {
+          "id": "lesson-8-3-q13",
+          "type": "multiple-choice",
+          "question": "class InvalidAge(Exception): pass  How do you trigger it?",
+          "options": [
+            "raise InvalidAge('too young')",
+            "throw InvalidAge",
+            "InvalidAge.raise()",
+            "return InvalidAge"
+          ],
+          "correctAnswer": 0,
+          "concept": "custom-exceptions",
+          "explanation": "Custom exceptions are raised just like built-in ones."
+        },
+        {
+          "id": "lesson-8-3-q14",
+          "type": "true-false",
+          "question": "The with statement only works with files.",
+          "correctAnswer": false,
+          "concept": "context-managers",
+          "explanation": "with works with any context manager. Files are just the most common one."
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-9-1",
@@ -1525,7 +3089,8 @@
             "struct"
           ],
           "correctAnswer": 0,
-          "concept": "classes"
+          "concept": "classes",
+          "explanation": "class Dog: starts a class; def is for functions and methods."
         },
         {
           "id": "lesson-9-1-q2",
@@ -1538,30 +3103,103 @@
             "instance"
           ],
           "correctAnswer": 2,
-          "concept": "self"
+          "concept": "self",
+          "explanation": "self is the object the method was called on."
         },
         {
           "id": "lesson-9-1-q3",
           "type": "true-false",
           "question": "Class variables are shared across all instances of a class.",
           "correctAnswer": true,
-          "concept": "classes"
-        },
-        {
-          "id": "lesson-9-1-q5",
-          "type": "true-false",
-          "question": "Each instance of a class keeps its own separate attribute values.",
-          "correctAnswer": true,
-          "concept": "oop"
+          "concept": "classes",
+          "explanation": "A class variable belongs to the class, so every object sees the same one."
         },
         {
           "id": "lesson-9-1-q4",
           "type": "true-false",
           "question": "The __init__ method runs automatically when a new instance of the class is created.",
           "correctAnswer": true,
-          "concept": "init"
+          "concept": "init",
+          "explanation": "Dog(\"Rex\") calls __init__ for you to set up the new object."
+        },
+        {
+          "id": "lesson-9-1-q10",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "Rex",
+            "name",
+            "Dog",
+            "self.name"
+          ],
+          "correctAnswer": 0,
+          "concept": "init",
+          "explanation": "__init__ stored 'Rex' in self.name, and d.name reads it back.",
+          "code": "class Dog:\n    def __init__(self, name):\n        self.name = name\n\nd = Dog('Rex')\nprint(d.name)"
+        },
+        {
+          "id": "lesson-9-1-q11",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "2",
+            "1",
+            "0",
+            "An error"
+          ],
+          "correctAnswer": 0,
+          "concept": "classes",
+          "explanation": "total is a class variable shared by all Counter objects, and two were created.",
+          "code": "class Counter:\n    total = 0\n    def __init__(self):\n        Counter.total += 1\n\na = Counter()\nb = Counter()\nprint(Counter.total)"
+        },
+        {
+          "id": "lesson-9-1-q12",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "150",
+            "100",
+            "50",
+            "An error"
+          ],
+          "correctAnswer": 0,
+          "concept": "self",
+          "explanation": "deposit adds 50 to this account's own balance: 100 + 50.",
+          "code": "class Account:\n    def __init__(self, balance):\n        self.balance = balance\n    def deposit(self, amount):\n        self.balance += amount\n\nacc = Account(100)\nacc.deposit(50)\nprint(acc.balance)"
+        },
+        {
+          "id": "lesson-9-1-q13",
+          "type": "true-false",
+          "question": "When you call acc.deposit(50), you must also pass self yourself, like acc.deposit(acc, 50).",
+          "correctAnswer": false,
+          "concept": "self",
+          "explanation": "Python passes the object as self for you. You only pass the other arguments."
+        },
+        {
+          "id": "lesson-9-1-q15",
+          "type": "multiple-choice",
+          "question": "What does a __str__ method control?",
+          "options": [
+            "The text shown when you print the object",
+            "How the object is created",
+            "How the object is deleted",
+            "Which class it inherits from"
+          ],
+          "correctAnswer": 0,
+          "concept": "classes",
+          "explanation": "print(obj) shows whatever __str__ returns."
+        },
+        {
+          "id": "lesson-9-1-q16",
+          "type": "true-false",
+          "question": "Two objects made from the same class always share the same instance attribute values.",
+          "correctAnswer": false,
+          "concept": "classes",
+          "explanation": "Each object has its own self.name, self.balance and so on. Only class variables are shared."
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-9-2",
@@ -1579,7 +3217,8 @@
             "isinstanceof()"
           ],
           "correctAnswer": 1,
-          "concept": "inheritance"
+          "concept": "inheritance",
+          "explanation": "isinstance(obj, Shape) is True for Shape objects and for objects of its child classes."
         },
         {
           "id": "lesson-9-2-q2",
@@ -1592,14 +3231,91 @@
             "this.method()"
           ],
           "correctAnswer": 1,
-          "concept": "inheritance"
+          "concept": "inheritance",
+          "explanation": "super() gives you the parent class version."
         },
         {
           "id": "lesson-9-2-q3",
           "type": "true-false",
           "question": "A subclass can override methods from its parent class.",
           "correctAnswer": true,
-          "concept": "inheritance"
+          "concept": "inheritance",
+          "explanation": "Defining a method with the same name in the child replaces the parent one for child objects."
+        },
+        {
+          "id": "lesson-9-2-q10",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "meow",
+            "...",
+            "meow ...",
+            "An error"
+          ],
+          "correctAnswer": 0,
+          "concept": "inheritance",
+          "explanation": "Cat overrides sound(), so the Cat version runs.",
+          "code": "class Animal:\n    def sound(self):\n        return '...'\n\nclass Cat(Animal):\n    def sound(self):\n        return 'meow'\n\nprint(Cat().sound())"
+        },
+        {
+          "id": "lesson-9-2-q11",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "shape",
+            "square",
+            "Nothing",
+            "An error"
+          ],
+          "correctAnswer": 0,
+          "concept": "inheritance",
+          "explanation": "Square does not define name(), so it uses the one it inherited from Shape.",
+          "code": "class Shape:\n    def name(self):\n        return 'shape'\n\nclass Square(Shape):\n    pass\n\nprint(Square().name())"
+        },
+        {
+          "id": "lesson-9-2-q12",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "True",
+            "False",
+            "B",
+            "An error"
+          ],
+          "correctAnswer": 0,
+          "concept": "inheritance",
+          "explanation": "A B object is also an A, because B inherits from A.",
+          "code": "class A:\n    pass\n\nclass B(A):\n    pass\n\nprint(isinstance(B(), A))"
+        },
+        {
+          "id": "lesson-9-2-q13",
+          "type": "multiple-choice",
+          "question": "How do you write that Student inherits from Person?",
+          "options": [
+            "class Student(Person):",
+            "class Student extends Person:",
+            "class Student inherits Person:",
+            "class Person(Student):"
+          ],
+          "correctAnswer": 0,
+          "concept": "inheritance",
+          "explanation": "Put the parent class in parentheses after the child class name."
+        },
+        {
+          "id": "lesson-9-2-q14",
+          "type": "true-false",
+          "question": "A child class cannot add methods that its parent does not have.",
+          "correctAnswer": false,
+          "concept": "inheritance",
+          "explanation": "A child can add its own methods as well as reuse and override the parent's."
+        },
+        {
+          "id": "lesson-9-2-q15",
+          "type": "true-false",
+          "question": "Inheritance fits when the child \"is a\" kind of the parent, like a Square is a Shape.",
+          "correctAnswer": true,
+          "concept": "inheritance",
+          "explanation": "If the \"is a\" sentence sounds wrong, inheritance is probably the wrong tool."
         },
         {
           "id": "lesson-9-2-q4",
@@ -1611,17 +3327,10 @@
             "It lets you reuse and extend existing code",
             "It avoids duplicating code by sharing behavior between related classes"
           ]
-        },
-        {
-          "id": "lesson-9-2-q5",
-          "type": "fill-blank",
-          "question": "Inside a child class, call the parent's initializer with:  super().___(name)",
-          "concept": "inheritance",
-          "correctAnswer": [
-            "__init__"
-          ]
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "lesson-9-3",
@@ -1639,7 +3348,8 @@
             "await"
           ],
           "correctAnswer": 1,
-          "concept": "generators"
+          "concept": "generators",
+          "explanation": "yield hands back one value and pauses, ready to continue on the next request."
         },
         {
           "id": "lesson-9-3-q2",
@@ -1652,38 +3362,101 @@
             "Exit"
           ],
           "correctAnswer": 1,
-          "concept": "iterators"
+          "concept": "iterators",
+          "explanation": "StopIteration tells the for loop to finish."
         },
         {
           "id": "lesson-9-3-q3",
           "type": "true-false",
           "question": "Generator expressions use less memory than list comprehensions.",
           "correctAnswer": true,
-          "concept": "generators"
-        },
-        {
-          "id": "lesson-9-3-q4",
-          "type": "fill-blank",
-          "question": "A generator function produces values one at a time using the ___ keyword.",
           "concept": "generators",
-          "correctAnswer": [
-            "yield"
-          ]
+          "explanation": "A generator makes values one at a time instead of building the whole list at once."
         },
         {
-          "id": "lesson-9-3-q5",
+          "id": "lesson-9-3-q10",
           "type": "multiple-choice",
-          "question": "Why are generators memory-friendly?",
+          "question": "What does this code print?",
           "options": [
-            "They yield one value at a time instead of building the whole list",
-            "They compress data automatically",
-            "They store values on disk",
-            "Python deletes them after use"
+            "[0, 1, 2]",
+            "[1, 2, 3]",
+            "3",
+            "<generator>"
           ],
           "correctAnswer": 0,
-          "concept": "generators"
+          "concept": "generators",
+          "explanation": "The generator yields 0, 1 and 2, and list() collects them all.",
+          "code": "def count_up(n):\n    for i in range(n):\n        yield i\n\nprint(list(count_up(3)))"
+        },
+        {
+          "id": "lesson-9-3-q11",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "[0, 1, 4, 9]",
+            "[1, 4, 9, 16]",
+            "[0, 2, 4, 6]",
+            "14"
+          ],
+          "correctAnswer": 0,
+          "concept": "generators",
+          "explanation": "The generator expression squares 0, 1, 2 and 3; list() collects the results.",
+          "code": "g = (x * x for x in range(4))\nprint(list(g))"
+        },
+        {
+          "id": "lesson-9-3-q12",
+          "type": "multiple-choice",
+          "question": "What is the LAST line this code prints?",
+          "options": [
+            "20",
+            "10",
+            "StopIteration",
+            "[10, 20]"
+          ],
+          "correctAnswer": 0,
+          "concept": "iterators",
+          "explanation": "Each next() call gives the following item: first 10, then 20.",
+          "code": "it = iter([10, 20])\nprint(next(it))\nprint(next(it))"
+        },
+        {
+          "id": "lesson-9-3-q13",
+          "type": "multiple-choice",
+          "question": "Which two methods make a class an iterator?",
+          "options": [
+            "__iter__ and __next__",
+            "__init__ and __str__",
+            "__get__ and __set__",
+            "start and stop"
+          ],
+          "correctAnswer": 0,
+          "concept": "iterators",
+          "explanation": "__iter__ returns the iterator and __next__ gives the next value (or raises StopIteration)."
+        },
+        {
+          "id": "lesson-9-3-q14",
+          "type": "true-false",
+          "question": "A generator function runs all of its code as soon as you call it.",
+          "correctAnswer": false,
+          "concept": "generators",
+          "explanation": "Calling it only creates the generator. The code runs bit by bit as values are asked for."
+        },
+        {
+          "id": "lesson-9-3-q16",
+          "type": "multiple-choice",
+          "question": "Which of these is a generator expression?",
+          "options": [
+            "(x for x in nums)",
+            "[x for x in nums]",
+            "{x for x in nums}",
+            "x for x in nums"
+          ],
+          "correctAnswer": 0,
+          "concept": "generators",
+          "explanation": "Round brackets make a generator; square brackets make a list and curly ones a set."
         }
-      ]
+      ],
+      "questionsPerAttempt": 5,
+      "codePerAttempt": 1
     },
     {
       "id": "capstone-final",
@@ -1702,28 +3475,23 @@
             "A set"
           ],
           "correctAnswer": 2,
-          "concept": "dictionaries"
+          "concept": "dictionaries",
+          "explanation": "A dictionary maps a key (the name) to a value (the grade): grades['Ana']."
         },
         {
           "id": "cap-q2",
           "type": "fill-blank",
-          "question": "Write the missing word: scores = [80, 92, 77]; highest = ___(scores)",
-          "concept": "lists",
+          "question": "Fill in the missing word:  scores = [80, 92, 77];  highest = ___(scores)",
           "correctAnswer": [
             "max"
-          ]
-        },
-        {
-          "id": "cap-q3",
-          "type": "true-false",
-          "question": "A for loop can iterate directly over the characters of a string.",
-          "correctAnswer": true,
-          "concept": "for-loop"
+          ],
+          "concept": "lists",
+          "explanation": "max() returns the largest item, here 92."
         },
         {
           "id": "cap-q4",
           "type": "multiple-choice",
-          "question": "Given  def f(x): return x * 2  — what does print(f(f(3))) show?",
+          "question": "What does this code print?",
           "options": [
             "12",
             "6",
@@ -1731,17 +3499,9 @@
             "36"
           ],
           "correctAnswer": 0,
-          "concept": "functions"
-        },
-        {
-          "id": "cap-q5",
-          "type": "fill-blank",
-          "question": "To read a number safely from user text you convert it: age = ___(input())",
-          "concept": "input",
-          "correctAnswer": [
-            "int",
-            "int()"
-          ]
+          "concept": "functions",
+          "explanation": "f(3) is 6, then f(6) is 12: the inner call runs first.",
+          "code": "def f(x):\n    return x * 2\n\nprint(f(f(3)))"
         },
         {
           "id": "cap-q6",
@@ -1754,47 +3514,147 @@
             "raise"
           ],
           "correctAnswer": 0,
-          "concept": "exceptions"
+          "concept": "exceptions",
+          "explanation": "finally always runs, which makes it the place for cleanup."
         },
         {
           "id": "cap-q7",
           "type": "true-false",
           "question": "Tuples can be modified after creation using append().",
           "correctAnswer": false,
-          "concept": "tuples"
+          "concept": "tuples",
+          "explanation": "Tuples are immutable and have no append(). Lists do."
         },
         {
           "id": "cap-q8",
           "type": "fill-blank",
           "question": "In a class, ___ refers to the current instance.",
-          "concept": "oop",
           "correctAnswer": [
             "self"
-          ]
-        },
-        {
-          "id": "cap-q9",
-          "type": "multiple-choice",
-          "question": "Which mode opens a file WITHOUT erasing existing content, adding to the end instead?",
-          "options": [
-            "\"a\"",
-            "\"w\"",
-            "\"r\"",
-            "\"x\""
           ],
-          "correctAnswer": 0,
-          "concept": "files"
+          "concept": "oop",
+          "explanation": "self is the object a method was called on."
         },
         {
           "id": "cap-q10",
           "type": "fill-blank",
-          "question": "Convert a saved JSON file back into Python data: data = json.___(open('save.json'))",
-          "concept": "json",
+          "question": "Turn a saved JSON file back into Python data:  data = json.___(open('save.json'))",
           "correctAnswer": [
             "load"
-          ]
+          ],
+          "concept": "json",
+          "explanation": "load reads from a file object; loads reads from a string."
+        },
+        {
+          "id": "cap-q11",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "1",
+            "5",
+            "3",
+            "8"
+          ],
+          "correctAnswer": 0,
+          "concept": "lists",
+          "explanation": "After append the list is [5, 3, 8, 1]; sorted() puts 1 first.",
+          "code": "nums = [5, 3, 8]\nnums.append(1)\nprint(sorted(nums)[0])"
+        },
+        {
+          "id": "cap-q12",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "4",
+            "6",
+            "3",
+            "5"
+          ],
+          "correctAnswer": 0,
+          "concept": "loops",
+          "explanation": "continue skips 2, so only 1 and 3 are added.",
+          "code": "total = 0\nfor n in range(1, 4):\n    if n == 2:\n        continue\n    total += n\nprint(total)"
+        },
+        {
+          "id": "cap-q13",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "n/a",
+            "0",
+            "inf",
+            "An error"
+          ],
+          "correctAnswer": 0,
+          "concept": "exceptions",
+          "explanation": "Dividing by 0 raises ZeroDivisionError, which the except turns into n/a.",
+          "code": "def safe_div(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return 'n/a'\n\nprint(safe_div(6, 0))"
+        },
+        {
+          "id": "cap-q14",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "Pet: Mimi",
+            "Mimi",
+            "<Pet object>",
+            "Pet"
+          ],
+          "correctAnswer": 0,
+          "concept": "oop",
+          "explanation": "print() uses the text that __str__ returns.",
+          "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n    def __str__(self):\n        return 'Pet: ' + self.name\n\nprint(Pet('Mimi'))"
+        },
+        {
+          "id": "cap-q15",
+          "type": "multiple-choice",
+          "question": "What does this code print?",
+          "options": [
+            "hi!",
+            "!",
+            "hi",
+            "hi !"
+          ],
+          "correctAnswer": 0,
+          "concept": "files",
+          "explanation": "'w' writes hi, then 'a' appends ! to the end of the same file.",
+          "code": "with open('log.txt', 'w') as f:\n    f.write('hi')\nwith open('log.txt', 'a') as f:\n    f.write('!')\nwith open('log.txt') as f:\n    print(f.read())"
+        },
+        {
+          "id": "cap-q16",
+          "type": "multiple-choice",
+          "question": "data = {'scores': [90, 80]}  How do you get 80?",
+          "options": [
+            "data['scores'][1]",
+            "data[1]",
+            "data['scores'][2]",
+            "data.scores[1]"
+          ],
+          "correctAnswer": 0,
+          "concept": "dictionaries",
+          "explanation": "data['scores'] is the list [90, 80], and index 1 is its second item."
+        },
+        {
+          "id": "cap-q17",
+          "type": "true-false",
+          "question": "A set keeps duplicate values if you add the same value twice.",
+          "correctAnswer": false,
+          "concept": "sets",
+          "explanation": "A set stores each value only once."
+        },
+        {
+          "id": "cap-q18",
+          "type": "fill-blank",
+          "question": "Read a whole number from the user:  n = int(___('Number: '))",
+          "correctAnswer": [
+            "input"
+          ],
+          "concept": "input",
+          "explanation": "input() reads the text and int() turns it into a number."
         }
-      ]
+      ],
+      "questionsPerAttempt": 10,
+      "codePerAttempt": 3
     }
   ]
 }

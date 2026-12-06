@@ -753,3 +753,40 @@ a.dash-memmap-cell::after { content: ''; position: absolute; inset: -8px -1px; }
 .dash-about > summary::before { content: '+ '; font-family: var(--font-mono); color: var(--dim); margin-right: 6px; }
 .dash-about[open] > summary::before { content: '− '; }
 .dash-about > summary::-webkit-details-marker { display: none; }
+
+/* ---- v0.22.19: the quiz is the gate, so it gets its own highlighted panel ---- */
+.dash-steps li.dash-step--quiz { color: var(--text); }
+.dash-steps li.dash-step--quiz .dash-step-num { border-color: var(--info); color: var(--info); }
+.dash-quiz {
+  margin-top: var(--sp-4, 16px);
+  padding: 14px 16px;
+  border: 1px solid var(--info);
+  border-left-width: 4px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--info) 8%, transparent);
+}
+.dash-quiz-kicker {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--info);
+}
+.dash-quiz-title { margin: 0; font-size: 1.0625rem; font-weight: 600; color: var(--text); }
+.dash-quiz-meta { margin: 4px 0 12px; font-size: 0.875rem; line-height: 1.4; color: var(--dim); }
+.dash-quiz-btn {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--info);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.dash-quiz-btn:hover { background: color-mix(in srgb, var(--info) 15%, transparent); }
+@media (forced-colors: active) { .dash-quiz { border: 2px solid CanvasText; } }

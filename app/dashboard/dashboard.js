@@ -170,7 +170,7 @@ function pickTrivia() {
 // ---- Up next: the one thing to do now ---------------------------------
 // Says where the learner is (module X of N, lesson Y of Z), what the steps
 // of a lesson are, and gives one big button. Nothing else competes with it.
-function primaryContinueButton(modules, progress, finalQuiz = null) {
+function primaryContinueButton(modules, progress, finalQuiz = null, quizzes = []) {
   for (let mi = 0; mi < modules.length; mi++) {
     const m = modules[mi];
     const { done, total } = moduleCompletion(m, progress);
@@ -187,11 +187,12 @@ function primaryContinueButton(modules, progress, finalQuiz = null) {
           <ol class="dash-steps" aria-label="How a lesson works">
             <li><span class="dash-step-num">1</span><span><strong>Read</strong> the lesson</span></li>
             <li><span class="dash-step-num">2</span><span><strong>Practice</strong> the exercises</span></li>
-            <li><span class="dash-step-num">3</span><span><strong>Pass the quiz</strong> (70%) to open the next lesson</span></li>
+            <li class="dash-step--quiz"><span class="dash-step-num">3</span><span><strong>Pass the quiz</strong> (70%) to open the next lesson</span></li>
           </ol>
           <a class="btn btn-primary btn-lg dash-next-btn" href="#/lesson/${encodeURIComponent(nextLesson.id)}">
             ${done > 0 ? 'CONTINUE' : 'START'}: ${escapeHtml(lessonLabel)}
           </a>
+          ${quizPanelHtml(nextLesson, quizzes)}
         </section>`;
     }
   }
@@ -210,6 +211,27 @@ function primaryContinueButton(modules, progress, finalQuiz = null) {
     <div class="dash-primary">
       <span class="dash-all-done">&#10003; Course complete. Every module${fin ? ' and the final quiz' : ''} passed.</span>
     </div>`;
+}
+
+// ---- The quiz for the next lesson: the gate, so it gets its own panel ------
+// Shows how many questions a try asks, the pass mark, and the learner's record
+// so far, with a direct link (the quiz for the next lesson is always open).
+function quizPanelHtml(lesson, quizzes) {
+  const quiz = (quizzes || []).find((q) => q.id === lesson.id);
+  if (!quiz) return '';
+  const scored = quiz.questions.filter((q) => q.reviewPrompt !== true).length;
+  const perTry = Number.isInteger(quiz.questionsPerAttempt) ? Math.min(quiz.questionsPerAttempt, scored) : scored;
+  const rec = getQuizRecord(quiz.id);
+  const status = rec.attemptCount > 0
+    ? `Best so far ${rec.bestScore}% after ${rec.attemptCount} ${rec.attemptCount === 1 ? 'try' : 'tries'}. Each try asks new questions.`
+    : 'Not taken yet. Read the lesson first, then come here.';
+  return `
+          <div class="dash-quiz" role="group" aria-labelledby="dash-quiz-title">
+            <p class="dash-quiz-kicker">The gate to the next lesson</p>
+            <p class="dash-quiz-title" id="dash-quiz-title">${escapeHtml(quiz.title.replace(/^Quiz:\s*/, 'Quiz: '))}</p>
+            <p class="dash-quiz-meta">${perTry} questions · pass with 70% · ${escapeHtml(status)}</p>
+            <a class="btn dash-quiz-btn" href="#/quiz/${encodeURIComponent(quiz.id)}">${rec.attemptCount > 0 ? 'Try the quiz again' : 'Take the quiz'}</a>
+          </div>`;
 }
 
 // ---- Tour replay request (set by the account menu before navigating here) --
@@ -282,7 +304,7 @@ export async function renderDashboard(main, _params, _route, lessonsData, quizze
         </div>
       </header>
 
-      ${primaryContinueButton(modules, progress, finalQuiz)}
+      ${primaryContinueButton(modules, progress, finalQuiz, (quizzesData && quizzesData.quizzes) || [])}
 
       <section class="dash-overall" aria-label="Overall progress">
         <div class="dash-overall-row">

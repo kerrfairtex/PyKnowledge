@@ -53,7 +53,8 @@ describe('quiz content', () => {
   test('no quiz repeats a question id or wording', () => {
     for (const quiz of quizzesData.quizzes) {
       const ids = quiz.questions.map((q) => q.id);
-      const texts = quiz.questions.map((q) => q.question.trim().toLowerCase());
+      // Code questions share a prompt, so the code is part of the wording.
+      const texts = quiz.questions.map((q) => `${q.question.trim().toLowerCase()}\n${(q.code || '').trim()}`);
       expect(new Set(ids).size).toBe(ids.length);
       expect(new Set(texts).size).toBe(texts.length);
     }
@@ -116,7 +117,33 @@ describe('calculateScore with self-checks', () => {
 });
 
 describe('prepareAttempt', () => {
-  const quiz = quizzesData.quizzes.find((q) => q.id === 'lesson-1-1');
+  // A whole-quiz fixture (no pool) built from real questions.
+  const pooled = quizzesData.quizzes.find((q) => q.id === 'lesson-1-1');
+  const quiz = { ...pooled, questionsPerAttempt: undefined, codePerAttempt: undefined };
+
+  test('a pooled quiz asks 5 scored questions, at least 1 code question, and one self-check last', () => {
+    for (let seed = 1; seed <= 40; seed += 1) {
+      const qs = prepareAttempt(pooled, [], seeded(seed));
+      const scored = qs.filter((q) => !q.reviewPrompt);
+      expect(scored).toHaveLength(5);
+      expect(scored.filter((q) => q.code).length).toBeGreaterThanOrEqual(1);
+      expect(qs.filter((q) => q.reviewPrompt).length).toBeLessThanOrEqual(1);
+      if (qs.some((q) => q.reviewPrompt)) expect(qs[qs.length - 1].reviewPrompt).toBe(true);
+      for (const q of scored) {
+        const original = pooled.questions.find((x) => x.id === q.id);
+        if (q.type === 'multiple-choice') expect(q.options[q.correctAnswer]).toBe(original.options[original.correctAnswer]);
+      }
+    }
+  });
+
+  test('a retry of a pooled quiz asks mostly new questions', () => {
+    const first = prepareAttempt(pooled, [], seeded(4)).filter((q) => !q.reviewPrompt).map((q) => q.id);
+    const second = prepareAttempt(pooled, [{ questionIds: first, missed: [] }], seeded(5))
+      .filter((q) => !q.reviewPrompt).map((q) => q.id);
+    const pool = pooled.questions.filter((q) => !q.reviewPrompt).length;
+    // Unseen questions come first, so overlap is only what the pool size forces.
+    expect(second.filter((id) => first.includes(id)).length).toBe(Math.max(0, 10 - pool));
+  });
 
   test('keeps every question and the right answer after shuffling options', () => {
     for (let seed = 1; seed <= 30; seed += 1) {

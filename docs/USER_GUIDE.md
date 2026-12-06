@@ -307,7 +307,11 @@ Lessons are locked sequentially within a module. If you try to access a lesson w
 
 ## 9. Quizzes
 
-After completing the last lesson in a module, you can take that module's quiz. The quiz route is `#/quiz/lesson-X-Y` (the quiz ID matches the lesson ID).
+Every lesson ends with a quiz, and passing it (70% or more) is the only way to open the next lesson. The quiz route is `#/quiz/lesson-X-Y` (the quiz ID matches the lesson ID). The dashboard's Up next card shows the next quiz in its own highlighted panel, with your best score so far and a direct **Take the quiz** button.
+
+### Question pools
+
+Each lesson quiz has a pool of 8–10 questions and asks **5** per try, so one mistake is allowed. At least one question per try shows a short piece of code and asks what it prints (or which error it raises). Retries pick questions you have not seen yet first, then ones you got wrong. The final quiz asks 10 of 15 questions, at least 3 of them about code. Every question has a short explanation of its answer.
 
 ### There is also a Capstone Quiz
 
@@ -366,7 +370,9 @@ On the last question, the "Next" button changes to **"Submit Quiz"**.
 4. You can click **"Review Lesson"** to go back to the lesson content.
 5. You can click **"Dashboard"** to return to the dashboard.
 
-There is **no limit** on retry attempts. Each retry starts the quiz fresh.
+There is **no limit** on retry attempts. Each retry asks different questions from the pool.
+
+**Right answers after a fail:** after your first failed try, the review shows which answers were wrong but not the right answers or explanations, so the next try tests what you learned. After a second failed try, or as soon as you pass, the right answers and explanations are shown.
 
 ### Quiz score storage
 

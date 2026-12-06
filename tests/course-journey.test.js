@@ -90,7 +90,10 @@ function check(name, cond, detail = '') {
 
 const bankQuestion = (quiz) => {
   const legend = $('#quiz-form legend').textContent.trim();
-  const q = quiz.questions.find((x) => x.question.trim() === legend);
+  // Code questions share a prompt, so match the code shown with it too.
+  const codeEl = $('#quiz-form .quiz-code');
+  const code = codeEl ? codeEl.textContent : '';
+  const q = quiz.questions.find((x) => x.question.trim() === legend && (x.code || '') === code);
   if (!q) throw new Error(`question on screen is not in ${quiz.id}: ${legend}`);
   return q;
 };

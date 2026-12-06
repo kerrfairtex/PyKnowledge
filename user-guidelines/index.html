@@ -432,7 +432,9 @@
 <h3>Lesson locking</h3>
 <p>Lessons are locked sequentially within a module. If you try to access a lesson whose predecessor is not yet completed, you see a &quot;Lesson Locked&quot; message: &quot;Complete [previous lesson title] first.&quot;</p>
 <h2>9. Quizzes</h2>
-<p>After completing the last lesson in a module, you can take that module&#39;s quiz. The quiz route is <code>#/quiz/lesson-X-Y</code> (the quiz ID matches the lesson ID).</p>
+<p>Every lesson ends with a quiz, and passing it (70% or more) is the only way to open the next lesson. The quiz route is <code>#/quiz/lesson-X-Y</code> (the quiz ID matches the lesson ID). The dashboard&#39;s Up next card shows the next quiz in its own highlighted panel, with your best score so far and a direct <strong>Take the quiz</strong> button.</p>
+<h3>Question pools</h3>
+<p>Each lesson quiz has a pool of 8–10 questions and asks <strong>5</strong> per try, so one mistake is allowed. At least one question per try shows a short piece of code and asks what it prints (or which error it raises). Retries pick questions you have not seen yet first, then ones you got wrong. The final quiz asks 10 of 15 questions, at least 3 of them about code. Every question has a short explanation of its answer.</p>
 <h3>There is also a Capstone Quiz</h3>
 <p>The <strong>Final Capstone</strong> quiz (<code>capstone-final</code>) covers all nine modules. It contains 10 questions of mixed types. It opens only after you pass every lesson. Passing the last lesson&#39;s quiz (<code>lesson-9-3</code>) takes you straight to it with <strong>Continue</strong>, and the dashboard&#39;s Up next card links to it until you pass it. Passing it completes the course.</p>
 <h3>Starting a quiz</h3>
@@ -484,7 +486,8 @@
 <li>You can click <strong>&quot;Review Lesson&quot;</strong> to go back to the lesson content.</li>
 <li>You can click <strong>&quot;Dashboard&quot;</strong> to return to the dashboard.</li>
 </ol>
-<p>There is <strong>no limit</strong> on retry attempts. Each retry starts the quiz fresh.</p>
+<p>There is <strong>no limit</strong> on retry attempts. Each retry asks different questions from the pool.</p>
+<p><strong>Right answers after a fail:</strong> after your first failed try, the review shows which answers were wrong but not the right answers or explanations, so the next try tests what you learned. After a second failed try, or as soon as you pass, the right answers and explanations are shown.</p>
 <h3>Quiz score storage</h3>
 <ul>
 <li>Quiz scores are stored per-lesson in your progress data.</li>

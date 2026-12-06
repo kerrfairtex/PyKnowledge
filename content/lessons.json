@@ -11,7 +11,7 @@
         {
           "id": "lesson-1-1",
           "title": "What is Python?",
-          "duration": "15 min",
+          "duration": "25 min",
           "video": null,
           "content": {
             "sections": [
@@ -123,7 +123,7 @@
         {
           "id": "lesson-1-2",
           "title": "Variables and Data Types",
-          "duration": "20 min",
+          "duration": "35 min",
           "video": null,
           "content": {
             "sections": [
@@ -308,7 +308,7 @@
         {
           "id": "lesson-1-3",
           "title": "Input and Output",
-          "duration": "15 min",
+          "duration": "35 min",
           "video": null,
           "content": {
             "sections": [
@@ -507,7 +507,7 @@
         {
           "id": "lesson-2-1",
           "title": "If-Else Statements",
-          "duration": "20 min",
+          "duration": "35 min",
           "video": null,
           "content": {
             "sections": [
@@ -697,7 +697,7 @@
         {
           "id": "lesson-2-2",
           "title": "Loops",
-          "duration": "25 min",
+          "duration": "35 min",
           "video": null,
           "content": {
             "sections": [
@@ -980,8 +980,8 @@
               },
               {
                 "heading": "When You Don't Know the Count",
-                "body": "A for loop is great when you know how many times to repeat something. A while loop repeats as long as a condition stays true — useful when you don't know the number of repeats in advance, like waiting for valid input.",
-                "code": "count = 0\nwhile count < 3:\n    print(count)\n    count = count + 1"
+                "body": "A for loop is great when you know how many times to repeat something. A while loop repeats as long as a condition stays true — useful when you don't know the number of repeats in advance, like waiting for valid input.\n\nShortcut: count = count + 1 can be written count += 1. To count down, use count -= 1 (the same as count = count - 1).",
+                "code": "count = 0\nwhile count < 3:\n    print(count)\n    count = count + 1  # same as: count += 1"
               },
               {
                 "heading": "The Infinite Loop Trap",
@@ -1058,7 +1058,7 @@
         {
           "id": "lesson-3-3",
           "title": "Break, Continue, and Nested Loops",
-          "duration": "20 min",
+          "duration": "25 min",
           "video": null,
           "content": {
             "sections": [
@@ -1178,7 +1178,7 @@
         {
           "id": "lesson-4-1",
           "title": "Defining and Calling Functions",
-          "duration": "20 min",
+          "duration": "35 min",
           "video": null,
           "content": {
             "sections": [
@@ -1312,7 +1312,7 @@
         {
           "id": "lesson-4-2",
           "title": "Parameters and Arguments",
-          "duration": "20 min",
+          "duration": "40 min",
           "video": null,
           "content": {
             "sections": [
@@ -1493,7 +1493,7 @@
         {
           "id": "lesson-4-3",
           "title": "Return Values",
-          "duration": "20 min",
+          "duration": "40 min",
           "video": null,
           "content": {
             "sections": [
@@ -1652,7 +1652,7 @@
         {
           "id": "lesson-4-4",
           "title": "Scope, Docstrings, and Best Practices",
-          "duration": "20 min",
+          "duration": "40 min",
           "video": null,
           "content": {
             "sections": [
@@ -1795,7 +1795,7 @@
         {
           "id": "lesson-5-1",
           "title": "List Methods",
-          "duration": "20 min",
+          "duration": "45 min",
           "video": null,
           "content": {
             "sections": [
@@ -1943,7 +1943,7 @@
         {
           "id": "lesson-5-2",
           "title": "List Comprehensions",
-          "duration": "20 min",
+          "duration": "35 min",
           "video": null,
           "content": {
             "sections": [
@@ -2069,7 +2069,7 @@
         {
           "id": "lesson-5-3",
           "title": "Tuples, Sets, and Dictionaries",
-          "duration": "20 min",
+          "duration": "45 min",
           "video": null,
           "content": {
             "sections": [
@@ -2214,7 +2214,7 @@
         {
           "id": "lesson-5-4",
           "title": "Looping Techniques",
-          "duration": "20 min",
+          "duration": "40 min",
           "video": null,
           "content": {
             "sections": [
@@ -2349,7 +2349,7 @@
         {
           "id": "lesson-6-1",
           "title": "Creating and Importing Modules",
-          "duration": "20 min",
+          "duration": "45 min",
           "video": null,
           "content": {
             "sections": [
@@ -2482,7 +2482,7 @@
         {
           "id": "lesson-6-2",
           "title": "Packages and Module Organization",
-          "duration": "15 min",
+          "duration": "20 min",
           "video": null,
           "content": {
             "sections": [
@@ -2554,7 +2554,7 @@
         {
           "id": "lesson-6-3",
           "title": "Exploring the Standard Library",
-          "duration": "20 min",
+          "duration": "45 min",
           "video": null,
           "content": {
             "sections": [
@@ -2677,7 +2677,7 @@
         {
           "id": "lesson-7-1",
           "title": "Fancier Output Formatting",
-          "duration": "20 min",
+          "duration": "35 min",
           "video": null,
           "content": {
             "sections": [
@@ -2792,7 +2792,7 @@
         {
           "id": "lesson-7-2",
           "title": "Reading and Writing Files",
-          "duration": "25 min",
+          "duration": "45 min",
           "video": null,
           "content": {
             "sections": [
@@ -2935,7 +2935,7 @@
         {
           "id": "lesson-7-3",
           "title": "Saving Structured Data with JSON",
-          "duration": "20 min",
+          "duration": "40 min",
           "video": null,
           "content": {
             "sections": [
@@ -3067,7 +3067,7 @@
         {
           "id": "lesson-8-1",
           "title": "Syntax Errors and Exceptions",
-          "duration": "20 min",
+          "duration": "30 min",
           "video": null,
           "content": {
             "sections": [
@@ -3157,7 +3157,7 @@
         {
           "id": "lesson-8-2",
           "title": "Handling Exceptions with try/except",
-          "duration": "20 min",
+          "duration": "45 min",
           "video": null,
           "content": {
             "sections": [
@@ -3303,7 +3303,7 @@
         {
           "id": "lesson-8-3",
           "title": "Raising Exceptions and Clean-up",
-          "duration": "20 min",
+          "duration": "35 min",
           "video": null,
           "content": {
             "sections": [
@@ -3423,7 +3423,7 @@
         {
           "id": "lesson-9-1",
           "title": "Class and Instance Basics",
-          "duration": "20 min",
+          "duration": "50 min",
           "video": null,
           "content": {
             "sections": [
@@ -3562,7 +3562,7 @@
         {
           "id": "lesson-9-2",
           "title": "Inheritance",
-          "duration": "20 min",
+          "duration": "50 min",
           "video": null,
           "content": {
             "sections": [
@@ -3679,7 +3679,7 @@
         {
           "id": "lesson-9-3",
           "title": "Iterators and Generators",
-          "duration": "20 min",
+          "duration": "35 min",
           "video": null,
           "content": {
             "sections": [

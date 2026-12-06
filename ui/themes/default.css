@@ -2898,3 +2898,29 @@ body {
 .lesson-dock-text { flex: 1; min-width: 0; font-size: 0.875rem; line-height: 1.35; color: var(--text); }
 .lesson-dock-btn { flex: none; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .lesson-dock { transition: none; } }
+
+/* ---- v0.22.19: code inside quiz questions, held-back answers note ---- */
+.quiz-code {
+  margin: 10px 0 14px;
+  padding: 12px 14px;
+  background: #0d1117;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text);
+  white-space: pre;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.quiz-code--small { font-size: 0.8125rem; margin: 6px 0; }
+.quiz-review-hold {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--info);
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.quiz-question { min-width: 0; max-width: 100%; }

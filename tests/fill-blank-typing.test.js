@@ -26,7 +26,7 @@ const variants = (a) => [
 
 describe('scored fill-blanks accept how students actually type', () => {
   test('there are scored blanks to check', () => {
-    expect(blanks.length).toBeGreaterThan(25);
+    expect(blanks.length).toBeGreaterThan(18);
   });
 
   test.each(blanks.map((q) => [q.id, q]))('%s', (_id, q) => {
@@ -36,31 +36,42 @@ describe('scored fill-blanks accept how students actually type', () => {
   });
 });
 
+// Grading rules checked on stand-alone questions, so they keep being tested
+// even when the course content changes.
+const sample = (id, correctAnswer) => ({ id, type: 'fill-blank', question: id, correctAnswer });
+const SAMPLES = {
+  append: sample('append', ['append', 'append()']),
+  init: sample('init', ['__init__']),
+  mode: sample('mode', ['"w"', 'w', "'w'"]),
+  loopword: sample('loopword', ['for', 'for loop']),
+  breakword: sample('breakword', ['break'])
+};
+
 describe('typing the object in front of the blank is accepted', () => {
-  const byId = Object.fromEntries(blanks.map((q) => [q.id, q]));
+  const byId = { ...Object.fromEntries(blanks.map((q) => [q.id, q])), ...SAMPLES };
   test.each([
     ['lesson-7-3-q4', 'json.loads'],
     ['cap-q10', 'json.load()'],
-    ['lesson-5-1-q4', 'fruits.append'],
+    ['append', 'fruits.append'],
     ['lesson-5-4-q4', 'd.items()'],
-    ['lesson-9-2-q5', 'super().__init__'],
-    ['lesson-7-2-q4', '“w”']
+    ['init', 'super().__init__'],
+    ['mode', '“w”']
   ])('%s: %s', (id, typed) => {
     expect(validateAnswer(byId[id], typed)).toBe(true);
   });
 });
 
 describe('wrong answers are still wrong', () => {
-  const byId = Object.fromEntries(blanks.map((q) => [q.id, q]));
+  const byId = { ...Object.fromEntries(blanks.map((q) => [q.id, q])), ...SAMPLES };
   test.each([
-    ['lesson-2-2-q5', 'while'],
+    ['loopword', 'while'],
     ['lesson-7-3-q4', 'json.load'], // load is not loads
     ['cap-q10', 'loads'],
     ['lesson-3-1-q4', '5'],
     ['lesson-2-1-q4', '>'],
-    ['lesson-3-3-q5', 'continue'],
+    ['breakword', 'continue'],
     ['lesson-4-3-q4', 'print'],
-    ['lesson-7-2-q4', 'r'],
+    ['mode', 'r'],
     ['lesson-1-1-q3', 'x.print.y'],
     ['lesson-1-1-q3', '']
   ])('%s: %j', (id, typed) => {

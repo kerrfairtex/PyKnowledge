@@ -101,6 +101,7 @@ export function buildAnswerReview(questions, answers, result) {
       number: i + 1,
       id: q.id,
       question: q.question,
+      code: typeof q.code === 'string' ? q.code : '',
       correct: Boolean(result && result.results && result.results[q.id]),
       yourAnswer: answerText(q, answers[i]),
       correctAnswer: correctText(q),
@@ -110,15 +111,22 @@ export function buildAnswerReview(questions, answers, result) {
   return review;
 }
 
-export function answerReviewHtml(review) {
+/**
+ * `reveal: false` (a first failed try) shows which answers were wrong but not
+ * the right answers or explanations, so a retry tests learning rather than
+ * memory of this screen. Right answers appear once the learner passes, or
+ * after their second failed try.
+ */
+export function answerReviewHtml(review, { reveal = true } = {}) {
   if (!review || review.length === 0) return '';
   const missed = review.filter((r) => !r.correct).length;
   const items = review.map((r) => `
       <li class="quiz-review-item ${r.correct ? 'is-correct' : 'is-wrong'}">
         <p class="quiz-review-q"><span class="quiz-review-mark" aria-hidden="true">${r.correct ? '✓' : '✗'}</span><span class="visually-hidden">${r.correct ? 'Correct.' : 'Incorrect.'}</span> ${escapeHtml(r.question)}</p>
+        ${r.code ? `<pre class="quiz-code quiz-code--small"><code>${escapeHtml(r.code)}</code></pre>` : ''}
         <p class="quiz-review-yours">You answered <span class="quiz-review-ans">${r.yourAnswer ? escapeHtml(r.yourAnswer) : 'nothing'}</span></p>
-        ${r.correct ? '' : `<p class="quiz-review-right">Right answer <strong class="quiz-review-ans">${escapeHtml(r.correctAnswer)}</strong></p>`}
-        ${r.explanation ? `<p class="quiz-review-why">${escapeHtml(r.explanation)}</p>` : ''}
+        ${r.correct || !reveal ? '' : `<p class="quiz-review-right">Right answer <strong class="quiz-review-ans">${escapeHtml(r.correctAnswer)}</strong></p>`}
+        ${r.explanation && (reveal || r.correct) ? `<p class="quiz-review-why">${escapeHtml(r.explanation)}</p>` : ''}
       </li>`).join('');
   const summary = missed === 0
     ? `See your answers (all ${review.length} right)`
@@ -126,6 +134,7 @@ export function answerReviewHtml(review) {
   return `
     <details class="quiz-review"${missed ? ' open' : ''}>
       <summary>${summary}</summary>
+      ${!reveal && missed ? '<p class="quiz-review-hold">Right answers are hidden for now. Reread the parts listed above and try again: the next try asks different questions. If you miss again, the answers will be shown.</p>' : ''}
       <ol class="quiz-review-list">${items}</ol>
     </details>`;
 }
@@ -158,9 +167,12 @@ function withShuffledOptions(q, rng) {
 /**
  * Build the question list for one attempt. Pure — pass a seeded `rng` in tests.
  *
- *  - If the quiz defines `questionsPerAttempt` smaller than its bank, draw that
- *    many, preferring questions the student has not seen yet, then ones they
- *    got wrong before. (With a bank of exactly the quiz size, all are used.)
+ *  - If the quiz defines `questionsPerAttempt`, draw that many SCORED
+ *    questions from its pool, preferring ones the student has not seen yet,
+ *    then ones they got wrong before. `codePerAttempt` guarantees at least
+ *    that many "read this code" questions (those with a `code` field) per try.
+ *    At most one unscored self-check ("From memory…") is added, at the end.
+ *  - Without `questionsPerAttempt`, every question in the quiz is used.
  *  - The order is shuffled, and never identical to the previous attempt's order.
  *  - Multiple-choice options are shuffled and `correctAnswer` is remapped, so
  *    the answer position can't be memorised.
@@ -169,7 +181,6 @@ function withShuffledOptions(q, rng) {
  */
 export function prepareAttempt(quiz, history = [], rng = Math.random) {
   const bank = quiz.questions || [];
-  const size = Math.min(Number(quiz.questionsPerAttempt) || bank.length, bank.length);
 
   const seen = new Map();
   const missed = new Map();
@@ -177,14 +188,30 @@ export function prepareAttempt(quiz, history = [], rng = Math.random) {
     (attempt.questionIds || []).forEach((id) => seen.set(id, (seen.get(id) || 0) + 1));
     (attempt.missed || []).forEach((id) => missed.set(id, (missed.get(id) || 0) + 1));
   }
+  // Unseen first, then most-missed, then random.
+  const rank = (list) => list
+    .map((q) => ({ q, a: seen.get(q.id) || 0, b: -(missed.get(q.id) || 0), r: rng() }))
+    .sort((x, y) => x.a - y.a || x.b - y.b || x.r - y.r)
+    .map((x) => x.q);
 
   let chosen = bank;
-  if (size < bank.length) {
-    chosen = bank
-      .map((q) => ({ q, a: seen.get(q.id) || 0, b: -(missed.get(q.id) || 0), r: rng() }))
-      .sort((x, y) => x.a - y.a || x.b - y.b || x.r - y.r)
-      .slice(0, size)
-      .map((x) => x.q);
+  let selfCheck = null;
+  if (Number.isInteger(quiz.questionsPerAttempt)) {
+    const scored = bank.filter((q) => !isSelfCheck(q));
+    const size = Math.min(quiz.questionsPerAttempt, scored.length);
+    const ranked = rank(scored);
+    const pick = ranked.slice(0, size);
+    const needCode = Math.min(Number(quiz.codePerAttempt) || 0, size, scored.filter((q) => q.code).length);
+    const extra = ranked.filter((q) => q.code && !pick.includes(q));
+    while (pick.filter((q) => q.code).length < needCode && extra.length) {
+      let drop = -1;
+      for (let i = pick.length - 1; i >= 0; i -= 1) if (!pick[i].code) { drop = i; break; }
+      if (drop === -1) break;
+      pick.splice(drop, 1);
+      pick.push(extra.shift());
+    }
+    chosen = pick;
+    selfCheck = rank(bank.filter(isSelfCheck))[0] || null;
   }
 
   let ordered = shuffled(chosen, rng);
@@ -192,6 +219,7 @@ export function prepareAttempt(quiz, history = [], rng = Math.random) {
   if (ordered.length > 1 && ordered.every((q, i) => q.id === last[i])) {
     ordered = [...ordered.slice(1), ordered[0]];
   }
+  if (selfCheck) ordered.push(selfCheck);
   return ordered.map((q) => withShuffledOptions(q, rng));
 }
 
@@ -285,8 +313,14 @@ export function renderQuiz(main, quizId, quizzesData, lessonsData) {
   }
 
   const rec = getQuizRecord(quiz.id);
-  const scoredCount = quiz.questions.filter((q) => !isSelfCheck(q)).length;
-  const selfCheckCount = quiz.questions.length - scoredCount;
+  const poolScored = quiz.questions.filter((q) => !isSelfCheck(q)).length;
+  const poolSelf = quiz.questions.length - poolScored;
+  const pooled = Number.isInteger(quiz.questionsPerAttempt);
+  const scoredCount = pooled ? Math.min(quiz.questionsPerAttempt, poolScored) : poolScored;
+  const selfCheckCount = pooled ? Math.min(1, poolSelf) : poolSelf;
+  const poolNote = pooled && poolScored > scoredCount
+    ? ` Each try picks ${scoredCount} of ${poolScored} questions, so a retry asks different ones.`
+    : '';
   const startLabel = rec.passed ? 'Retake for practice' : rec.attemptCount > 0 ? 'Try again' : 'Start the quiz';
   const intro = rec.passed
     ? 'You have already passed. A retake is only practice: your pass stays saved.'
@@ -297,7 +331,7 @@ export function renderQuiz(main, quizId, quizzesData, lessonsData) {
     <section class="quiz-container quiz-intro" aria-labelledby="quiz-title">
       <p class="os-boot-line" aria-hidden="true">$ quiz --start ${escapeHtml(quiz.id)}</p>
       <h2 id="quiz-title">${escapeHtml(quiz.title)}</h2>
-      <p class="quiz-facts">${scoredCount} questions. You need ${PASS_THRESHOLD}% to pass.${selfCheckCount ? ` Plus ${selfCheckCount} self-check${selfCheckCount === 1 ? '' : 's'} that ${selfCheckCount === 1 ? 'isn\'t' : 'aren\'t'} scored.` : ''}</p>
+      <p class="quiz-facts">${scoredCount} questions. You need ${PASS_THRESHOLD}% to pass.${poolNote}${selfCheckCount ? ` Plus ${selfCheckCount} self-check${selfCheckCount === 1 ? '' : 's'} that ${selfCheckCount === 1 ? 'isn\'t' : 'aren\'t'} scored.` : ''}</p>
       <p class="quiz-intro-note">${intro}</p>
       ${recordSummaryHtml(quiz.id)}
       <div class="quiz-actions">
@@ -326,6 +360,7 @@ function showQuizQuestions(main, quiz, lessonsData) {
   }
 
   function questionHtml(q, i) {
+    const code = q.code ? `<pre class="quiz-code" tabindex="0" aria-label="Code for this question"><code>${escapeHtml(q.code)}</code></pre>` : '';
     if (isSelfCheck(q)) {
       return `
         <fieldset class="quiz-question quiz-selfcheck">
@@ -337,12 +372,13 @@ function showQuizQuestions(main, quiz, lessonsData) {
     if (q.type === 'multiple-choice') {
       const options = q.options.map((opt, j) => `
         <label class="quiz-option"><input type="radio" name="q${i}" value="${j}" required>${escapeHtml(opt)}</label>`).join('');
-      return `<fieldset class="quiz-question quiz-q-choice"><legend class="quiz-prompt">${escapeHtml(q.question)}</legend><div class="quiz-options">${options}</div></fieldset>`;
+      return `<fieldset class="quiz-question quiz-q-choice"><legend class="quiz-prompt">${escapeHtml(q.question)}</legend>${code}<div class="quiz-options">${options}</div></fieldset>`;
     }
     if (q.type === 'true-false') {
       return `
         <fieldset class="quiz-question quiz-q-tf">
           <legend class="quiz-prompt">${escapeHtml(q.question)}</legend>
+          ${code}
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="q${i}" value="true" required>True</label>
             <label class="quiz-option"><input type="radio" name="q${i}" value="false" required>False</label>
@@ -353,6 +389,7 @@ function showQuizQuestions(main, quiz, lessonsData) {
       return `
         <fieldset class="quiz-question quiz-q-blank">
           <legend class="quiz-prompt">${escapeHtml(q.question)}</legend>
+          ${code}
           <div class="quiz-repl">
             <span class="quiz-repl-prompt" aria-hidden="true">&gt;&gt;&gt;</span>
             <input type="text" name="q${i}" class="quiz-input" required aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
@@ -491,9 +528,11 @@ function handleQuizSubmit(main, quiz, lessonsData, questions, answers) {
   const scoreHtml = `
         <p class="quiz-score" aria-hidden="true"><span class="quiz-score-prompt">&gt;&gt;&gt; score</span><span class="quiz-score-value">${result.score}</span></p>`;
   const selfChecks = selfCheckReviewHtml(questions, answers);
-  // Show every scored question with the learner's answer, the right answer and
-  // (when authored) the explanation — pass or fail.
-  const reviewHtml = answerReviewHtml(buildAnswerReview(questions, answers, result));
+  // Show every scored question with the learner's answer. The right answer and
+  // explanation are held back after a first failed try (see answerReviewHtml).
+  const failsSoFar = getQuizRecord(quiz.id).attempts.filter((a) => !a.passed).length;
+  const reveal = result.passed || failsSoFar >= 2 || getQuizRecord(quiz.id).passed;
+  const reviewHtml = answerReviewHtml(buildAnswerReview(questions, answers, result), { reveal });
 
   const focusHeading = () => {
     const h = resultsEl.querySelector('h3');

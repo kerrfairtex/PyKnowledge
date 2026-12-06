@@ -263,18 +263,18 @@ export function dashboardTourSteps({ nextHref = null, nextLabel = 'Start learnin
     {
       target: '.dash-steps',
       title: 'Every lesson has 3 steps',
-      body: 'Read the lesson, try the exercises, then take the quiz at the end. The quiz is the only way forward: score 70% or more to open the next lesson. A "Take the quiz" bar stays at the bottom of every lesson, so you never have to hunt for it.'
+      body: 'Read the lesson, try the exercises, then take the quiz. A "Take the quiz" bar stays at the bottom of every lesson, so you never have to hunt for it.'
     },
     {
-      target: '.dash-overall',
-      title: 'Your progress',
-      body: 'One row per module, one box per lesson. A box turns green when you pass its quiz. Tap a green box to review that lesson.'
+      target: '.dash-quiz',
+      title: 'The quiz is the gate',
+      body: 'The quiz is the only way forward: score 70% or more to open the next lesson. Each try asks different questions, so if you miss, reread the lesson and try again.'
     },
     {
       target: '.dash-list',
       block: 'start',
       title: 'Your path',
-      body: `${modules} modules, in order. Passing every lesson in a module opens the next one. You can go back and review anything you finished.`
+      body: `${modules} modules, in order. Passing every lesson in a module opens the next one. The progress boxes above turn green as you pass, and you can always go back to review.`
     },
     {
       target: '.dash-head',
