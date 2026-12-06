@@ -537,17 +537,6 @@ a.dash-memmap-cell:hover {
   background: var(--panel-2);
   box-shadow: 0 0 6px rgba(61, 255, 154, 0.45);
 }
-.dash-memmap-cell.is-locked {
-  border-color: var(--warn);
-  background: repeating-linear-gradient(
-    45deg,
-    transparent,
-    transparent 3px,
-    rgba(255, 176, 0, 0.22) 3px,
-    rgba(255, 176, 0, 0.22) 4px
-  );
-}
-
 /* ---- Fact values: value+unit split, never wrap ---- */
 .dash-fact-value {
   display: flex;
@@ -638,3 +627,129 @@ a.dash-memmap-cell:hover {
 .dash-card:first-child .dash-card-connector {
   display: none;
 }
+
+/* ==========================================================================
+   v0.22.17 — clearer path: Up next card, per-module progress rows,
+   section titles, collapsed "About this course".
+   ========================================================================== */
+.dash-head { margin-bottom: var(--sp-4, 16px); }
+
+.dash-next {
+  text-align: left;
+  margin: 0 0 var(--sp-6, 24px);
+  padding: var(--sp-5, 20px);
+  border: 1px solid var(--ok);
+  border-radius: var(--radius-lg, 4px);
+  background: var(--panel, #08131a);
+}
+.dash-next-kicker {
+  margin: 0 0 var(--sp-2, 8px);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.dash-next-title { margin: 0; font-size: 1.375rem; line-height: 1.25; color: var(--text); }
+.dash-next-module { margin: 4px 0 var(--sp-4, 16px); color: var(--dim); font-size: 0.9375rem; }
+
+.dash-steps {
+  list-style: none;
+  margin: 0 0 var(--sp-5, 20px);
+  padding: 0;
+  display: grid;
+  gap: var(--sp-2, 8px);
+}
+.dash-steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3, 12px);
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.dash-step-num {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--dim);
+}
+.dash-steps li:first-child .dash-step-num { border-color: var(--ok); color: var(--ok); }
+
+.dash-primary.dash-next .dash-next-btn {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.3;
+}
+
+/* Progress map: one row per module */
+.dash-overall .dash-memmap {
+  display: grid;
+  grid-template-columns: none;
+  gap: 6px;
+}
+.dash-memmap-row {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 2.5rem;
+  align-items: center;
+  gap: var(--sp-2, 8px);
+}
+.dash-memmap-mod,
+.dash-memmap-count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--dim);
+}
+.dash-memmap-count { text-align: right; }
+.dash-memmap-cells {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px; /* surface gap between fills */
+}
+.dash-memmap-cell { height: 12px; border-radius: 2px; }
+.dash-memmap-cell.is-locked {
+  border-color: var(--line);
+  background: transparent;
+}
+/* bigger tap target than the mark */
+a.dash-memmap-cell { position: relative; }
+a.dash-memmap-cell::after { content: ''; position: absolute; inset: -8px -1px; }
+
+.dash-section-title {
+  margin: var(--sp-6, 24px) 0 4px;
+  font-size: 1.125rem;
+  color: var(--text);
+}
+.dash-section-note { margin: 0 0 var(--sp-3, 12px); color: var(--dim); font-size: 0.875rem; }
+
+.dash-card-kicker {
+  margin: 0 0 2px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+/* no connector line between cards when they're a plain list */
+.dash-card-connector { display: none; }
+
+.dash-about { margin-top: var(--sp-6, 24px); }
+.dash-about > summary {
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.dash-about > summary::before { content: '+ '; font-family: var(--font-mono); color: var(--dim); margin-right: 6px; }
+.dash-about[open] > summary::before { content: '− '; }
+.dash-about > summary::-webkit-details-marker { display: none; }

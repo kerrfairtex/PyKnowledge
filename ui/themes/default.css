@@ -2654,3 +2654,105 @@ body {
   .quiz-score-value { animation: none; }
   .quiz-run .quiz-option { transition: none; }
 }
+
+/* ==========================================================================
+   v0.22.17 — wayfinding: breadcrumb trail, lesson step track, numbered
+   module list, and the lesson-page horizontal overflow fix.
+   ========================================================================== */
+
+/* Overflow fix: a wide <pre> inside a grid item stretched the auto track
+   past the phone width, cutting paragraphs off on the right. */
+.lesson-viewer { max-width: 760px; min-width: 0; overflow-wrap: anywhere; }
+.lesson-content { grid-template-columns: minmax(0, 1fr); }
+.lesson-section,
+.lesson-exercises,
+.os-code-pane { min-width: 0; max-width: 100%; }
+
+.lesson-trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0 0 var(--sp-3, 12px);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--dim);
+}
+.lesson-trail a {
+  color: var(--dim);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+.lesson-trail a:hover { color: var(--text); }
+.lesson-trail > span:last-child { color: var(--text); }
+
+.lesson-steps {
+  list-style: none;
+  margin: 0 0 var(--sp-5, 20px);
+  padding: var(--sp-3, 12px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2, 8px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg, 4px);
+}
+.lesson-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--text);
+}
+.lesson-step-note { display: block; color: var(--dim); font-size: 0.75rem; }
+.lesson-step-num {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--dim);
+}
+.lesson-steps li:first-child .lesson-step-num,
+.lesson-steps.is-complete .lesson-step-num { border-color: var(--ok); color: var(--ok); }
+@media (max-width: 420px) {
+  .lesson-steps { grid-template-columns: minmax(0, 1fr); }
+  .lesson-step-note { display: inline; }
+}
+
+/* Module page: numbered lesson steps with a state label */
+.module-howto { color: var(--dim); font-size: 0.875rem; margin: 0 0 var(--sp-3, 12px); }
+.module-detail .lesson-list { margin: 0 0 var(--sp-5, 20px); }
+.module-detail .lesson-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3, 12px);
+  min-height: 52px;
+}
+.module-detail .lesson-item > a,
+.module-detail .lesson-item > .lesson-locked { flex: 1; min-width: 0; }
+.module-detail .lesson-item > a { align-self: stretch; display: flex; align-items: center; }
+.lesson-item-num {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--dim);
+}
+.lesson-item.complete .lesson-item-num { border-color: var(--ok); color: var(--ok); }
+.lesson-item.is-next { box-shadow: inset 0 0 0 1px var(--ok); }
+.lesson-item.is-next .lesson-item-num { border-color: var(--ok); color: var(--ok); }
+.lesson-item-state { flex: none; font-size: 0.6875rem; }
+.module-detail .btn-primary { white-space: normal; text-align: center; }

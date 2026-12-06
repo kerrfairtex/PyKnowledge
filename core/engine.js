@@ -242,25 +242,35 @@ function renderModuleLessons(main, module) {
     actionHref = `#/lesson/${escapeHtml(reviewLesson.id)}`;
   }
 
+  const modNum = String(module.id || '').split('-')[1] || '?';
+  const modCount = lessonsData && lessonsData.modules ? lessonsData.modules.length : null;
+
   main.innerHTML = `
     <section class="module-detail page-content" aria-labelledby="module-title">
+      <nav class="lesson-trail" aria-label="You are here">
+        <a href="#/dashboard">Dashboard</a><span aria-hidden="true">/</span><span>Module ${escapeHtml(modNum)}${modCount ? ` of ${modCount}` : ''}</span>
+      </nav>
       <h2 id="module-title">${escapeHtml(module.title)}</h2>
       <p>${escapeHtml(module.description)}</p>
-      <ul class="lesson-list" role="list">
+      <p class="module-howto">${completedCount}/${module.lessons.length} lessons done. Each lesson: read it, practice, then pass its quiz to open the next one.</p>
+      <ol class="lesson-list" role="list">
         ${module.lessons.map((lesson, i) => {
           const complete = progress.completedLessons.includes(lesson.id);
           const locked = i > 0 && !progress.completedLessons.includes(module.lessons[i - 1].id);
+          const isTarget = targetLesson && lesson.id === targetLesson.id;
+          const stateText = complete ? 'Done' : locked ? 'Locked' : isTarget ? 'Up next' : 'Open';
           return `
-            <li class="lesson-item animate-item ${complete ? 'complete' : ''} ${locked ? 'locked' : ''}" role="listitem">
+            <li class="lesson-item animate-item ${complete ? 'complete' : ''} ${locked ? 'locked' : ''} ${isTarget ? 'is-next' : ''}" role="listitem">
+              <span class="lesson-item-num" aria-hidden="true">${complete ? '&#10003;' : i + 1}</span>
               ${locked
-                ? `<span class="lesson-locked" aria-label="Locked">${escapeHtml(lesson.title)} (locked)</span>`
-                : `<a href="#/lesson/${escapeHtml(lesson.id)}">${escapeHtml(lesson.title)}</a>`
+                ? `<span class="lesson-locked"><span class="visually-hidden">Lesson ${i + 1}: </span>${escapeHtml(lesson.title)}</span>`
+                : `<a href="#/lesson/${escapeHtml(lesson.id)}"><span class="visually-hidden">Lesson ${i + 1}: </span>${escapeHtml(lesson.title)}</a>`
               }
-              ${complete ? '<span class="badge" aria-label="Completed">Done</span>' : ''}
+              <span class="lesson-item-state badge${complete ? ' badge--done' : ''}">${stateText}</span>
             </li>`;
         }).join('')}
-      </ul>
-      <a href="${actionHref}" class="btn btn-primary">${actionLabel}</a>
+      </ol>
+      <a href="${actionHref}" class="btn btn-primary">${actionLabel}${targetLesson ? `: ${escapeHtml(targetLesson.title)}` : ''}</a>
     </section>`;
   animatePageEnter(main);
 }

@@ -99,6 +99,7 @@ export function renderLessonViewer(main, lessonId, lessonsData, quizzesData) {
 
   main.innerHTML = `
     <article class="lesson-viewer page-content">
+      ${lessonTrailHtml(lessonsData, mod, lessonIndex, lessonComplete, (lesson.exercises || []).length)}
       <header>
         <h2>${escapeHtml(parsed.title)}</h2>
         ${parsed.duration ? `<span class="duration">${escapeHtml(parsed.duration)}</span>` : ''}
@@ -125,6 +126,29 @@ export function renderLessonViewer(main, lessonId, lessonsData, quizzesData) {
   initializeCodeEditors(lesson.exercises);
 
   animatePageEnter(main.querySelector('.page-content'));
+}
+
+// "You are here" strip: Dashboard / Module N / Lesson X of Y, plus the three
+// steps every lesson follows. Plain spans (no hash anchors: the router owns
+// the hash). Read is always current until the quiz is passed.
+function lessonTrailHtml(lessonsData, mod, lessonIndex, lessonComplete, exerciseCount) {
+  const modNum = String(mod.id || '').split('-')[1] || '?';
+  const modCount = lessonsData.modules.length;
+  const steps = [
+    ['Read', 'the lesson'],
+    ['Practice', exerciseCount ? `${exerciseCount} exercise${exerciseCount === 1 ? '' : 's'}` : 'try the code'],
+    ['Quiz', 'pass 70% to move on']
+  ];
+  return `
+      <nav class="lesson-trail" aria-label="You are here">
+        <a href="#/dashboard">Dashboard</a><span aria-hidden="true">/</span>
+        <a href="#/module/${escapeHtml(mod.id)}">Module ${escapeHtml(modNum)} of ${modCount}</a><span aria-hidden="true">/</span>
+        <span>Lesson ${lessonIndex + 1} of ${mod.lessons.length}</span>
+      </nav>
+      <ol class="lesson-steps${lessonComplete ? ' is-complete' : ''}" aria-label="Steps in this lesson">
+        ${steps.map(([name, note], i) => `
+        <li><span class="lesson-step-num" aria-hidden="true">${lessonComplete ? '&#10003;' : i + 1}</span><span><strong>${name}</strong> <span class="lesson-step-note">${escapeHtml(note)}</span></span></li>`).join('')}
+      </ol>`;
 }
 
 // Line-numbered code with >>> prompt on line 1. Text stays selectable;

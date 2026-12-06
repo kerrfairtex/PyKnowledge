@@ -128,33 +128,36 @@ function curriculumStats(modules) {
   return { exercises, challenges };
 }
 
-// ---- Memory map: one cell per lesson, real completion state -------------
-// done = --ok fill, current = glow, locked = hatched --warn. Always renders
-// every lesson cell (acceptance test 5: 28 visible cells at 0%).
+// ---- Progress map: one row per module, one cell per lesson ---------------
+// done = --ok fill, current = outlined glow, upcoming = dim outline.
+// Upcoming is NOT a warning state, so it never wears --warn (status colors
+// are reserved). Always renders every lesson cell (28 visible at 0%).
 
 function memoryMapHtml(modules, progress) {
   const completed = new Set(progress.completedLessons);
   let currentFound = false;
-  const cells = [];
-  for (const m of modules) {
-    const modDone = m.lessons.every((l) => completed.has(l.id));
-    for (const l of m.lessons) {
+  return modules.map((m) => {
+    const done = m.lessons.filter((l) => completed.has(l.id)).length;
+    const cells = m.lessons.map((l, i) => {
       let state = 'locked';
       if (completed.has(l.id)) {
         state = 'done';
-      } else if (!currentFound && modDone !== null) {
+      } else if (!currentFound) {
         state = 'current';
         currentFound = true;
       }
-      // Unlocked cells link to their lesson
-      if (state === 'done' || state === 'current') {
-        cells.push(`<a class="dash-memmap-cell is-${state}" href="#/lesson/${encodeURIComponent(l.id)}" title="${escapeHtml(l.id)}" aria-label="Lesson ${escapeHtml(l.id)}"></a>`);
-      } else {
-        cells.push(`<span class="dash-memmap-cell is-${state}" title="${escapeHtml(l.id)}" aria-disabled="true"></span>`);
-      }
-    }
-  }
-  return cells.join('');
+      const label = `${escapeHtml(l.title)} (lesson ${i + 1} of ${m.lessons.length}, ${state === 'locked' ? 'not open yet' : state})`;
+      return state === 'locked'
+        ? `<span class="dash-memmap-cell is-locked" title="${label}" aria-disabled="true"></span>`
+        : `<a class="dash-memmap-cell is-${state}" href="#/lesson/${encodeURIComponent(l.id)}" title="${label}" aria-label="${label}"></a>`;
+    }).join('');
+    return `
+      <div class="dash-memmap-row">
+        <span class="dash-memmap-mod">M${moduleNumber(m)}</span>
+        <span class="dash-memmap-cells">${cells}</span>
+        <span class="dash-memmap-count">${done}/${m.lessons.length}</span>
+      </div>`;
+  }).join('');
 }
 
 function pickTrivia() {
@@ -162,21 +165,32 @@ function pickTrivia() {
   return PYTHON_TRIVIA[day % PYTHON_TRIVIA.length];
 }
 
-// ---- Primary Continue/Start button ---------------------------------------
-// Big, visible, new-user call-to-action per spec step 7.
+// ---- Up next: the one thing to do now ---------------------------------
+// Says where the learner is (module X of N, lesson Y of Z), what the steps
+// of a lesson are, and gives one big button. Nothing else competes with it.
 function primaryContinueButton(modules, progress) {
-  for (const m of modules) {
+  for (let mi = 0; mi < modules.length; mi++) {
+    const m = modules[mi];
     const { done, total } = moduleCompletion(m, progress);
     if (done < total) {
-      const label = done > 0 ? 'Continue module' : 'Start module';
-      const nextLesson = m.lessons.find(l => !progress.completedLessons.includes(l.id));
+      const kicker = done > 0 ? 'Continue module' : 'Start module';
+      const li = m.lessons.findIndex(l => !progress.completedLessons.includes(l.id));
+      const nextLesson = m.lessons[li];
       const lessonLabel = nextLesson ? nextLesson.title : m.title;
       return `
-        <div class="dash-primary">
-          <a class="btn btn-primary btn-lg" href="#/lesson/${encodeURIComponent(nextLesson.id)}">
+        <section class="dash-primary dash-next" aria-labelledby="dash-next-title">
+          <p class="dash-next-kicker">Up next · ${kicker} ${mi + 1} of ${modules.length} · Lesson ${li + 1} of ${total}</p>
+          <h2 id="dash-next-title" class="dash-next-title">${escapeHtml(lessonLabel)}</h2>
+          <p class="dash-next-module">${escapeHtml(m.title)}</p>
+          <ol class="dash-steps" aria-label="How a lesson works">
+            <li><span class="dash-step-num">1</span><span><strong>Read</strong> the lesson</span></li>
+            <li><span class="dash-step-num">2</span><span><strong>Practice</strong> the exercises</span></li>
+            <li><span class="dash-step-num">3</span><span><strong>Pass the quiz</strong> (70%) to open the next lesson</span></li>
+          </ol>
+          <a class="btn btn-primary btn-lg dash-next-btn" href="#/lesson/${encodeURIComponent(nextLesson.id)}">
             ${done > 0 ? 'CONTINUE' : 'START'}: ${escapeHtml(lessonLabel)}
           </a>
-        </div>`;
+        </section>`;
     }
   }
   return `
@@ -238,25 +252,28 @@ export async function renderDashboard(main, _params, _route, lessonsData) {
       <header class="dash-head">
         <p class="os-boot-line" aria-hidden="true">$ whoami</p>
         <h1 id="dash-greeting">${greetUser()}</h1>
-        <p>Continue your Python learning journey.</p>
       </header>
 
       ${primaryContinueButton(modules, progress)}
 
       <section class="dash-overall" aria-label="Overall progress">
         <div class="dash-overall-row">
-          <span>Overall progress</span>
+          <span>Your progress</span>
           <span class="dash-overall-count">${totalDone}/${totalLessons} lessons · ${overallPct}%</span>
         </div>
-        <div class="dash-memmap" role="img"
-          aria-label="Memory map: ${totalDone} of ${totalLessons} lessons complete">
+        <div class="dash-memmap" role="group"
+          aria-label="Lessons by module: ${totalDone} of ${totalLessons} lessons complete">
           ${memoryMapHtml(modules, progress)}
         </div>
         <div class="dash-bar"><div class="dash-bar-fill" style="width:${overallPct}%"></div></div>
       </section>
 
-      <section class="dash-facts" aria-label="About this course">
-        <h2 class="dash-facts-title">This course, by the numbers</h2>
+      <h2 class="dash-section-title" id="dash-path-title">Your path</h2>
+      <p class="dash-section-note">Modules open in order. Finish one to open the next.</p>
+      <ol class="dash-list">${cardsHtml}</ol>
+
+      <details class="dash-facts dash-about">
+        <summary class="dash-facts-title">About this course</summary>
         <div class="dash-facts-grid">
           <div class="dash-fact">
             <strong class="dash-fact-value"><span class="dash-fact-num">${modules.length}</span><span class="dash-fact-unit">MOD</span></strong>
@@ -278,9 +295,8 @@ export async function renderDashboard(main, _params, _route, lessonsData) {
         <p class="dash-trivia">
           <span class="dash-trivia-label">$ fortune</span> ${escapeHtml(pickTrivia())}
         </p>
-      </section>
+      </details>
 
-      <ol class="dash-list">${cardsHtml}</ol>
     </div>
   `;
 
@@ -324,6 +340,7 @@ async function moduleCardHtml(module, lessonsData, progress, icon) {
       ${connector}
       <div class="dash-card-icon" aria-hidden="true">${icon}</div>
       <div class="dash-card-body">
+        <p class="dash-card-kicker">Module ${moduleNumber(module)} of ${lessonsData.modules.length}</p>
         <div class="dash-card-title-row">
           <h3>${escapeHtml(module.title)}</h3>
           ${state === 'locked' ? `<span class="dash-chip dash-chip--locked">${ICONS.lock} LOCKED: finish M${prereqNumber(module, lessonsData)}</span>` : ''}
