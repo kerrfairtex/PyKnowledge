@@ -115,14 +115,17 @@ export function answerReviewHtml(review) {
   const missed = review.filter((r) => !r.correct).length;
   const items = review.map((r) => `
       <li class="quiz-review-item ${r.correct ? 'is-correct' : 'is-wrong'}">
-        <p class="quiz-review-q"><span aria-hidden="true">${r.correct ? '[OK]' : '[X]'}</span> <span class="visually-hidden">${r.correct ? 'Correct.' : 'Incorrect.'}</span> Q${r.number}. ${escapeHtml(r.question)}</p>
-        <p>Your answer: ${r.yourAnswer ? escapeHtml(r.yourAnswer) : '<em>(none)</em>'}</p>
-        ${r.correct ? '' : `<p>Correct answer: <strong>${escapeHtml(r.correctAnswer)}</strong></p>`}
+        <p class="quiz-review-q"><span class="quiz-review-mark" aria-hidden="true">${r.correct ? '✓' : '✗'}</span><span class="visually-hidden">${r.correct ? 'Correct.' : 'Incorrect.'}</span> ${escapeHtml(r.question)}</p>
+        <p class="quiz-review-yours">You answered <span class="quiz-review-ans">${r.yourAnswer ? escapeHtml(r.yourAnswer) : 'nothing'}</span></p>
+        ${r.correct ? '' : `<p class="quiz-review-right">Right answer <strong class="quiz-review-ans">${escapeHtml(r.correctAnswer)}</strong></p>`}
         ${r.explanation ? `<p class="quiz-review-why">${escapeHtml(r.explanation)}</p>` : ''}
       </li>`).join('');
+  const summary = missed === 0
+    ? `See your answers (all ${review.length} right)`
+    : `See your answers (${missed} of ${review.length} wrong)`;
   return `
     <details class="quiz-review"${missed ? ' open' : ''}>
-      <summary>Review your answers (${missed} missed)</summary>
+      <summary>${summary}</summary>
       <ol class="quiz-review-list">${items}</ol>
     </details>`;
 }
@@ -211,17 +214,23 @@ export function recordSummaryHtml(quizId) {
     return '<p class="quiz-record quiz-record--none" role="status">No attempts recorded yet.</p>';
   }
 
+  const tries = `${rec.attemptCount} attempt${rec.attemptCount === 1 ? '' : 's'}`;
   const status = rec.passed
-    ? `<strong class="quiz-record-status is-passed">[PASSED]</strong> best ${rec.bestScore}%${rec.firstPassedAt ? ` &middot; first passed ${escapeHtml(formatWhen(rec.firstPassedAt))}` : ''}`
-    : `<strong class="quiz-record-status is-failed">[NOT PASSED YET]</strong> best ${rec.bestScore}%`;
+    ? `<strong class="quiz-record-status is-passed">Passed</strong> with a best of ${rec.bestScore}% over ${tries}.${rec.firstPassedAt ? ` First passed ${escapeHtml(formatWhen(rec.firstPassedAt))}.` : ''}`
+    : `<strong class="quiz-record-status is-failed">Not passed yet.</strong> Your best is ${rec.bestScore}% over ${tries}.`;
 
   const rows = rec.attempts.slice(-5).reverse().map((a, i) => `
-      <li>#${rec.attemptCount - i} &middot; ${escapeHtml(formatWhen(a.at))} &middot; ${a.score}% (${a.correct}/${a.total}) &middot; ${a.passed ? 'PASS' : 'FAIL'}</li>`).join('');
+      <li class="${a.passed ? 'is-pass' : 'is-fail'}">
+        <span class="quiz-record-n">#${rec.attemptCount - i}</span>
+        <span class="quiz-record-when">${escapeHtml(formatWhen(a.at))}</span>
+        <span class="quiz-record-score">${a.score}%</span>
+        <span class="quiz-record-verdict">${a.passed ? 'Pass' : 'Fail'}</span>
+      </li>`).join('');
 
   return `
     <div class="quiz-record" role="status">
-      <p>${status} &middot; ${rec.attemptCount} attempt${rec.attemptCount === 1 ? '' : 's'}</p>
-      ${rows ? `<ol class="quiz-record-list" reversed>${rows}</ol>` : ''}
+      <p>${status}</p>
+      ${rows ? `<ol class="quiz-record-list" reversed aria-label="Your latest attempts">${rows}</ol>` : ''}
     </div>`;
 }
 
@@ -258,23 +267,23 @@ export function renderQuiz(main, quizId, quizzesData, lessonsData) {
   const rec = getQuizRecord(quiz.id);
   const scoredCount = quiz.questions.filter((q) => !isSelfCheck(q)).length;
   const selfCheckCount = quiz.questions.length - scoredCount;
-  const startLabel = rec.passed ? 'Retake for practice' : rec.attemptCount > 0 ? 'Try again' : 'Start Quiz';
+  const startLabel = rec.passed ? 'Retake for practice' : rec.attemptCount > 0 ? 'Try again' : 'Start the quiz';
   const intro = rec.passed
-    ? 'You have already passed this quiz. Your pass is saved — a retake will not remove it.'
-    : 'Take your time — you can retry if you don\'t pass on the first attempt.';
+    ? 'You have already passed. A retake is only practice: your pass stays saved.'
+    : 'Take your time. If you don\'t pass, you can try again as often as you like.';
 
   // Show a Start splash before revealing questions
   main.innerHTML = `
     <section class="quiz-container quiz-intro" aria-labelledby="quiz-title">
       <p class="os-boot-line" aria-hidden="true">$ quiz --start ${escapeHtml(quiz.id)}</p>
       <h2 id="quiz-title">${escapeHtml(quiz.title)}</h2>
-      <p class="quiz-meta"><strong>${scoredCount}</strong> scored questions &middot; Need ${PASS_THRESHOLD}% to pass${selfCheckCount ? ` &middot; ${selfCheckCount} self-check (not scored)` : ''}</p>
-      <p>${intro}</p>
+      <p class="quiz-facts">${scoredCount} questions. You need ${PASS_THRESHOLD}% to pass.${selfCheckCount ? ` Plus ${selfCheckCount} self-check${selfCheckCount === 1 ? '' : 's'} that ${selfCheckCount === 1 ? 'isn\'t' : 'aren\'t'} scored.` : ''}</p>
+      <p class="quiz-intro-note">${intro}</p>
       ${recordSummaryHtml(quiz.id)}
-      <button type="button" id="quiz-start-btn" class="btn btn-primary btn-lg">
-        ${startLabel}
-      </button>
-      <a href="#/lesson/${escapeHtml(quiz.lessonId || quizId)}" class="btn btn-secondary">Back to Lesson</a>
+      <div class="quiz-actions">
+        <button type="button" id="quiz-start-btn" class="btn btn-primary btn-lg">${startLabel}</button>
+        <a href="#/lesson/${escapeHtml(quiz.lessonId || quizId)}" class="btn btn-ghost">Back to the lesson</a>
+      </div>
     </section>`;
 
   document.getElementById('quiz-start-btn').addEventListener('click', () => {
@@ -291,8 +300,8 @@ function showQuizQuestions(main, quiz, lessonsData) {
 
   function segmentedProgress() {
     return questions.map((_, i) => {
-      const cls = i < current ? 'is-done' : i === current ? 'is-current' : '';
-      return `<span class="os-quiz-seg ${cls}"></span>`;
+      const cls = i === current ? 'is-current' : i < current ? 'is-done' : '';
+      return `<span class="quiz-seg ${cls}"></span>`;
     }).join('');
   }
 
@@ -300,33 +309,34 @@ function showQuizQuestions(main, quiz, lessonsData) {
     if (isSelfCheck(q)) {
       return `
         <fieldset class="quiz-question quiz-selfcheck">
-          <legend>${escapeHtml(q.question)}</legend>
-          <p class="quiz-meta">Self-check — not scored. Write your answer, then compare it with the model answer after you submit.</p>
-          <textarea name="q${i}" class="quiz-input" rows="3" placeholder="Your answer (optional)" autocomplete="off"></textarea>
+          <legend class="quiz-prompt">${escapeHtml(q.question)}</legend>
+          <p class="quiz-hint">Not scored. Write an answer if you like; you'll see a model answer at the end.</p>
+          <textarea name="q${i}" class="quiz-input" rows="4" aria-label="Your answer (optional)" autocomplete="off"></textarea>
         </fieldset>`;
     }
     if (q.type === 'multiple-choice') {
       const options = q.options.map((opt, j) => `
-        <label class="quiz-option">
-          <input type="radio" name="q${i}" value="${j}" required>
-          ${escapeHtml(opt)}
-        </label>
-      `).join('');
-      return `<fieldset class="quiz-question"><legend>${escapeHtml(q.question)}</legend>${options}</fieldset>`;
+        <label class="quiz-option"><input type="radio" name="q${i}" value="${j}" required>${escapeHtml(opt)}</label>`).join('');
+      return `<fieldset class="quiz-question quiz-q-choice"><legend class="quiz-prompt">${escapeHtml(q.question)}</legend><div class="quiz-options">${options}</div></fieldset>`;
     }
     if (q.type === 'true-false') {
       return `
-        <fieldset class="quiz-question">
-          <legend>${escapeHtml(q.question)}</legend>
-          <label class="quiz-option"><input type="radio" name="q${i}" value="true" required> True</label>
-          <label class="quiz-option"><input type="radio" name="q${i}" value="false" required> False</label>
+        <fieldset class="quiz-question quiz-q-tf">
+          <legend class="quiz-prompt">${escapeHtml(q.question)}</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="q${i}" value="true" required>True</label>
+            <label class="quiz-option"><input type="radio" name="q${i}" value="false" required>False</label>
+          </div>
         </fieldset>`;
     }
     if (q.type === 'fill-blank') {
       return `
-        <fieldset class="quiz-question">
-          <legend>${escapeHtml(q.question)}</legend>
-          <input type="text" name="q${i}" class="quiz-input" required placeholder="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
+        <fieldset class="quiz-question quiz-q-blank">
+          <legend class="quiz-prompt">${escapeHtml(q.question)}</legend>
+          <div class="quiz-repl">
+            <span class="quiz-repl-prompt" aria-hidden="true">&gt;&gt;&gt;</span>
+            <input type="text" name="q${i}" class="quiz-input" required aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
+          </div>
         </fieldset>`;
     }
     return '';
@@ -366,25 +376,32 @@ function showQuizQuestions(main, quiz, lessonsData) {
     const q = questions[current];
     const isLast = current === total - 1;
     main.innerHTML = `
-      <section class="quiz-container os-quiz" aria-labelledby="quiz-title">
-        <h2 id="quiz-title">${escapeHtml(quiz.title)}</h2>
-        <p class="quiz-meta">Q${current + 1}/${total} &middot; ${PASS_THRESHOLD}% to pass</p>
-        <div class="os-quiz-progress" role="progressbar" aria-valuemin="0" aria-valuemax="${total}"
+      <section class="quiz-container quiz-run" aria-labelledby="quiz-title">
+        <header class="quiz-run-head">
+          <h2 id="quiz-title" class="quiz-run-title">${escapeHtml(quiz.title)}</h2>
+          <p class="quiz-count">Question ${current + 1} of ${total}</p>
+        </header>
+        <div class="quiz-progress" role="progressbar" aria-valuemin="1" aria-valuemax="${total}"
           aria-valuenow="${current + 1}" aria-label="Question ${current + 1} of ${total}">
           ${segmentedProgress()}
         </div>
         <form id="quiz-form" novalidate>
           ${questionHtml(q, current)}
-          <p id="quiz-unanswered" class="quiz-unanswered" role="alert" hidden>Choose or type an answer to continue.</p>
-          <div class="os-quiz-nav">
-            ${current > 0 ? '<button type="button" id="quiz-prev" class="btn btn-ghost">&larr; Prev</button>' : ''}
-            <button type="submit" id="quiz-next" class="btn btn-primary">${isLast ? 'Submit Quiz' : 'Next →'}</button>
+          <p id="quiz-unanswered" class="quiz-unanswered" role="alert" hidden>Pick or type an answer first.</p>
+          <div class="quiz-nav">
+            ${current > 0 ? '<button type="button" id="quiz-prev" class="btn btn-ghost">Back</button>' : ''}
+            <button type="submit" id="quiz-next" class="btn btn-primary">${isLast ? 'Submit answers' : 'Next'}</button>
           </div>
         </form>
         <div id="quiz-results" hidden></div>
       </section>`;
 
     restoreAnswer(current);
+    const form = document.getElementById('quiz-form');
+    form.addEventListener('input', () => {
+      const msg = document.getElementById('quiz-unanswered');
+      if (msg) msg.hidden = true;
+    });
 
     const prevBtn = document.getElementById('quiz-prev');
     if (prevBtn) {
@@ -395,7 +412,7 @@ function showQuizQuestions(main, quiz, lessonsData) {
       });
     }
 
-    document.getElementById('quiz-form').addEventListener('submit', (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
       recordAnswer(current);
       // The form is novalidate, so enforce "answer required" here: a skipped
@@ -425,12 +442,12 @@ function selfCheckReviewHtml(questions, answers) {
       const model = Array.isArray(q.correctAnswer) ? q.correctAnswer.join(' / ') : String(q.correctAnswer);
       return `
         <li>
-          <strong>${escapeHtml(q.question)}</strong>
-          <div>Your answer: ${a ? escapeHtml(a) : '<em>(left blank)</em>'}</div>
-          <div>Model answer: ${escapeHtml(model)}</div>
+          <p class="quiz-review-q">${escapeHtml(q.question)}</p>
+          <p class="quiz-review-yours">You wrote <span class="quiz-review-ans">${a ? escapeHtml(a) : 'nothing'}</span></p>
+          <p class="quiz-review-right">Model answer <span class="quiz-review-ans">${escapeHtml(model)}</span></p>
         </li>`;
     }).join('');
-  return items ? `<div class="quiz-selfcheck-review"><h4>Self-check (not scored)</h4><ul>${items}</ul></div>` : '';
+  return items ? `<div class="quiz-selfcheck-review"><h4>Self-checks, not scored</h4><ul>${items}</ul></div>` : '';
 }
 
 function handleQuizSubmit(main, quiz, lessonsData, questions, answers) {
@@ -450,11 +467,18 @@ function handleQuizSubmit(main, quiz, lessonsData, questions, answers) {
     questionIds: questions.map((q) => q.id),
     missed: result.details.filter((d) => !d.correct).map((d) => d.questionId)
   });
-  const savedLine = `<p class="quiz-saved" role="status">Saved to your record: attempt #${saved.number} &middot; ${escapeHtml(formatWhen(saved.at))}</p>`;
+  const savedLine = `<p class="quiz-saved">Saved to your record as attempt ${saved.number}, ${escapeHtml(formatWhen(saved.at))}.</p>`;
+  const scoreHtml = `
+        <p class="quiz-score" aria-hidden="true"><span class="quiz-score-prompt">&gt;&gt;&gt; score</span><span class="quiz-score-value">${result.score}</span></p>`;
   const selfChecks = selfCheckReviewHtml(questions, answers);
   // Show every scored question with the learner's answer, the right answer and
   // (when authored) the explanation — pass or fail.
   const reviewHtml = answerReviewHtml(buildAnswerReview(questions, answers, result));
+
+  const focusHeading = () => {
+    const h = resultsEl.querySelector('h3');
+    if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: false }); }
+  };
 
   if (result.passed) {
     // Complete the quiz's associated lesson, not quiz.id: quiz.id may differ from
@@ -474,7 +498,7 @@ function handleQuizSubmit(main, quiz, lessonsData, questions, answers) {
     }
 
     const achievementHtml = newAchievements.length > 0
-      ? `<div class="achievements stagger-children">${newAchievements.map((a) => `<p class="achievement animate-item">🏆 ${escapeHtml(a.title)}: ${escapeHtml(a.description)}</p>`).join('')}</div>`
+      ? `<div class="achievements">${newAchievements.map((a) => `<p class="achievement">🏆 ${escapeHtml(a.title)}: ${escapeHtml(a.description)}</p>`).join('')}</div>`
       : '';
 
     // Capstone: quiz ID differs from its associated lesson ID => course-level
@@ -507,52 +531,57 @@ function handleQuizSubmit(main, quiz, lessonsData, questions, answers) {
 
     let unlockLine;
     if (isCapstone) {
-      unlockLine = `<p class="os-quiz-unlock" role="status">[OK] COURSE COMPLETE</p>`;
+      unlockLine = '<p class="quiz-unlock">Course complete. You have passed every module.</p>';
     } else {
       const moduleId = findModuleForLesson(lessonId, lessonsData);
       const moduleNum = parseInt(String(moduleId).split('-')[1], 10) || 0;
       const nextModuleNum = moduleNum + 1;
       const hasNext = lessonsData.modules.some((m) => m.id === `module-${nextModuleNum}`);
       unlockLine = hasNext
-        ? `<p class="os-quiz-unlock" role="status">[OK] MODULE ${nextModuleNum} UNLOCKED</p>`
-        : `<p class="os-quiz-unlock" role="status">[OK] COURSE COMPLETE</p>`;
+        ? `<p class="quiz-unlock">Module ${nextModuleNum} is now open.</p>`
+        : '<p class="quiz-unlock">Course complete. You have passed every module.</p>';
     }
 
     resultsEl.innerHTML = `
-      <div class="quiz-result passed animate-item" role="status">
-        <h3>Passed!</h3>
-        <p>Score: ${result.score}% (${result.correct}/${result.total}) &middot; needed ${PASS_THRESHOLD}%</p>
-        ${savedLine}
+      <div class="quiz-result passed" role="status">
+        ${scoreHtml}
+        <h3>Passed with ${result.score}%</h3>
+        <p>${result.correct} of ${result.total} right. You needed ${PASS_THRESHOLD}%.</p>
         ${unlockLine}
         ${achievementHtml}
+        <div class="quiz-actions">
+          <a href="${continueHref}" class="btn btn-primary btn-lg">Continue</a>
+          <a href="#/progress" class="btn btn-ghost">View my record</a>
+        </div>
         ${reviewHtml}
         ${selfChecks}
-        <a href="${continueHref}" class="btn btn-primary">Continue</a>
-        <a href="#/progress" class="btn btn-secondary">View my record</a>
-        <a href="#/dashboard" class="btn btn-ghost">Dashboard</a>
+        ${savedLine}
       </div>`;
+    focusHeading();
   } else {
-    const weakSpots = result.details
+    const concepts = [...new Set(result.details
       .filter((d) => !d.correct)
-      .map((d) => {
-        const q = questions.find((x) => x.id === d.questionId);
-        return q ? `<span class="os-quiz-review-chip">${escapeHtml(q.concept || q.id)}</span>` : '';
-      })
-      .join('');
+      .map((d) => questions.find((x) => x.id === d.questionId))
+      .filter((q) => q && q.concept)
+      .map((q) => q.concept))];
+    const weakSpots = concepts.map((c) => `<li>${escapeHtml(c)}</li>`).join('');
 
     resultsEl.innerHTML = `
-      <div class="quiz-result failed animate-item" role="alert">
-        <h3>[FAIL] ${result.score}% — need ${PASS_THRESHOLD}%</h3>
-        <p>${result.correct}/${result.total} correct. You can retry as many times as you need — each try mixes up the questions.</p>
-        ${savedLine}
-        ${weakSpots ? `<div class="os-quiz-review"><span class="os-quiz-review-label">review:</span> ${weakSpots}</div>` : ''}
+      <div class="quiz-result failed" role="alert">
+        ${scoreHtml}
+        <h3>Not passed yet: ${result.score}%</h3>
+        <p>${result.correct} of ${result.total} right. You need ${PASS_THRESHOLD}%. Try again as often as you like; each try mixes up the questions.</p>
+        ${weakSpots ? `<div class="quiz-weak"><p>Go over these again:</p><ul class="quiz-weak-list">${weakSpots}</ul></div>` : ''}
+        <div class="quiz-actions">
+          <button type="button" id="quiz-retry" class="btn btn-primary btn-lg">Try again</button>
+          <a href="#/lesson/${escapeHtml(quiz.lessonId || quiz.id)}" class="btn btn-ghost">Reread the lesson</a>
+        </div>
         ${reviewHtml}
         ${selfChecks}
-        <button type="button" id="quiz-retry" class="btn btn-primary">Retry Quiz</button>
-        <a href="#/lesson/${escapeHtml(quiz.lessonId || quiz.id)}" class="btn btn-secondary">Review Lesson</a>
-        <a href="#/progress" class="btn btn-ghost">View my record</a>
+        ${savedLine}
       </div>`;
 
+    focusHeading();
     document.getElementById('quiz-retry').addEventListener('click', () => {
       showQuizQuestions(main, quiz, lessonsData);
     });

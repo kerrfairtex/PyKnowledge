@@ -217,7 +217,7 @@ describe('full course: sign up -> every lesson + quiz -> 100%', () => {
 
       click($('#quiz-retry')); // retry skips the start splash
       r = await takeQuiz(quiz, 0, false);
-      check(`${L.id} attempt 2 passes at 100%`, r.classList.contains('passed') && /Score: 100%/.test(r.textContent));
+      check(`${L.id} attempt 2 passes at 100%`, r.classList.contains('passed') && /Passed with 100%/.test(r.textContent));
       const p = storage.getProgress();
       check(`${L.id} marked complete`, p.completedLessons.includes(L.id));
       check(`${L.id} both attempts recorded`, (p.quizAttempts[L.id] || []).length === 2);
@@ -231,11 +231,11 @@ describe('full course: sign up -> every lesson + quiz -> 100%', () => {
     expect(failures).toEqual([]);
   });
 
-  test('capstone passes and reports COURSE COMPLETE', async () => {
+  test('capstone passes and reports course complete', async () => {
     await go('#/quiz/capstone-final');
     const r = await takeQuiz(quizzesData.quizzes.find((q) => q.id === 'capstone-final'), 0);
     expect(r.classList.contains('passed')).toBe(true);
-    expect(r.textContent).toMatch(/COURSE COMPLETE/);
+    expect(r.textContent).toMatch(/Course complete/);
   });
 
   test('dashboard reads 100%', async () => {

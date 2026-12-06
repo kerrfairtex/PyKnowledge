@@ -260,10 +260,10 @@ describe('quiz record', () => {
     recordQuizAttempt('lesson-1-1', { score: 40, correct: 2, total: 5, passed: false });
     recordQuizAttempt('lesson-1-1', { score: 80, correct: 4, total: 5, passed: true });
     const html = recordSummaryHtml('lesson-1-1');
-    expect(html).toContain('[PASSED]');
-    expect(html).toContain('best 80%');
+    expect(html).toContain('>Passed<');
+    expect(html).toContain('best of 80%');
     expect(html).toContain('2 attempts');
-    expect(html).toContain('FAIL');
+    expect(html).toContain('Fail');
   });
 });
 

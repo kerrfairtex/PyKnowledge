@@ -165,8 +165,8 @@ describe('answer review', () => {
     const qs = [risky];
     const answers = [0];
     const html = answerReviewHtml(buildAnswerReview(qs, answers, calculateScore(qs, answers)));
-    expect(html).toContain('1 missed');
-    expect(html).toContain('Correct answer: <strong>for</strong>');
+    expect(html).toContain('1 of 1 wrong');
+    expect(html).toContain('Right answer <strong class="quiz-review-ans">for</strong>');
     expect(html).toContain('&lt;b&gt;x&lt;/b&gt;');
     expect(html).toContain('&lt;i&gt;tags&lt;/i&gt;');
     expect(html).not.toContain('<b>x</b>');
@@ -176,8 +176,8 @@ describe('answer review', () => {
     const qs = [mc, tfTrue];
     const answers = [1, true];
     const html = answerReviewHtml(buildAnswerReview(qs, answers, calculateScore(qs, answers)));
-    expect(html).toContain('0 missed');
-    expect(html).not.toContain('Correct answer:');
+    expect(html).toContain('all 2 right');
+    expect(html).not.toContain('Right answer');
     expect(html).toContain('Which is a loop?');
   });
 
