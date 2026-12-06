@@ -48,6 +48,7 @@ const STATIC_ASSETS = [
   '/ui/components/toast.js',
   '/ui/components/offline-indicator.js',
   '/ui/components/install-prompt.js',
+  '/ui/components/nova-knowledge.js',
   '/ui/components/cache-progress.js',
   '/ui/components/loading.js',
   '/ui/components/update-notifier.js',
@@ -85,7 +86,8 @@ const STATIC_ASSETS = [
   '/ui/assets/place/academic-building.jpg',
   '/ui/assets/place/island-aerial-view.jpg',
   '/ui/assets/place/street-festival-buntings.jpg',
-  '/user-guidelines/index.html'
+  '/user-guidelines/index.html',
+  '/nova-chatbox.html'
 ];
 
 self.addEventListener('install', (event) => {

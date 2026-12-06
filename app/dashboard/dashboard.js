@@ -27,6 +27,7 @@ import { escapeHtml } from '../../utils/sanitize.js';
 import { getActiveUser } from '../../storage/auth.js';
 import { getQuizRecord } from '../../core/storage.js';
 import { startTour, tourStatus, dashboardTourSteps } from '../../ui/components/guided-tour.js';
+import { initInstallPrompt } from '../../ui/components/install-prompt.js';
 
 // ---- Prerequisite / completion state -----------------------------------
 
@@ -300,7 +301,10 @@ export async function renderDashboard(main, _params, _route, lessonsData, quizze
         <p class="os-boot-line" aria-hidden="true">$ whoami</p>
         <div class="dash-head-row">
           <h1 id="dash-greeting">${greetUser()}</h1>
-          <button type="button" class="dash-howto-btn" id="dash-howto">How it works</button>
+          <div class="dash-head-actions">
+            <button type="button" class="dash-howto-btn dash-install-btn" id="dashDownloadButton" hidden>Download App</button>
+            <button type="button" class="dash-howto-btn" id="dash-howto">How it works</button>
+          </div>
         </div>
       </header>
 
@@ -361,6 +365,7 @@ export async function renderDashboard(main, _params, _route, lessonsData, quizze
     }), { name: 'dashboard' });
   };
   main.querySelector('#dash-howto')?.addEventListener('click', runTour);
+  initInstallPrompt('dashDownloadButton');
   if (consumeTourRequest() || (!tourStatus('dashboard') && totalDone === 0)) runTour();
 
   if (flash) {

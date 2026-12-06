@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
   <meta name="theme-color" content="#08182B" />
+  <script>
+    // Keep the browser's install offer: it can fire before the app's modules load.
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__pkInstallPrompt = e; });
+  </script>
   <title>PyKnowledge — Learn Python offline</title>
   <meta name="description" content="A free, offline-first Python course built for TRAC, BARMM, and CHED students. Install once, learn anywhere, signal or not." />
   <meta name="color-scheme" content="dark">
@@ -189,7 +193,7 @@
                 <span class="code-line">    <span class="code-comment"># Installation help</span></span>
                 <span class="code-line">    <span class="code-keyword">elif</span> <span class="code-string">"install"</span> <span class="code-keyword">in</span> <span class="code-plain">msg:</span></span>
                 <span class="code-line">        <span class="code-keyword">return</span> (<span class="code-string">"To install PyKnowledge:\n"</span></span>
-                <span class="code-line">                <span class="code-string">"1. Tap 'Download App' on the landing page\n"</span></span>
+                <span class="code-line">                <span class="code-string">"1. Tap 'Download App' on the sign-in screen\n"</span></span>
                 <span class="code-line">                <span class="code-string">"2. Chrome: ⋮ menu → Add to Home Screen\n"</span></span>
                 <span class="code-line">                <span class="code-string">"3. iPhone: Share → Add to Home Screen"</span>)</span>
                 <span class="code-line">&nbsp;</span>
@@ -649,6 +653,7 @@
 
 <script src="api-config.js"></script>
 <script>window.PYKNOWLEDGE_API_URL = window.PYKNOWLEDGE_API_URL || '';</script>
+<script src="ui/components/nova-knowledge.js"></script>
 
 <script>
   // Global error display in the app loading area
@@ -769,18 +774,15 @@
     const knowledge = {
       'hello': "Hey there! I'm Nova, your Python learning guide. Ask me anything about the curriculum, Python basics, or how to get started.",
       'hi': "Hi! Ready to learn Python? Ask me about modules, exercises, or how PyKnowledge works.",
-      'modules': "PyKnowledge has 9 CHED-aligned modules:\n1. Introduction to Python\n2. Control Structures\n3. Loops\n4. Functions\n5. Data Structures\n6. Modules and Imports\n7. Input and Output\n8. Errors and Exceptions\n9. Classes and Object-Oriented Programming\nEach module unlocks once you finish the one before it!",
-      'start': "To get started:\n1. Create a student profile (no email needed)\n2. Start with Module 1\n3. Complete lessons and exercises\n4. Pass quizzes (70% threshold)\n5. Unlock the next module!\nEverything works fully offline after install.",
       'python': "Python is one of the world's most popular programming languages. It's used at Google, NASA, Instagram, and Dropbox. Our curriculum follows CHED standards for college-level Python education.",
-      'offline': "PyKnowledge works completely offline! Once installed:\n• All lessons are cached on your device\n• No internet needed for exercises or quizzes\n• Your progress is saved locally\n• Perfect for areas with patchy signal",
-      'install': "To install PyKnowledge:\n1. Tap 'Download App' on the landing page\n2. Chrome shows 'Install app' — tap it\n3. On Android: ⋮ menu → Add to Home Screen → Install\n4. On iPhone: Share → Add to Home Screen\nAfter install, everything works offline!",
-      'quiz': "Quizzes appear at the end of each module. You need 70% to pass. If you don't pass, you can retry as many times as you need. Passing unlocks the next module!",
-      'exercise': "Exercises include:\n• Predict the Output\n• Fix the Code\n• Parsons Problems (drag-and-drop code blocks)\n• Write Code (with live Python execution!)\n• Challenges (advanced problems)",
       'default': "I'm here to help with:\n• Module curriculum info\n• How to use PyKnowledge\n• Python basics\n• Installation help\n• Quiz and exercise info\n\nTry asking about 'modules', 'python', 'offline', 'install', 'quiz', or 'exercise'!"
     };
 
     function getResponse(message) {
       const lower = message.toLowerCase();
+      // Questions about PyKnowledge: shared, offline knowledge (nova-knowledge.js)
+      const known = window.NovaKnowledge ? window.NovaKnowledge.lookup(message) : null;
+      if (known) return known.answer;
       for (const [key, value] of Object.entries(knowledge)) {
         if (lower.includes(key)) return value;
       }

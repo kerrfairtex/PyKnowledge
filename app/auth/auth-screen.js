@@ -55,13 +55,13 @@ function renderWelcome(main, onAuthenticated) {
         <details class="install-guide">
           <summary>How to download &amp; install this app</summary>
           <ol class="install-guide-steps">
-            <li><strong>Tap "Download App"</strong> above. Chrome shows an
-              <em>Install app</em> confirmation — tap it, and PyKnowledge is added
-              to your home screen like a normal app.</li>
-            <li><strong>No button visible?</strong> On Android Chrome: tap the
-              <kbd>⋮</kbd> menu (top-right) → <strong>Add to Home screen</strong> →
-              <strong>Install</strong>. On iPhone Safari: tap <strong>Share</strong>
-              → <strong>Add to Home Screen</strong>.</li>
+            <li><strong>Tap "Download App"</strong> above. If your browser offers it,
+              an <em>Install</em> box appears: tap Install, and PyKnowledge is added to
+              your home screen like a normal app.</li>
+            <li><strong>No Install box?</strong> The button shows the steps for your
+              browser instead. On Android Chrome: tap the <kbd>⋮</kbd> menu (top-right) →
+              <strong>Add to Home screen</strong> → <strong>Install</strong>. On iPhone
+              Safari: tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.</li>
             <li><strong>Open it anytime</strong> from your home screen — it launches
               full-screen, loads instantly, and works with
               <strong>zero internet connection</strong> once installed.</li>

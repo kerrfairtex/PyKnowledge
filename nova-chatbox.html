@@ -4,12 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nova AI Chatbox — Built with Python</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="ui/themes/default.css">
-  <script src="lib/skulpt.min.js"></script>
-  <script src="lib/skulpt-stdlib.js"></script>
+  <script src="ui/components/nova-knowledge.js"></script>
   <style>
     :root {
       --bg: #08182B;
@@ -528,10 +524,41 @@
 
 import random
 
+# --- What Nova knows about PyKnowledge ---
+# (a short sample: the app's real list has about 20 topics)
+CREATOR = "Kerr Fairtex"
+
+PROJECT_FAQ = {
+    ("who made", "creator", "author", "developer"):
+        "PyKnowledge was created by " + CREATOR + ".",
+    ("quiz", "test", "pass"):
+        "Every lesson ends with a quiz: 5 questions, pass with 70%.",
+    ("offline", "internet", "signal"):
+        "After the first visit, everything works with no internet.",
+    ("install", "download", "home screen"):
+        "Tap Download App, or use your browser menu: Add to Home screen.",
+}
+
+
+def project_answer(msg):
+    """Return the answer whose words match the message best, or None."""
+    best, best_score = None, 0
+    for words, answer in PROJECT_FAQ.items():
+        score = sum(1 for word in words if word in msg)
+        if score > best_score:
+            best, best_score = answer, score
+    return best
+
+
 # --- Knowledge Base ---
 def get_response(message):
     """Generate a response based on user input."""
     msg = message.lower().strip()
+
+    # Questions about PyKnowledge come first
+    answer = project_answer(msg)
+    if answer:
+        return answer
 
     # Greetings
     if any(word in msg for word in ["hi", "hello", "hey", "greetings"]):
@@ -546,60 +573,11 @@ def get_response(message):
     elif "how are you" in msg:
         return "I'm running great on Python! How about you?"
 
-    # Name question
-    elif "your name" in msg or "who are you" in msg:
-        return "I'm Nova, your AI learning assistant! I was built with Python."
-
     # Python questions
     elif "python" in msg:
         return ("Python is one of the world's most popular languages! "
                 "It's used at Google, NASA, Instagram, and Dropbox. "
                 "Want to learn it? Check out PyKnowledge's 9 modules!")
-
-    # Modules info
-    elif "modules" in msg or "curriculum" in msg:
-        return ("PyKnowledge has 9 CHED-aligned modules:\\n"
-                "1. Introduction to Python\\n"
-                "2. Control Structures\\n"
-                "3. Loops\\n"
-                "4. Functions\\n"
-                "5. Data Structures\\n"
-                "6. Modules and Imports\\n"
-                "7. Input and Output\\n"
-                "8. Errors and Exceptions\\n"
-                "9. Classes and OOP\\n"
-                "Each module unlocks when you finish the one before it!")
-
-    # Offline features
-    elif "offline" in msg:
-        return ("PyKnowledge works completely offline!\\n"
-                "• All lessons cached on your device\\n"
-                "• No internet needed for exercises\\n"
-                "• Progress saved locally\\n"
-                "• Perfect for areas with patchy signal")
-
-    # Installation
-    elif "install" in msg or "download" in msg:
-        return ("To install PyKnowledge:\\n"
-                "1. Tap 'Download App' on the landing page\\n"
-                "2. Chrome: ⋮ menu → Add to Home Screen\\n"
-                "3. iPhone: Share → Add to Home Screen\\n"
-                "After install, everything works offline!")
-
-    # Quiz info
-    elif "quiz" in msg or "test" in msg:
-        return ("Quizzes appear at the end of each module.\\n"
-                "You need 70% to pass. Don't worry — "
-                "you can retry as many times as needed!")
-
-    # Exercise types
-    elif "exercise" in msg:
-        return ("Exercise types in PyKnowledge:\\n"
-                "• Predict the Output\\n"
-                "• Fix the Code\\n"
-                "• Parsons Problems (drag-and-drop)\\n"
-                "• Write Code (live Python!)\\n"
-                "• Challenges (advanced)")
 
     # Jokes
     elif "joke" in msg or "funny" in msg:
@@ -637,6 +615,7 @@ def get_response(message):
     # Help
     elif "help" in msg:
         return ("I can help you with:\\n"
+                "• Who made PyKnowledge\\n"
                 "• Modules & curriculum\\n"
                 "• Python basics\\n"
                 "• Offline features\\n"
@@ -661,7 +640,7 @@ def main():
     print("  NOVA AI CHATBOX - Your Python Learning Buddy")
     print("=" * 50)
     print("Type 'quit', 'bye', or 'exit' to end the chat.")
-    print("Try: hello, modules, python, joke, quiz, help")
+    print("Try: who made this, quiz, offline, joke, help")
     print("-" * 50)
 
     # Conversation history
@@ -760,6 +739,11 @@ if __name__ == "__main__":
   function getResponse(message) {
     const msg = message.toLowerCase().trim();
 
+    // Questions about PyKnowledge: shared, offline knowledge (nova-knowledge.js)
+    const known = window.NovaKnowledge && !/^(calc|math) /.test(msg)
+      ? window.NovaKnowledge.lookup(message) : null;
+    if (known) return known.answer;
+
     // Greetings
     if (/\b(hi|hello|hey|greetings)\b/.test(msg)) {
       return pickRandom([
@@ -774,39 +758,9 @@ if __name__ == "__main__":
       return "I'm running great on Python! How about you?";
     }
 
-    // Name
-    if (msg.includes('your name') || msg.includes('who are you')) {
-      return "I'm Nova, your AI learning assistant! I was built with Python.";
-    }
-
     // Python
     if (msg.includes('python')) {
       return "Python is one of the world's most popular languages! It's used at Google, NASA, Instagram, and Dropbox. Want to learn it? Check out PyKnowledge's 9 modules!";
-    }
-
-    // Modules
-    if (/\b(modules|curriculum)\b/.test(msg)) {
-      return "PyKnowledge has 9 CHED-aligned modules:\n1. Introduction to Python\n2. Control Structures\n3. Loops\n4. Functions\n5. Data Structures\n6. Modules and Imports\n7. Input and Output\n8. Errors and Exceptions\n9. Classes and OOP\nEach module unlocks when you finish the one before it!";
-    }
-
-    // Offline
-    if (msg.includes('offline')) {
-      return "PyKnowledge works completely offline!\n• All lessons cached on your device\n• No internet needed for exercises\n• Progress saved locally\n• Perfect for areas with patchy signal";
-    }
-
-    // Install
-    if (/\b(install|download)\b/.test(msg)) {
-      return "To install PyKnowledge:\n1. Tap 'Download App' on the landing page\n2. Chrome: ⋮ menu → Add to Home Screen\n3. iPhone: Share → Add to Home Screen\nAfter install, everything works offline!";
-    }
-
-    // Quiz
-    if (/\b(quiz|test)\b/.test(msg)) {
-      return "Quizzes appear at the end of each module.\nYou need 70% to pass. Don't worry — you can retry as many times as needed!";
-    }
-
-    // Exercises
-    if (msg.includes('exercise')) {
-      return "Exercise types in PyKnowledge:\n• Predict the Output\n• Fix the Code\n• Parsons Problems (drag-and-drop)\n• Write Code (live Python!)\n• Challenges (advanced)";
     }
 
     // Jokes
@@ -845,12 +799,13 @@ if __name__ == "__main__":
     }
 
     // Help
-    if (msg === 'help') {
-      return "I can help you with:\n• Modules & curriculum\n• Python basics\n• Offline features\n• Installation guide\n• Quiz & exercise info\n• Jokes! Just ask 'tell me a joke'\n• Math: try 'calc 5 + 3'";
+    if (/\bhelp\b/.test(msg)) {
+      return (window.NovaKnowledge ? window.NovaKnowledge.HELP + '\n' : '')
+        + "• Python basics, jokes ('tell me a joke'), math ('calc 5 + 3')";
     }
 
     // Default
-    return "I'm not sure about that, but I can help with:\n• Modules, Python, offline, install\n• Quiz info, exercises, jokes\n• Math calculations\nTry asking 'help' for more options!";
+    return "I'm not sure about that. I know about PyKnowledge: who made it, the modules, quizzes, offline use and installing.\nTry asking 'help' for examples!";
   }
 
   function pickRandom(arr) {

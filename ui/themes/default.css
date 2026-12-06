@@ -2924,3 +2924,24 @@ body {
   line-height: 1.45;
 }
 .quiz-question { min-width: 0; max-width: 100%; }
+
+/* ── Install ("Download App") ───────────────────────────────────── */
+/* .btn sets display, which would otherwise override the hidden attribute. */
+button[hidden], .btn[hidden] { display: none !important; }
+.dash-head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.dash-install-btn::before { content: "\2193  "; color: var(--ok); }
+.install-help {
+  position: fixed; inset: 0; z-index: 10000;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: rgba(0, 0, 0, 0.6);
+}
+.install-help-card {
+  width: min(420px, 100%); max-height: 90vh; overflow: auto;
+  padding: 20px; border-radius: 12px;
+  background: var(--color-surface, #142640); color: var(--color-text, #F8FAFC);
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.15));
+}
+.install-help-card h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.install-help-card ol { margin: 12px 0; padding-left: 1.3em; line-height: 1.6; }
+.install-help-note { font-size: 0.9rem; opacity: 0.85; }
+.install-help-card .btn { width: 100%; justify-content: center; margin-top: 8px; }

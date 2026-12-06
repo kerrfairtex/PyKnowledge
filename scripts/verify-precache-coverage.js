@@ -44,7 +44,6 @@ const ROOT_BUILD_ONLY = [
   'docker-compose.yml', 'render.yaml', 'render.json',
   'eslint.config.js', 'jest.config.js', 'api-config.js',
   'app-shell.html',
-  'nova-chatbox.html',
   'place-context.html',
   'footer.html',
 ];
