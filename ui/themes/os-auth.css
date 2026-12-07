@@ -40,33 +40,33 @@
   color: var(--warn);
 }
 
-/* ---- PIN dots ---- */
-.pin-dots {
-  display: flex;
-  justify-content: center;
-  gap: var(--sp-2);
+/* ---- PIN box (normal password field with show/hide) ---- */
+.pin-input-group {
+  position: relative;
+  width: 100%;
   margin: var(--sp-2) 0 var(--sp-3);
 }
-.pin-dot {
-  width: 12px;
-  height: 12px;
-  border: 1px solid var(--dim);
-  border-radius: var(--radius);
-  background: transparent;
+.pin-input-group .pin-input {
+  width: 100%;
+  padding-right: 3rem;
+  caret-color: transparent;
 }
-.pin-dot.is-filled {
-  background: var(--ok);
-  border-color: var(--ok);
-}
-
-/* hidden readonly input keeps semantics + keyboard a11y but shows dots instead */
-#pin-input {
+.pin-toggle {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
+  top: 50%;
+  right: 0.5rem;
+  transform: translateY(-50%);
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  font-size: 1.1rem;
+  cursor: pointer;
+  opacity: 0.6;
 }
+.pin-toggle.is-on { opacity: 1; color: var(--ok); }
+.pin-toggle:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
 
 /* ---- Keypad ---- */
 .os-keypad {

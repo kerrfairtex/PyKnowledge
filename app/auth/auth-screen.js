@@ -129,6 +129,19 @@ export function renderProfilePicker(main, onAuthenticated) {
   });
 }
 
+// show/hide PIN in the input box (works on login and register screens)
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.pin-toggle');
+  if (!btn) return;
+  const input = document.getElementById(btn.dataset.target);
+  if (!input) return;
+  const show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  btn.setAttribute('aria-pressed', String(show));
+  btn.setAttribute('aria-label', show ? 'Hide PIN' : 'Show PIN');
+  btn.classList.toggle('is-on', show);
+});
+
 function renderPinEntry(main, userId, onAuthenticated) {
   const profile = getProfiles().find((p) => p.id === userId);
   if (!profile) return;
@@ -140,13 +153,13 @@ function renderPinEntry(main, userId, onAuthenticated) {
         <div class="profile-avatar profile-avatar-lg" style="--avatar-color: ${escapeHtml(profile.avatar)}"
           aria-hidden="true">${escapeHtml(profile.displayName.charAt(0).toUpperCase())}</div>
         <h2 id="pin-title">Hello, ${escapeHtml(profile.displayName)}</h2>
-        <p class="auth-subtitle os-sudo-prompt">[sudo] PIN for ${escapeHtml(profile.displayName)}:</p>
+        <p class="auth-subtitle os-sudo-prompt">[sudo] PIN for ${escapeHtml(profile.displayName)} (4 to 8 digits):</p>
         <form id="pin-form" class="auth-form">
           <div class="pin-input-group">
             <input type="password" id="pin-input" class="pin-input" inputmode="none"
               readonly autocomplete="off" aria-label="PIN, use the keypad or your keyboard"
               aria-describedby="pin-dots-status">
-            <div class="pin-dots" id="pin-dots" aria-hidden="true"></div>
+            <button type="button" class="pin-toggle" data-target="pin-input" aria-label="Show PIN" aria-pressed="false">👁</button>
             <p class="visually-hidden" id="pin-dots-status" aria-live="polite"></p>
           </div>
           <div class="os-keypad" id="os-keypad" role="group" aria-label="PIN keypad">
@@ -171,14 +184,11 @@ function renderPinEntry(main, userId, onAuthenticated) {
 
   animatePageEnter(main);
   const pinInput = document.getElementById('pin-input');
-  const pinDots = document.getElementById('pin-dots');
   const pinStatus = document.getElementById('pin-dots-status');
   let attemptsLeft = 5;
 
   function renderDots() {
     const len = pinInput.value.length;
-    pinDots.innerHTML = Array.from({ length: Math.max(4, len) }, (_, i) =>
-      `<span class="pin-dot ${i < len ? 'is-filled' : ''}"></span>`).join('');
     pinStatus.textContent = len === 0 ? 'PIN empty' : `${len} digit${len > 1 ? 's' : ''} entered`;
   }
 
@@ -265,7 +275,7 @@ function renderRegister(main, onAuthenticated) {
 
   const renderStep = () => {
     const stepTitle = regStep === 1 ? 'Create Your Profile' : regStep === 2 ? 'Set PIN' : 'Confirm PIN';
-    const stepSub = regStep === 1 ? 'Enter your name to get started' : regStep === 2 ? 'Choose a 4+ digit PIN' : 'Re-enter your PIN to confirm';
+    const stepSub = regStep === 1 ? 'Enter your name to get started' : regStep === 2 ? 'Choose a PIN of 4 to 8 digits' : 'Re-enter your PIN to confirm';
 
     main.innerHTML = `
       <section class="auth-screen" aria-labelledby="register-title">
@@ -288,7 +298,7 @@ function renderRegister(main, onAuthenticated) {
                 <input type="password" id="reg-pin" class="pin-input" inputmode="none"
                   readonly autocomplete="off" aria-label="PIN, use the keypad or your keyboard"
                   aria-describedby="reg-pin-status">
-                <div class="pin-dots" id="reg-pin-dots" aria-hidden="true"></div>
+                <button type="button" class="pin-toggle" data-target="reg-pin" aria-label="Show PIN" aria-pressed="false">👁</button>
                 <p class="visually-hidden" id="reg-pin-status" aria-live="polite"></p>
               </div>
               <div class="os-keypad" id="reg-keypad" role="group" aria-label="PIN keypad">
@@ -310,7 +320,7 @@ function renderRegister(main, onAuthenticated) {
                 <input type="password" id="reg-pin-confirm" class="pin-input" inputmode="none"
                   readonly autocomplete="off" aria-label="Confirm PIN, use the keypad or your keyboard"
                   aria-describedby="reg-confirm-status">
-                <div class="pin-dots" id="reg-confirm-dots" aria-hidden="true"></div>
+                <button type="button" class="pin-toggle" data-target="reg-pin-confirm" aria-label="Show PIN" aria-pressed="false">👁</button>
                 <p class="visually-hidden" id="reg-confirm-status" aria-live="polite"></p>
               </div>
               <div class="os-keypad" id="reg-confirm-keypad" role="group" aria-label="Confirm PIN keypad">
@@ -367,7 +377,6 @@ function renderRegister(main, onAuthenticated) {
       });
     } else if (regStep === 2) {
       const pinInput = document.getElementById('reg-pin');
-      const pinDots = document.getElementById('reg-pin-dots');
       const pinStatus = document.getElementById('reg-pin-status');
       const keypad = document.getElementById('reg-keypad');
       const errorEl = document.getElementById('reg-error');
@@ -376,8 +385,6 @@ function renderRegister(main, onAuthenticated) {
 
       function renderDots() {
         const len = pinInput.value.length;
-        pinDots.innerHTML = Array.from({ length: Math.max(4, len) }, (_, i) =>
-          `<span class="pin-dot ${i < len ? 'is-filled' : ''}"></span>`).join('');
         pinStatus.textContent = len === 0 ? 'PIN empty' : `${len} digit${len > 1 ? 's' : ''} entered`;
       }
 
@@ -429,7 +436,6 @@ function renderRegister(main, onAuthenticated) {
       renderDots();
     } else {
       const confirmInput = document.getElementById('reg-pin-confirm');
-      const confirmDots = document.getElementById('reg-confirm-dots');
       const confirmStatus = document.getElementById('reg-confirm-status');
       const keypad = document.getElementById('reg-confirm-keypad');
       const errorEl = document.getElementById('reg-error');
@@ -438,8 +444,6 @@ function renderRegister(main, onAuthenticated) {
 
       function renderDots() {
         const len = confirmInput.value.length;
-        confirmDots.innerHTML = Array.from({ length: Math.max(4, len) }, (_, i) =>
-          `<span class="pin-dot ${i < len ? 'is-filled' : ''}"></span>`).join('');
         confirmStatus.textContent = len === 0 ? 'PIN empty' : `${len} digit${len > 1 ? 's' : ''} entered`;
       }
 
