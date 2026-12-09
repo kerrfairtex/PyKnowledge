@@ -20,6 +20,14 @@ describe('user menu dialog (regression)', () => {
     expect(src).toContain('<dialog class="nav-dialog" id="user-menu-dialog"');
     expect(src).not.toContain('user-menu-dropdown');
   });
+
+  it('account menu does not repeat the Progress/About header links', () => {
+    const src = readFileSync('ui/components/navbar.js', 'utf8');
+    expect(src).not.toContain('nav-dropdown-item');
+    expect(src).not.toContain('My progress');
+    expect(src).not.toContain('About this app');
+    expect(src.match(/id="btn-logout"/g)).toHaveLength(2); // real-user menu + guest
+  });
 });
 
 describe('dashboard primary button (spec step 7)', () => {

@@ -163,7 +163,7 @@ After creation, you are automatically signed in and taken to the dashboard. If y
 ### Signing out
 
 - Click your avatar in the top-right of the navbar (real user) or the "Sign out" button (guest).
-- A dropdown menu appears for real users with options: "My progress", "About this app", and "Sign out".
+- A dropdown menu appears for real users with options: "How it works (tour)" and "Sign out". Progress and About are in the top navigation bar.
 - Signing out clears the session. On next access, you return to the profile picker or welcome screen.
 - After signing out, the app reloads and returns to the login flow.
 
