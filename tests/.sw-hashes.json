@@ -1,5 +1,5 @@
 {
-  "version": "0.22.22",
+  "version": "0.22.23",
   "hashes": {
     "/": "__dir__",
     "/index.html": "3e5584ec4868",
@@ -12,7 +12,7 @@
     "/core/storage.js": "f7e5c642575c",
     "/core/idb.js": "5855c95b63ea",
     "/core/errors.js": "247e427ce49f",
-    "/core/version.js": "2f32ccdc33b4",
+    "/core/version.js": "db3ff401766f",
     "/app/dashboard/dashboard.js": "e80e740d3c74",
     "/app/lessons/lesson-viewer.js": "c64d6a1a6e43",
     "/app/quizzes/quiz-engine.js": "1f4c8fff7be1",
@@ -34,7 +34,7 @@
     "/ui/themes/dashboard.css": "d528fc152d0f",
     "/ui/themes/library.css": "5db99f25db2f",
     "/ui/themes/about.css": "6515126c18ba",
-    "/ui/components/navbar.js": "e472401a6e74",
+    "/ui/components/navbar.js": "0f14d6d18e34",
     "/ui/components/guided-tour.js": "20e4d140c20c",
     "/ui/components/progress-bar.js": "53aac065dbd1",
     "/ui/components/video-player.js": "2423ae6ec371",
@@ -70,7 +70,7 @@
     "/content/lessons.json": "390d5573be59",
     "/content/quizzes.json": "a766e82e14b0",
     "/content/reference.json": "2b7a4f080921",
-    "/core/sw-version.js": "86deb87d646d",
+    "/core/sw-version.js": "a6f3c06abf9e",
     "/ui/assets/icon-192.png": "21529772fec6",
     "/ui/assets/icon-512.png": "be4f9dc207b7",
     "/ui/assets/maskable-icon-192.png": "91c53693f257",
@@ -79,7 +79,7 @@
     "/ui/assets/place/academic-building.jpg": "e1818a58acd3",
     "/ui/assets/place/island-aerial-view.jpg": "effbd5eb9056",
     "/ui/assets/place/street-festival-buntings.jpg": "0d579e1b3ea3",
-    "/user-guidelines/index.html": "b175c37e4727",
+    "/user-guidelines/index.html": "9c82d6d258a7",
     "/nova-chatbox.html": "70a9061aeba2"
   }
 }

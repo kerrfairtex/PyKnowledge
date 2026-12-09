@@ -52,18 +52,10 @@ export function renderNavbar(container) {
               <p class="nav-dialog-name">${escapeHtml(user.displayName)}</p>
               <p class="nav-dialog-meta">Local profile · saved on this device</p>
             </div>
-            <a role="menuitem" href="#/progress" class="nav-dialog-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5V6.5"/></svg>
-              <span>My progress</span>
-            </a>
             <button type="button" role="menuitem" class="nav-dialog-item" id="btn-howto">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16M4 12h10M4 19h6"/><path d="m16 16 3 3 3-3"/></svg>
               <span>How it works (tour)</span>
             </button>
-            <a role="menuitem" href="#/about" class="nav-dialog-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-              <span>About this app</span>
-            </a>
             <div class="nav-dialog-separator" role="separator"></div>
             <button type="button" role="menuitem" class="nav-dialog-item nav-dialog-danger" id="btn-logout">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h4a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-4"/><path d="M10 17l5-5-5-5M15 12H3"/></svg>
@@ -71,20 +63,6 @@ export function renderNavbar(container) {
             </button>
           </div>
         </dialog>
-          <a role="menuitem" href="#/progress" class="nav-dropdown-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5V6.5"/></svg>
-            <span>My progress</span>
-          </a>
-          <a role="menuitem" href="#/about" class="nav-dropdown-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-            <span>About this app</span>
-          </a>
-          <div class="nav-dropdown-separator" role="separator"></div>
-          <button type="button" role="menuitem" class="nav-dropdown-item nav-dropdown-danger" id="btn-logout">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h4a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-4"/><path d="M10 17l5-5-5-5M15 12H3"/></svg>
-            <span>Sign out</span>
-          </button>
-        </div>
       </li>`
     : isGuest
       ? `<li role="listitem"><span class="nav-username">Guest</span></li>
